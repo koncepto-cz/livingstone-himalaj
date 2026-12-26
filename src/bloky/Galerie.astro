@@ -4,11 +4,14 @@ import Fotka from '../components/Fotka.astro';
 import { najdiFotku } from '../fotky.ts';
 interface Props { nadpis?: string; fotky: readonly { fotka: string | null; popis: string }[]; tmava?: boolean }
 const { nadpis, tmava } = Astro.props;
-type Snimek = { fotka: string; popis: string; velka: string; naVysku: boolean };
+type Snimek = { fotka: string; popis: string; velka: string; sirka: number; vyska: number; naVysku: boolean };
 const vse: Snimek[] = [];
 for (const { fotka, popis } of Astro.props.fotky) {
   const src = await najdiFotku(fotka);
-  if (src && fotka) vse.push({ fotka, popis, velka: (await getImage({ src, width: Math.min(1600, src.width), quality: 80 })).src, naVysku: src.height > src.width });
+  if (!src || !fotka) continue;
+  const sirka = Math.min(1600, src.width);
+  const velka = await getImage({ src, width: sirka, quality: 80 });
+  vse.push({ fotka, popis, velka: velka.src, sirka, vyska: Math.round((sirka * src.height) / src.width), naVysku: src.height > src.width });
 }
 // Mozaika na počítači má šest sloupců. Fotky na výšku přednostně patří do úzkých vysokých polí.
 const RADY = [['cela'], ['tretina', 'tretina', 'tretina'], ['siroka', 'vysoka'], ['tretina', 'tretina', 'tretina'], ['vysoka', 'siroka']];
@@ -31,36 +34,50 @@ const posledniCela = [2, 4].includes(fotky.length % 5);
   {nadpis && <h2>{nadpis}</h2>}
   <div class="grid">
     {fotky.map((f, i) => (
-      <button type="button" class:list={[f.tvar, posledniCela && i === fotky.length - 1 && 'm-cela']} data-velka={f.velka} data-popis={f.popis} aria-label={`Zvětšit: ${f.popis || `fotka ${i + 1}`}`}>
+      <button type="button" class:list={[f.tvar, posledniCela && i === fotky.length - 1 && 'm-cela']} data-velka={f.velka} data-w={f.sirka} data-h={f.vyska} data-popis={f.popis} aria-label={`Zvětšit: ${f.popis || `fotka ${i + 1}`}`}>
         <Fotka src={f.fotka} alt={f.popis} sizes={f.tvar === 'cela' ? '(max-width: 1799px) 100vw, 1680px' : f.tvar === 'siroka' ? '(max-width: 767px) 100vw, 66vw' : '(max-width: 767px) 50vw, 33vw'} />
       </button>
     ))}
   </div>
-  <dialog aria-label="Fotografie">
+  <dialog aria-label="Prohlížení fotografií">
     <img alt="" />
-    <div class="bar">
-      <button type="button" data-krok="-1" aria-label="Předchozí">←</button>
-      <button type="button" data-zavrit>Zavřít</button>
-      <button type="button" data-krok="1" aria-label="Další">→</button>
-    </div>
+    {fotky.length > 1 && <>
+      <button type="button" data-krok="-1" aria-label="Předchozí fotka"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M23 6 11 18l12 12" /></svg></button>
+      <button type="button" data-krok="1" aria-label="Další fotka" autofocus><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m13 6 12 12-12 12" /></svg></button>
+      <p class="pocet" aria-live="polite"></p>
+    </>}
+    <button type="button" data-zavrit aria-label="Zavřít"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m7.5 7.5 21 21m0-21-21 21" /></svg></button>
   </dialog>
 </section>
 <script>
+  const html = document.documentElement;
   document.querySelectorAll<HTMLElement>('.galerie').forEach((sekce) => {
     const okno = sekce.querySelector('dialog')!;
     const obraz = okno.querySelector('img')!;
+    const pocet = okno.querySelector('.pocet');
+    const fotky = [...sekce.querySelectorAll<HTMLButtonElement>('.grid button')];
     let ted = 0;
-    const fotky = () => [...sekce.querySelectorAll<HTMLButtonElement>('.grid button')];
+    const fotka = (i: number) => fotky[(i + fotky.length) % fotky.length]!;
     const ukaz = (i: number) => {
-      const vse = fotky();
-      ted = (i + vse.length) % vse.length;
-      obraz.src = vse[ted]!.dataset.velka!;
-      obraz.alt = vse[ted]!.dataset.popis ?? '';
+      ted = (i + fotky.length) % fotky.length;
+      const { velka, w, h, popis } = fotka(ted).dataset;
+      // Než se stáhne velká fotka, je na jejím místě náhled z galerie.
+      const nahled = fotka(ted).querySelector('img')!.currentSrc;
+      obraz.removeAttribute('src');
+      obraz.style.cssText = `--w:${w};--h:${h};background-image:url("${nahled}")`;
+      obraz.src = velka!;
+      obraz.alt = popis ?? '';
+      if (pocet) pocet.textContent = `${ted + 1} / ${fotky.length}`;
+      for (const soused of [ted + 1, ted - 1]) new Image().src = fotka(soused).dataset.velka!;
     };
-    sekce.querySelector('.grid')!.addEventListener('click', (e) => {
-      const i = fotky().indexOf((e.target as Element).closest('button')!);
-      if (i >= 0) { ukaz(i); okno.showModal(); }
-    });
+    fotky.forEach((b, i) => b.addEventListener('click', () => {
+      ukaz(i);
+      // Stránka pod fotkou se nesmí posouvat ani uskočit o šířku posuvníku.
+      html.style.paddingRight = `${innerWidth - html.clientWidth}px`;
+      html.style.overflow = 'hidden';
+      okno.showModal();
+    }));
+    okno.addEventListener('close', () => { html.style.overflow = html.style.paddingRight = ''; });
     okno.addEventListener('click', (e) => {
       const b = (e.target as Element).closest('button');
       if (b?.dataset.krok) ukaz(ted + Number(b.dataset.krok));
@@ -69,6 +86,15 @@ const posledniCela = [2, 4].includes(fotky.length % 5);
     okno.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') ukaz(ted + 1);
       if (e.key === 'ArrowLeft') ukaz(ted - 1);
+    });
+    // Přejetí prstem. Při přiblížené fotce prst jen posouvá výřez.
+    let start: Touch | null = null;
+    okno.addEventListener('touchstart', (e) => { start = e.touches.length === 1 && (visualViewport?.scale ?? 1) < 1.05 ? e.touches[0]! : null; }, { passive: true });
+    okno.addEventListener('touchend', (e) => {
+      const konec = e.changedTouches[0]!;
+      const dx = start ? konec.clientX - start.clientX : 0;
+      if (start && Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(konec.clientY - start.clientY)) ukaz(ted + (dx < 0 ? 1 : -1));
+      start = null;
     });
   });
 </script>

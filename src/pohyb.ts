@@ -16,5 +16,5 @@ if (html.classList.contains('pohyb')) {
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
       .forEach((z, i) => { hlidac.unobserve(z.target); void odkryj(z.target, i); });
   }, { rootMargin: '0px 0px -80px' });
-  document.querySelectorAll('main section:not(.hero) img:not(dialog img), main :is(.slozeny, .titulek h1, section > h2, section > div > h2, .den)').forEach((el) => hlidac.observe(el));
+  document.querySelectorAll('main section:not(.hero) img:not(dialog img), main :is(.slozeny, .titulek h1, section > h2, section > div > h2)').forEach((el) => hlidac.observe(el));
 }

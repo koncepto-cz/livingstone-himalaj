@@ -28,7 +28,7 @@
 .cely{background-image:linear-gradient(var(--ink),var(--ink));background-size:0 100%;background-repeat:no-repeat;transition:background-size .55s var(--ven),color .25s}
 .cely span{transition:translate .45s var(--ven)}
 footer .poradatel{transition:translate .3s var(--ven)}
-dialog .bar button{transition:background .2s}
+dialog button{transition:background-color .2s,color .2s}
 
 /* Na dotykovém displeji by efekt po ťuknutí zůstal viset, proto jen pro myš */
 @media(hover:hover){
@@ -44,7 +44,7 @@ dialog .bar button{transition:background .2s}
  .grid:has(button:hover) button:not(:hover) img{opacity:.55}
  .cely:hover{background-size:100% 100%;color:var(--yellow)}.cely:hover span{translate:18px}
  footer a:hover .poradatel{translate:0 -4px}
- dialog .bar button:hover{background:var(--yellow)}
+ dialog button:hover{background-color:var(--yellow);color:var(--ink)}
 }
 @media(min-width:1200px){
  .nav nav>a:not([aria-current]),.nav details:not(.tady,[open]) summary{background:linear-gradient(var(--yellow),var(--yellow)) 0 calc(100% - 7px)/0 3px no-repeat;transition:background-size .3s var(--ven)}
@@ -67,8 +67,8 @@ dialog .bar button{transition:background .2s}
 @keyframes vynor{from{filter:var(--plocha)}}
 
 /* Nadpis: řádky vyjedou zdola, jako by byly schované za hranou */
-.pohyb main :is(.slozeny:not(.je) span,:is(.titulek h1,section>h2:not(.slozeny),section>div>h2:not(.slozeny),.den):not(.je)){opacity:0}
-.pohyb main :is(.slozeny.je span,.je:is(.titulek h1,section>h2:not(.slozeny),section>div>h2:not(.slozeny),.den)){animation:vyjed .9s var(--ven) backwards}
+.pohyb main :is(.slozeny:not(.je) span,:is(.titulek h1,section>h2:not(.slozeny),section>div>h2:not(.slozeny)):not(.je)){opacity:0}
+.pohyb main :is(.slozeny.je span,.je:is(.titulek h1,section>h2:not(.slozeny),section>div>h2:not(.slozeny))){animation:vyjed .9s var(--ven) backwards}
 .pohyb main .slozeny.je span:nth-child(2){animation-delay:.09s}
 .pohyb main .slozeny.je span:nth-child(3){animation-delay:.18s}
 @keyframes vyjed{from{translate:0 100%;clip-path:inset(-.1em -1em 100%)}to{translate:0;clip-path:inset(-.3em -1em -.3em)}}
@@ -88,5 +88,5 @@ dialog .bar button{transition:background .2s}
 @keyframes posun{from{translate:0 -12%}to{translate:0 0}}
 @keyframes posun-zahlavi{from{translate:0 -90px}to{translate:0 0}}
 
-@media print{.pohyb main :is(img,h1,h2,h2 span,.den){filter:none!important;opacity:1!important;animation:none!important}}
+@media print{.pohyb main :is(img,h1,h2,h2 span){filter:none!important;opacity:1!important;animation:none!important}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}

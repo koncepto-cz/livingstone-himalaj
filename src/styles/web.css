@@ -277,8 +277,8 @@ section{position:relative;padding:var(--y) var(--m)}
 /* Nadpis vlevo, text vpravo */
 .cast{display:grid;gap:24px}.cast+.cast{margin-top:56px}
 .cast>.nad:empty{display:none}
-.cast .nad img{height:auto;margin-top:20px}
-.den{font:800 var(--p64)/1.05 var(--disp)}
+.cast .nad img{height:auto;margin-top:8px}.cast .nad h2+img{margin-top:20px}
+.datum{margin-top:20px}
 .vedlesebe{display:flex;flex-wrap:wrap;gap:24px 72px;margin-top:40px}.vedlesebe .text{flex:0 1 330px}
 .b-bila+.b-bila,.obrazek+.casti.b-bila,.casti.b-bila+.obrazek,.obrazek+.obrazek{padding-top:0}
 .obrazek{padding:var(--y) var(--m)}.obrazek img{width:auto;height:auto;max-height:min(1000px,110svh)}
@@ -289,7 +289,7 @@ section{position:relative;padding:var(--y) var(--m)}
 .casti.b-cerna{padding-top:10px}.b-cerna:has(+.galerie){padding-bottom:60px}
 @media(min-width:1200px){
  .cast{grid-template-columns:min(432px,33%) minmax(0,792px);gap:72px}.cast+.cast{margin-top:88px}
- .cast>.nad:empty{display:block}
+ .cast>.nad:empty{display:block}.datum{margin-top:28px}
  .obrazek{padding-left:calc(var(--m) + min(432px,(100vw - 2*var(--m))*.33) + 72px)}.obrazek img{max-width:min(100%,860px)}
 }
 @media(min-width:1920px){.cast{grid-template-columns:560px 860px;gap:88px}.obrazek{padding-left:calc(var(--m) + 648px)}}
@@ -383,12 +383,23 @@ section{position:relative;padding:var(--y) var(--m)}
  .grid .cela:nth-child(n){grid-column:1/-1;aspect-ratio:2}.grid .siroka:nth-child(n){grid-column:span 4}.grid .vysoka:nth-child(n){aspect-ratio:auto;position:relative}.vysoka img{position:absolute;inset:0}.grid .pulka:nth-child(n){grid-column:span 3}
 }
 @media(min-width:1920px){.cerna.galerie{padding-bottom:var(--y)}}
-dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh}
+/* Prohlížení fotky. Fotka je vždy celá a nikdy větší než její soubor (--w × --h). */
+dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden;touch-action:pinch-zoom;--sirka:100vw;--vyska:100dvh - 200px}
 dialog[open]{display:grid;place-items:center}
-dialog::backdrop{background:#050505f2}
-dialog img{max-width:94vw;max-height:80dvh}
-dialog .bar{position:absolute;inset:auto 0 20px;display:flex;justify-content:center;gap:10px}
-dialog .bar button{min-width:56px;height:56px;padding:0 18px;border:0;background:#fff;color:var(--ink);font:600 16px var(--sans);border-radius:2px;cursor:pointer}
+dialog::backdrop{background:#050505d1}
+dialog img{width:min(var(--w)*1px,var(--sirka),(var(--vyska))*var(--w)/var(--h));height:auto;aspect-ratio:var(--w)/var(--h);background:#1c1f22 center/cover}
+dialog button{position:absolute;display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:2px;background-color:transparent;color:#fff;cursor:pointer}
+dialog svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:3}
+dialog [data-krok]{bottom:24px}dialog [data-krok="-1"]{left:12px}dialog [data-krok="1"]{right:12px}
+dialog [data-zavrit]{top:8px;right:8px}
+dialog .pocet{position:absolute;bottom:42px;font-size:18px;pointer-events:none}
+@media(min-width:768px),(orientation:landscape){
+ dialog{--sirka:100vw - 208px;--vyska:100dvh - 96px}
+ dialog [data-krok]{top:50%;bottom:auto;translate:0 -50%}
+ dialog [data-krok="-1"]{left:max(20px,50vw - 888px)}dialog [data-krok="1"]{right:max(20px,50vw - 888px)}
+ dialog [data-zavrit]{top:20px;right:20px}
+ dialog .pocet{top:38px;bottom:auto;left:32px}
+}
 
 /* Patička */
 footer{background:var(--ink);color:#fff;padding:36px var(--m);display:flex;flex-direction:column;align-items:flex-start;gap:22px;font-size:18px}

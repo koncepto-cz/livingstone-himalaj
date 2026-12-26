@@ -16,7 +16,7 @@ const dalsi = (await vypis('novinky')).filter((n) => n.url !== `/novinka/${slug}
 ---
 <Zaklad titulek={entry.nadpis}>
   <Titulek nadpis={entry.nadpis} fotka={velka ? entry.fotka : null} mensi zpet={{ url: '/novinky/', text: 'Novinky' }} />
-  <Casti obsah={entry.text} nazev={entry.nadpis} perex vlevo={ceskeDatum(entry.datum)}>
+  <Casti obsah={entry.text} nazev={entry.nadpis} perex datum={ceskeDatum(entry.datum)}>
     {!velka && <Fotka slot="vlevo" src={entry.fotka} sizes="(max-width: 1199px) 90vw, 500px" />}
   </Casti>
   <section class="dalsi-novinky"><h2>Novinky</h2><Radky polozky={dalsi} /><a class="vic" href="/novinky/">Všechny novinky</a></section>
