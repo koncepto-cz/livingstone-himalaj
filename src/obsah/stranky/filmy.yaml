@@ -1,56 +1,34 @@
 nadpis: Filmy
-barva: zluta
 sekce:
-- discriminant: text
-  value:
-    text: '## Filmy ve spolupráci s Livingstone
+  - discriminant: text
+    value:
+      text: |-
+        ## Filmy ve spolupráci s Livingstone
 
+        Unikátní filmy z našich výprav jsou netradičním dárkem. Všechny DVD lze objednat v cestovní kanceláři LIVINGSTONE.
 
-      Unikátní filmy z našich výprav jsou netradičním dárkem. Všechny DVD lze objednat v cestovní kanceláři LIVINGSTONE.
-
-
-      **[Objednávky zde](http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/).**'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/filmy/sekce/1/value/fotka.jpg
-    odkaz: ''
-    text: '## [Bhután](http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/bhutan/)
-
-
-      Film slovenského režiséra Pala Barabáše natočený ve spolupráci s CK LIVINGSTONE. Říká se, že na Bhután zapomněli lidé, ale nikdy ne bohové. Starodávné horské království domorodci nazývají po svém – Země hřmícího draka. Putování zapomenutou krajinou, ve které lidé uctívají všechno živé, je povídáním o štěstí. Vnitřní pokoj tu je cenější, než shon za materiálnem světa a harmonie s přírodou jsou všemu nadřazené principy. Dobrý král se stará o blaho poddaných. Namísto hrubého domácího produktu převládá hrubé domácí štěstí. Texty ve spolupráci s Rudolfem Švaříčkem.
-
-
-      Cena: 220 Kč'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/filmy/sekce/2/value/fotka.jpg
-    odkaz: ''
-    text: '## [Cesta otevřené mysli](http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/cesta-otevrene-mysli/)
-
-
-      Záznam přednášky Jeho Svatosti Dalajlámy „Cesta otevřené mysli“ , která se konala 11.října 2006 v Basketbalové hale Sparty Praha v Praze. Film natočen ve spolupráci s CK LIVINGSTONE.
-
-
-      Cena: 90 Kč'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/filmy/sekce/3/value/fotka.jpg
-    odkaz: ''
-    text: '## [V kruhu znovuzrození](http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/v-kruhu-znovuzrozeni/)
-
-
-      Režisér Viliam Poltikovič natočil množství skvělých příběhů, má za sebou 150 filmů. Za nejlepší z jeho filmotéky považujeme magický Tibet s nejposvátnější horou Kailás. Právě toto dílo se nám daří vydat na DVD. Užijme si je všichni! Nejen milovníci Tibetu, duchovna a mystiky… Hlavním motivem filmu je pouť kolem nejposvátnější hory Kailás, uctívané buddhisty, hinduisty, džinisty i bönisty. Kailás je považován za střed světa a osu vesmíru. Hora má magický tvar pyramidy, na každou světovou stranu pod ní pramení velká asijská řeka. Cesta kolem symbolu západního Tibetu představuje náročnou i zajímavou náboženskou pouť. Okruh symbolizuje etapy života, smrti, přechodový stav bardo i nový život. Poznáme život Tibeťanů a jejich duchovní pojímání světa. Přejí si spokojenost všech lidí. Tedy štěstí i Vaše…
-
-
-      Cena: 150 Kč'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/filmy/sekce/4/value/fotka.jpg
-    odkaz: ''
-    text: '## [Dalajláma](http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/dalajlama/)
-
-
-      Audience u dalajlamy, zásadní místa buddhismu i příjemná společna ukáže nový film režiséra Viliama Poltikoviče. Natáčeli jsme v Indii, Nepálu, Tibetu, Laosu, na Srí Lance… Dalajlama je obrovská osobnost i prima člověk s nadhledem a skvělým humorem. Dopřejte si na námi vydaném DVD.
-
-
-      Cena: 150 Kč'
+        **[Objednávky zde](http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/).**
+      barva: bila
+  - discriminant: knihy
+    value:
+      polozky:
+        - fotka: /src/assets/img/stranky/filmy/sekce/1/value/polozky/0/fotka.jpg
+          nadpis: Bhután
+          odkaz: http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/bhutan/
+          text: Film slovenského režiséra Pala Barabáše natočený ve spolupráci s CK LIVINGSTONE. Říká se, že na Bhután zapomněli lidé, ale nikdy ne bohové. Starodávné horské království domorodci nazývají po svém – Země hřmícího draka. Putování zapomenutou krajinou, ve které lidé uctívají všechno živé, je povídáním o štěstí. Vnitřní pokoj tu je cenější, než shon za materiálnem světa a harmonie s přírodou jsou všemu nadřazené principy. Dobrý král se stará o blaho poddaných. Namísto hrubého domácího produktu převládá hrubé domácí štěstí. Texty ve spolupráci s Rudolfem Švaříčkem.
+          cena: 'Cena: 220 Kč'
+        - fotka: /src/assets/img/stranky/filmy/sekce/1/value/polozky/1/fotka.jpg
+          nadpis: Cesta otevřené mysli
+          odkaz: http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/cesta-otevrene-mysli/
+          text: Záznam přednášky Jeho Svatosti Dalajlámy „Cesta otevřené mysli“ , která se konala 11.října 2006 v Basketbalové hale Sparty Praha v Praze. Film natočen ve spolupráci s CK LIVINGSTONE.
+          cena: 'Cena: 90 Kč'
+        - fotka: /src/assets/img/stranky/filmy/sekce/1/value/polozky/2/fotka.jpg
+          nadpis: V kruhu znovuzrození
+          odkaz: http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/v-kruhu-znovuzrozeni/
+          text: Režisér Viliam Poltikovič natočil množství skvělých příběhů, má za sebou 150 filmů. Za nejlepší z jeho filmotéky považujeme magický Tibet s nejposvátnější horou Kailás. Právě toto dílo se nám daří vydat na DVD. Užijme si je všichni! Nejen milovníci Tibetu, duchovna a mystiky… Hlavním motivem filmu je pouť kolem nejposvátnější hory Kailás, uctívané buddhisty, hinduisty, džinisty i bönisty. Kailás je považován za střed světa a osu vesmíru. Hora má magický tvar pyramidy, na každou světovou stranu pod ní pramení velká asijská řeka. Cesta kolem symbolu západního Tibetu představuje náročnou i zajímavou náboženskou pouť. Okruh symbolizuje etapy života, smrti, přechodový stav bardo i nový život. Poznáme život Tibeťanů a jejich duchovní pojímání světa. Přejí si spokojenost všech lidí. Tedy štěstí i Vaše…
+          cena: 'Cena: 150 Kč'
+        - fotka: /src/assets/img/stranky/filmy/sekce/1/value/polozky/3/fotka.jpg
+          nadpis: Dalajláma
+          odkaz: http://www.livingstone.cz/vystavy-a-promitani/nase-knihy-a-dvd/dalajlama/
+          text: Audience u dalajlamy, zásadní místa buddhismu i příjemná společna ukáže nový film režiséra Viliama Poltikoviče. Natáčeli jsme v Indii, Nepálu, Tibetu, Laosu, na Srí Lance… Dalajlama je obrovská osobnost i prima člověk s nadhledem a skvělým humorem. Dopřejte si na námi vydaném DVD.
+          cena: 'Cena: 150 Kč'

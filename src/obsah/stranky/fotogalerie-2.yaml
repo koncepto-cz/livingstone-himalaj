@@ -1,12 +1,5 @@
 nadpis: Fotogalerie
-barva: cervena
 sekce:
-- discriminant: vypis
-  value:
-    nadpis: ''
-    co: galerie
-    pocet: null
-    odkaz_text: ''
-    odkaz: ''
-    barva: bila
-    kotva: ''
+  - discriminant: vypis
+    value:
+      co: galerie

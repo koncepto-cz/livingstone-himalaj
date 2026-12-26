@@ -8,8 +8,8 @@ const v = Astro.props;
 const termin = [ceskeDatum(v.od), ceskeDatum(v.do)].filter(Boolean).join(' – ');
 const konec = skoncila(v.do);
 ---
-<section class:list={['visit', `b-${v.barva}`]} id={v.kotva || undefined}>
-  <h2>{v.nadpis}</h2>
+<section class="navsteva b-modra" id={v.kotva || undefined}>
+  <h2 class="maly">{v.nadpis}</h2>
   {/* Statická stránka se sama nepřegeneruje, proto konec výstavy hlídá i skript v prohlížeči. */}
   <div data-konec={v.text_po_skonceni ? v.do : undefined}>
     <p class="place" data-kdy="pred" hidden={konec && !!v.text_po_skonceni}>{[v.misto, termin].filter(Boolean).join(', ')}</p>

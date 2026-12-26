@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Galerie from '../../bloky/Galerie.astro';
-import Text from '../../components/Text.astro';
+import Casti from '../../components/Casti.astro';
 import Titulek from '../../components/Titulek.astro';
 import Zaklad from '../../layouts/Zaklad.astro';
 import { obsah } from '../../obsah.ts';
@@ -10,7 +10,7 @@ export const getStaticPaths = (async () =>
 const { entry } = Astro.props;
 ---
 <Zaklad titulek={entry.nadpis}>
-  <Titulek nadpis={entry.nadpis} barva="cervena" zpet={{ url: '/fotogalerie-2/', text: 'Fotogalerie' }} />
-  <div class="obsah"><div class="clanek"><Text obsah={entry.text} /></div></div>
-  <Galerie fotky={entry.fotky} />
+  <Titulek nadpis={entry.nadpis} mensi zpet={{ url: '/fotogalerie-2/', text: 'Fotogalerie' }} />
+  <Casti obsah={entry.text} nazev={entry.nadpis} barva="cerna" />
+  <Galerie fotky={entry.fotky} tmava />
 </Zaklad>

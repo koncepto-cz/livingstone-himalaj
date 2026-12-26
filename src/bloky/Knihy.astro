@@ -1,0 +1,19 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Text from '../components/Text.astro';
+import { adresa } from '../odkazy.ts';
+type Props = HodnotaSekce<'knihy'>;
+---
+<section class="knihy">
+  {Astro.props.polozky.map((k) => (
+    <article>
+      <div class="obal"><Fotka src={k.fotka} sizes="340px" /></div>
+      <div>
+        <h2>{adresa(k.odkaz) ? <a href={adresa(k.odkaz)} target="_blank" rel="noopener">{k.nadpis}</a> : k.nadpis}</h2>
+        <Text obsah={k.text} />
+        {k.cena && <p class="cena">{k.cena}</p>}
+      </div>
+    </article>
+  ))}
+</section>

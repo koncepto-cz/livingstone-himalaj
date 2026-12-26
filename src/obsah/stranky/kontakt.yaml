@@ -1,44 +1,26 @@
 nadpis: Kontakt
-barva: modra
 sekce:
-- discriminant: text
-  value:
-    text: '## Místo konání a otevírací doba
-
-
-      Pro skupiny (min. 10 osob) je možné domluvit individuální prohlídku i během týdne. Objednávejte prosím na\
-
-      tel: **777 892 512** nebo e-mailu: **[magickyhimalaj@livingstone.cz](mailto:magickyhimalaj@livingstone.cz)** .
-
-
-      ### Otevírací doba:
-
-
-      Připravuje se.
-
-
-      ## Areál LVT
-
-
-      Připravuje se.
-
-
-      ## Pořadatel výstavy
-
-
-      ## CK Livingstone
-
-
-      Marešova 14\
-
-      602 00 Brno\
-
-      Mob: +420 603 877 182 • Tel: +420 542 214 645\
-
-      [www.livingstone.cz](http://www.livingstone.cz)
-
-
-      ## Kontaktujte nás
-
-
-      Máte-li k výstavě jakýkoliv dotaz, napište nám. Rádi vám odpovíme.'
+  - discriminant: text
+    value:
+      text: "## Místo konání a otevírací doba\n\nPro skupiny (min. 10 osob) je možné domluvit individuální prohlídku i během týdne. Objednávejte prosím na\\\ntel: **777 892 512** nebo\_e-mailu:\_**[magickyhimalaj@livingstone.cz](mailto:magickyhimalaj@livingstone.cz)**\_.\n\n### Otevírací doba:\n\nPřipravuje se.\n\n### Areál LVT\n\nPřipravuje se."
+      barva: bila
+  - discriminant: barevny
+    value:
+      nad: Pořadatel výstavy
+      nadpis: CK Livingstone
+      text: |-
+        Marešova 14\
+        602 00 Brno\
+        Mob: +420 603 877 182 • Tel: +420 542 214 645\
+        [www.livingstone.cz](http://www.livingstone.cz)
+      velky_odkaz: ''
+      odkaz: ''
+      barva: modra
+  - discriminant: barevny
+    value:
+      nad: ''
+      nadpis: Kontaktujte nás
+      text: "Máte-li\_k výstavě jakýkoliv dotaz, napište nám. Rádi vám odpovíme."
+      velky_odkaz: magickyhimalaj@livingstone.cz
+      odkaz: mailto:magickyhimalaj@livingstone.cz
+      barva: zluta

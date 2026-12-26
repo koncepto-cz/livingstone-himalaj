@@ -1,0 +1,14 @@
+---
+import Fotka from './Fotka.astro';
+interface Props { polozky: { fotka: string | null; nadpis: string; text?: string; url?: string }[]; dlouhe?: boolean; uroven?: 'h2' | 'h3' }
+const { polozky, dlouhe, uroven: Uroven = 'h3' } = Astro.props;
+---
+<ul class:list={['dlazdice', dlouhe && 'dlouhe']}>
+  {polozky.map((p) => (
+    <li>
+      <span class="ram"><Fotka src={p.fotka} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 45vw, 800px" /></span>
+      <Uroven>{p.url ? <a href={p.url}>{p.nadpis}</a> : p.nadpis}</Uroven>
+      {p.text && <p>{p.text}</p>}
+    </li>
+  ))}
+</ul>

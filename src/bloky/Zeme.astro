@@ -1,0 +1,11 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Nadpis from '../components/Nadpis.astro';
+type Props = HodnotaSekce<'zeme'>;
+const { nad, nadpis, text, polozky, kotva } = Astro.props;
+---
+<section class="zeme" id={kotva || undefined}>
+  <div class="uvodem"><Nadpis nad={nad} nadpis={nadpis} />{text && <p>{text}</p>}</div>
+  <ul>{polozky.map((z) => <li><Fotka src={z.fotka} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 60vw, 45vw" /><h3>{z.nazev}</h3></li>)}</ul>
+</section>

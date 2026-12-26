@@ -1,0 +1,6 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+type Props = HodnotaSekce<'seznam'>;
+const { nadpis, polozky } = Astro.props;
+---
+<section class="seznam tmavy"><h2>{nadpis}</h2><ul>{polozky.map((p) => <li><h3>{p.nazev}</h3><p>{p.text}</p></li>)}</ul></section>

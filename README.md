@@ -34,14 +34,20 @@ Texty jsou převzaté beze změny z původního webu včetně překlepů. Měnit
 | `keystatic.config.ts` | Formuláře administrace |
 | `src/bloky/` | Jeden soubor = jedna sekce stránky |
 | `src/components/Sekce.astro` | Která sekce z administrace se vykreslí kterým souborem |
-| `src/components/` | Hlavička, patička, praporky, fotka |
-| `src/styles/web.css` | Barvy, písma a vzhled |
+| `src/components/` | Hlavička, patička, záhlaví stránky, nadpis, fotka a další společné části |
+| `src/styles/web.css` | Barvy, písma, zlomy a vzhled |
 
 Nová sekce: přidej její pole do `keystatic.config.ts`, soubor do `src/bloky/` a propoj je v `Sekce.astro`.
 
+## Vzhled
+
+Web odpovídá návrhu ve Figmě (varianta B). Zlomy: mobil do 767 px, tablet od 768, počítač od 1200, velký monitor od 1920. Obsah je široký nejvýš 1680 px, přes celou šířku jdou jen barvy a vybrané fotky, a to nejvýš 2560 px. Velikosti nadpisů a okraje jsou jako proměnné na začátku `web.css`.
+
+Fotka novinky se ukáže přes celou šířku, jen když má aspoň 1200 px. Menší zůstane v původní velikosti, aby nebyla rozmazaná.
+
 ## Nasazení
 
-Netlify je napojené na větev `main`. Každé nahrání do ní web znovu sestaví a zveřejní. Nastavení je v `netlify.toml`, zatím včetně zákazu pro vyhledávače, který se před přepnutím ostré domény smaže.
+Netlify je napojené na větev `main`. Každé nahrání do ní web znovu sestaví a zveřejní, proto rozpracované věci patří do větve `ladeni`. Nastavení je v `netlify.toml`, zatím včetně zákazu pro vyhledávače, který se před přepnutím ostré domény smaže.
 
 Tarif Netlify zdarma má 300 kreditů měsíčně, jedno zveřejnění stojí 15 a 1 GB přenosu 20. Zdarma jde napojit jen veřejný repozitář organizace.
 

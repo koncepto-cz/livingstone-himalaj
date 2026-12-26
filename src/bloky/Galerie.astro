@@ -1,33 +1,38 @@
 ---
-import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import Fotka from '../components/Fotka.astro';
-interface Props { nadpis?: string; fotky: readonly { fotka: string | null; popis: string }[]; barva?: string; kotva?: string }
-const { nadpis, barva = 'bila', kotva } = Astro.props;
-const soubory = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG}');
-const fotky = await Promise.all(
-  Astro.props.fotky.flatMap(({ fotka, popis }) => {
-    const nacti = fotka && soubory[fotka];
-    return nacti ? [nacti().then(async ({ default: src }) => ({ fotka, popis, velka: (await getImage({ src, width: Math.min(1600, src.width), quality: 80 })).src }))] : [];
-  }),
-);
-// Mozaika: deset fotek přesně vyplní čtyři řady po čtyřech polích, zbytek doplní poslední řady beze zbytku.
-const DESET = ['big', '', '', 'tall', '', 'wide', '', '', 'wide', ''];
-const ZBYTEK: Record<number, string[]> = { 0: [], 1: ['full4'], 2: ['wide', 'wide'], 3: ['wide', '', ''] };
-const celych = Math.floor(fotky.length / 10) * 10;
-const tvar = (i: number) => {
-  if (i < celych) return DESET[i % 10];
-  const zbyva = fotky.length - celych;
-  const j = i - celych;
-  return j < zbyva % 4 ? ZBYTEK[zbyva % 4]![j] : '';
-};
+import { najdiFotku } from '../fotky.ts';
+interface Props { nadpis?: string; fotky: readonly { fotka: string | null; popis: string }[]; tmava?: boolean }
+const { nadpis, tmava } = Astro.props;
+type Snimek = { fotka: string; popis: string; velka: string; naVysku: boolean };
+const vse: Snimek[] = [];
+for (const { fotka, popis } of Astro.props.fotky) {
+  const src = await najdiFotku(fotka);
+  if (src && fotka) vse.push({ fotka, popis, velka: (await getImage({ src, width: Math.min(1600, src.width), quality: 80 })).src, naVysku: src.height > src.width });
+}
+// Mozaika na počítači má šest sloupců. Fotky na výšku přednostně patří do úzkých vysokých polí.
+const RADY = [['cela'], ['tretina', 'tretina', 'tretina'], ['siroka', 'vysoka'], ['tretina', 'tretina', 'tretina'], ['vysoka', 'siroka']];
+const ZBYTEK: Record<number, string[]> = { 1: ['cela'], 2: ['pulka', 'pulka'] };
+const naSirku = vse.filter((f) => !f.naVysku);
+const naVysku = vse.filter((f) => f.naVysku);
+const fotky: (Snimek & { tvar: string })[] = [];
+for (let i = 0; naSirku.length + naVysku.length; i++) {
+  const zbyva = naSirku.length + naVysku.length;
+  const rada = RADY[i % RADY.length]!;
+  for (const tvar of zbyva < rada.length ? ZBYTEK[zbyva]! : rada) {
+    const f = (tvar === 'vysoka' ? naVysku.shift() ?? naSirku.shift() : naSirku.shift() ?? naVysku.shift())!;
+    fotky.push({ ...f, tvar });
+  }
+}
+// Na mobilu se střídá jedna fotka přes celou šířku a dvě dvojice.
+const posledniCela = [2, 4].includes(fotky.length % 5);
 ---
-<section class:list={['gallery', `b-${barva}`]} id={kotva || undefined}>
-  {nadpis && <div class="head"><h2>{nadpis}</h2></div>}
+<section class:list={['galerie', tmava && 'cerna']}>
+  {nadpis && <h2>{nadpis}</h2>}
   <div class="grid">
     {fotky.map((f, i) => (
-      <button type="button" class={tvar(i)} data-velka={f.velka} data-popis={f.popis} aria-label={`Zvětšit: ${f.popis || `fotka ${i + 1}`}`}>
-        <Fotka src={f.fotka} alt={f.popis} sizes={tvar(i) ? '(max-width: 800px) 100vw, 50vw' : '(max-width: 800px) 50vw, 25vw'} />
+      <button type="button" class:list={[f.tvar, posledniCela && i === fotky.length - 1 && 'm-cela']} data-velka={f.velka} data-popis={f.popis} aria-label={`Zvětšit: ${f.popis || `fotka ${i + 1}`}`}>
+        <Fotka src={f.fotka} alt={f.popis} sizes={f.tvar === 'cela' ? '(max-width: 1799px) 100vw, 1680px' : f.tvar === 'siroka' ? '(max-width: 767px) 100vw, 66vw' : '(max-width: 767px) 50vw, 33vw'} />
       </button>
     ))}
   </div>
@@ -41,7 +46,7 @@ const tvar = (i: number) => {
   </dialog>
 </section>
 <script>
-  document.querySelectorAll<HTMLElement>('.gallery').forEach((sekce) => {
+  document.querySelectorAll<HTMLElement>('.galerie').forEach((sekce) => {
     const okno = sekce.querySelector('dialog')!;
     const obraz = okno.querySelector('img')!;
     let ted = 0;

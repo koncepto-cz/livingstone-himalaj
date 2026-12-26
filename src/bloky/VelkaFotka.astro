@@ -1,12 +1,11 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
 import Fotka from '../components/Fotka.astro';
-import { radky } from '../odkazy.ts';
+import Nadpis from '../components/Nadpis.astro';
 type Props = HodnotaSekce<'velka_fotka'>;
-const { napis, text, fotka, popis, kotva } = Astro.props;
+const { nad, nadpis, fotka, popis, kotva } = Astro.props;
 ---
-<section class="lands" id={kotva || undefined}>
-  <Fotka src={fotka} alt={popis} />
-  <ul>{radky(napis).map((r) => <li>{r}</li>)}</ul>
-  <p>{text}</p>
+<section class="velka-fotka" id={kotva || undefined}>
+  <Fotka src={fotka} alt={popis} sizes="(max-width: 767px) 240vw, 100vw" />
+  <Nadpis nad={nad} nadpis={nadpis} />
 </section>

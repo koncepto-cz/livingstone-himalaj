@@ -1,0 +1,8 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Text from '../components/Text.astro';
+type Props = HodnotaSekce<'foto_text'>;
+const { fotka, popis, text } = Astro.props;
+---
+<section class="casti foto-text"><div class="cast"><Fotka src={fotka} alt={popis} sizes="(max-width: 1199px) 90vw, 560px" /><Text obsah={text} /></div></section>

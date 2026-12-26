@@ -1,23 +1,5 @@
 ---
-import Markdoc, { type Config, type Node } from '@markdoc/markdoc';
-import { adresa, jeVnejsi } from '../odkazy.ts';
-type Obsah = { node: Node };
-// Samostatné pole s textem se načítá až na vyžádání, text uvnitř sekcí přijde rovnou.
-interface Props { obsah: Obsah | (() => Promise<Obsah>); class?: string }
-const { obsah } = Astro.props;
-const { node } = typeof obsah === 'function' ? await obsah() : obsah;
-const config: Config = {
-  nodes: {
-    document: { ...Markdoc.nodes.document, render: undefined },
-    link: {
-      ...Markdoc.nodes.link,
-      transform(uzel, cfg) {
-        const href = adresa(uzel.attributes.href);
-        return new Markdoc.Tag('a', { href, ...(jeVnejsi(href) && { target: '_blank', rel: 'noopener' }) }, uzel.transformChildren(cfg));
-      },
-    },
-  },
-};
-const html = Markdoc.renderers.html(Markdoc.transform(node, config));
+import { html, uzly, type Obsah } from '../text.ts';
+interface Props { obsah: Obsah; class?: string }
 ---
-<div class:list={['text', Astro.props.class]} set:html={html} />
+<div class:list={['text', Astro.props.class]} set:html={html(await uzly(Astro.props.obsah))} />

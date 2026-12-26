@@ -1,12 +1,5 @@
 nadpis: Novinky
-barva: zluta
 sekce:
-- discriminant: vypis
-  value:
-    nadpis: ''
-    co: novinky
-    pocet: null
-    odkaz_text: ''
-    odkaz: ''
-    barva: bila
-    kotva: ''
+  - discriminant: vypis
+    value:
+      co: novinky

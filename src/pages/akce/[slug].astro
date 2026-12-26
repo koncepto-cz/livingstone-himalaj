@@ -1,20 +1,23 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Fotka from '../../components/Fotka.astro';
-import Text from '../../components/Text.astro';
+import Casti from '../../components/Casti.astro';
+import Program from '../../components/Program.astro';
 import Titulek from '../../components/Titulek.astro';
 import Zaklad from '../../layouts/Zaklad.astro';
 import { ceskeDatum, obsah } from '../../obsah.ts';
+import { bezOpakovani, html, program, uzly } from '../../text.ts';
 export const getStaticPaths = (async () =>
   (await obsah.collections.akce.all()).map(({ slug, entry }) => ({ params: { slug }, props: { entry } }))) satisfies GetStaticPaths;
 const { entry } = Astro.props;
+const vse = bezOpakovani(await uzly(entry.text), entry.nadpis);
+const dny = program(vse);
 ---
 <Zaklad titulek={entry.nadpis}>
-  <Titulek nadpis={entry.nadpis} barva="zelena" zpet={{ url: '/nejblizsi-akce/', text: 'Akce' }}>
+  <Titulek nadpis={entry.nadpis} mensi={entry.nadpis.length > 16} zpet={{ url: '/nejblizsi-akce/', text: 'Akce' }}>
     <p>{[entry.kdy || ceskeDatum(entry.od), entry.cena, entry.misto].filter(Boolean).join(' | ')}</p>
+    {!!dny?.uvod.length && <div class="text" set:html={html(dny.uvod)} />}
+    <div slot="vedle" class="plakat"><Fotka src={entry.fotka} hned sizes="(max-width: 1199px) 90vw, 432px" /></div>
   </Titulek>
-  <div class="obsah detail">
-    <Text obsah={entry.text} />
-    <Fotka src={entry.fotka} sizes="(max-width: 800px) 90vw, 45vw" />
-  </div>
+  {dny ? <Program dny={dny.dny} /> : <Casti obsah={entry.text} nazev={entry.nadpis} perex />}
 </Zaklad>

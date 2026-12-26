@@ -1,0 +1,10 @@
+---
+import { html, type Den } from '../text.ts';
+interface Props { dny: Den[] }
+---
+{Astro.props.dny.map((d, i) => (
+  <section class:list={['den-programu', i % 2 === 0 && 'tmavy']}>
+    <h2>{d.datum}</h2>
+    {d.polozky.map((p) => <div class="bod"><b>{p.cas}</b><div>{p.nadpis && <h3>{p.nadpis}</h3>}{!!p.uzly.length && <div class="text" set:html={html(p.uzly)} />}</div></div>)}
+  </section>
+))}

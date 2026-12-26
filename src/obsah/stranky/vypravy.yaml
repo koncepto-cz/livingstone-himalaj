@@ -1,152 +1,90 @@
 nadpis: Výpravy
-barva: zelena
+fotka: /src/assets/img/stranky/vypravy/fotka.jpg
 sekce:
-- discriminant: obrazek
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/0/value/fotka.jpg
-    popis: baner_CKL_Himalaj
-    odkaz: https://www.livingstone.cz/zajezdy/asie
-- discriminant: text
-  value:
-    text: '## HIMÁLAJ JE LÁSKA NA CELÝ ŽIVOT, CESTOVÁNÍ NEJSILNĚJŠÍ DROGA.
+  - discriminant: nadpis_fotka
+    value:
+      nad: HIMÁLAJ JE LÁSKA NA CELÝ ŽIVOT,
+      nadpis: CESTOVÁNÍ NEJSILNĚJŠÍ DROGA.
+      pod: ''
+      fotka: /src/assets/img/stranky/vypravy/sekce/0/value/fotka.jpg
+      popis: Poznávací zájezdy do Himálaje s CK Livingstone
+      odkaz_fotky: https://www.livingstone.cz/zajezdy/asie
+      strana: vpravo
+      text: |-
+        Cestování i lásce k horám jsme zcela propadli, „lítáme v tom“ naplno. V Himálaji jsme příjemně často. Zkuste to někdy s námi! Zjistíte, že jsme dobří nejen v Asii. Úspěšně jezdíme do celého světa!
 
-
-      Cestování i lásce k horám jsme zcela propadli, „lítáme v tom“ naplno. V Himálaji jsme příjemně často. Zkuste to někdy s námi! Zjistíte, že jsme dobří nejen v Asii. Úspěšně jezdíme do celého světa!
-
-
-      Těší se na vás Ruda Švaříček i všichni z CK LIVINGSTONE!
-
-
-      ## PESTRÁ NABÍDKA ZÁJEZDŮ NEJEN DO REGIONU HIMÁLAJE
-
-
-      Zajímavou akci uskutečníme i pro vás. Ano, i pro Vás! Připravíme i netradiční cesty na míru. Inspirací jsou naše atypické akce. Kontaktujte CK Livingstone.
-
-
-      ## Proč právě s CK Livingstone?
-
-
-      Cestujeme v malých skupinkách. Přes 20 let zkušeností. Individuální přístup. Kvalitní čeští průvodci, znalci oblasti. Rozmanité ostrovy nadělují unikátní zážitky. Bohaté zkušenosti vedou k zajímavým cílům. Zážitkové akce nadchnou všechny skupiny. Získejte na cestách novou energii! Odpočívejte aktivně! V každém věku…
-
-
-      ## Zažijte s námi Nepál, Indii, Tibet či Bhútán! Splňte si svůj sen!'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/2/value/fotka.jpg
-    odkaz: ''
-    text: '## [PEKING (ČÍNA) – LHASA (TIBET) – NEPÁL – INDIE – KOMFORTNĚJI](https://www.livingstone.cz/zajezdy/asie/cina-tibet-nepal-230)
-
-
-      Hlavní atrakce Pekingu. Tibetské “město bohů” – Lhasa. Šestidenní jízda po nejvýše položené silnici světa – vyhlášené Friendship Highway. Zajímavé zastávky v nejatraktivnějších místech s výhledem i na Mt. Everest. Svérázné horské městečko Pokhara. Lumbini, rodiště Buddhy. Plavba po posvátné řece Ganze. Spalovací gháty ve Varanásí. Jednodenní výlet do Agry na Taj Mahal. Kouzlo starého Díllí s mughalskými památkami.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/3/value/fotka.jpg
-    odkaz: ''
-    text: '## [NEPÁL – Everest Base Camp trek](https://www.livingstone.cz/zajezdy/asie/nepal-everest-base-camp-trek-233)
-
-
-      Oblíbený trek do základního tábora Everestu s výhledy na další osmitisícovky Lhotse, Cho Oyu, Makalu a půvabnou „sedmu“ Nuptse, pyramidu Pumori, elegantní Ama Dablam. Po legendárním ledovci Solo Khumbu se podíváme i do základního horolezeckého tábora, odkud vyrážejí expedice na nejvyšší vrchol světa. Možnost výstupu na vyhlídkovou horu Gokyo Ri (5 357 m), nezapomenutelný pohled na čtyři osmitisícovky najednou.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/4/value/fotka.jpg
-    odkaz: ''
-    text: '## [ZÁŽITKOVÝ NEPÁL – S pohodovým trekem](https://www.livingstone.cz/zajezdy/asie/zazitkovy-nepal-234)
-
-
-      Netroufáte si na dlouhý pochod ve velkých nadmořských výškách, ale přesto byste rádi „ochutnali“ himálajskou atmosféru? Uvidíte Mt. Everest stejně jako krásnou Ama Dablam. Namche Bazar – centrum šerpského národa, aklimatizační zastávka všech horolezeckých expedic. Buddhistická svatyně Thame gompa skrytá v horách. Památky Káthmándú a okolí.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/5/value/fotka.jpg
-    odkaz: ''
-    text: '## [ČÍNA – TIBET – NEPÁL – INDIE – Tibetské dobrodružství](https://www.livingstone.cz/zajezdy/asie/cina-tibet-nepal-indie-236)
-
-
-      Hlavní lákadla čínské metropole – náměstí Nebeského klidu, Zakázané město a Velká čínská zeď. Terakotová armáda a posvátná hora Emei Shan v blízkosti Chengdu. Chovná stanice chráněné pandy velké. Vysoko položená tibetská Lhasa. Přejezd po nejvyšší silnici světa Friendship Highway. Výhled na nejvyšší vrchol světa Mt. Everest. Starobylé Káthmándú, spalovací gháty ve Varanásí a nezapomenutelný pomník lásky Taj Mahal v Agře. Hlavní atrakce Starého i Nového Díllí.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/6/value/fotka.jpg
-    odkaz: ''
-    text: '## [NEPÁL – MUSTANG – Tajemný buddhistický svět](https://www.livingstone.cz/zajezdy/asie/nepal-mustang-237)
-
-
-      Tajemný Mustang opředený legendami s přetrvávajícím středověkým způsobem života. Po letité izolaci se uzavřená oblast nesměle odhaluje. Desetidenní trek s kompletním servisem (plná penze, služby nosičů, muly na nesení nákladů). Nejhlubší údolí světa, horská poušť, zelené vesničky, šťavnaté oázy i sedla s výhledy na osmitisícovky Annapurny a Dhaulaghirí. Posvátné hinduistické místo Muktinath. Historické Káthmándú. Možnost prodloužení o výlet do NP Chitwan.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/7/value/fotka.jpg
-    odkaz: ''
-    text: '## [NEPÁL – BHÚTÁN – ZÁPADNÍ BENGÁLSKO KOMFORTNĚJI](https://www.livingstone.cz/zajezdy/asie/nepal-bhutan-zapadni-bengalsko-238)
-
-
-      Poslední Šangri-la, tak je často přezdíván Bhútán, jedna z nejuzavřenějších zemí světa. Jen málokdo se může pochlubit, že Bhútán navštívil. Bhútánský král přísně dbá na to, aby množství cizinců nenarušilo tradiční kulturu tibetského buddhismu, která v hlubokých a obtížně dostupných himálajských údolích vzkvétá už po celá staletí. Uvidíme, jak pokrok může jít ruku v ruce s tradičními hodnotami. Na závěr si dopřejeme safari na sloním hřbetu v NP Jaldhapara, který je domovem nosorožce indického. Pro zájemce je možné před návštěvou Bhútánu ještě strávit několik dní v Káthmándském údolí v Nepálu. Navštívíme významné památky starobylých měst Káthmándú, Patánu a Bhaktapuru.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/8/value/fotka.jpg
-    odkaz: ''
-    text: '## [DÁRDŽILING – SIKKIM – BHÚTÁN – KÁTHMÁNDÚ – ČTYŘI KLENOTY HIMÁLAJE](https://www.livingstone.cz/zajezdy/asie/dardziling-sikkim-bhutan-kathmandu-239)
-
-
-      Čajová metropole Dárdžiling, kde roste nejlepší čaj na světě. Tajemný buddhistický Sikkim s Himálajem na dosah. Monumentální hrady a panenská příroda v tradičním království Bhútán. Kvůli přísné vízové politice navštěvuje zemi jen malé množství turistů a Bhútánci jsou tak stále věrní své starobylé buddhistické kultuře. Zájemci o prodlouženou variantu navštíví na začátku pamětihodnosti Káthmándského údolí, jehož kultura byla utvářena splýváním buddhismu a hinduismu.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/9/value/fotka.jpg
-    odkaz: ''
-    text: '## [TO NEJLEPŠÍ Z INDIE – Letecky ze severu na jih Indie](https://www.livingstone.cz/zajezdy/asie/to-nejlepsi-z-indie-228)
-
-
-      Nejatraktivnější místa indického subkontinentu. Památky UNESCO, bájné chrámy a slavné stavby muslimů, hinduistů i posvátná řeka Ganga. Barevný Radžastán. Jaipur, Růžové město. Agra proslulá indo-muslimskou architekturou s nezapomenutelnou návštěvou Taj Mahalu. Bombaj, brána Indie. Odpočinkový pobyt u Arabského moře. Exotická koření a rušné bazary.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/10/value/fotka.jpg
-    odkaz: ''
-    text: '## [NEPÁL – INDIE – KOMFORTNĚJI – Posvátná místa pod Himálajem](https://www.livingstone.cz/zajezdy/asie/nepal-indie-231)
-
-
-      To nejlepší z NEPÁLU a INDIE v komfortním balení. Během jedné cesty navštívíme buddhistická, hinduistická i islámská posvátná místa. Starobylé Káthmándské údolí. Možnost letu k nejvyšší hoře světa Mt. Everestu. Svérázné horské městečko Pokhara. Lumbini, rodiště Buddhy. Plavba po posvátné řece Ganze. Spalovací gháty ve Varanásí. Jednodenní výlet do Agry na Taj Mahal. Kouzlo starého Díllí s mughalskými památkami.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/11/value/fotka.jpg
-    odkaz: ''
-    text: '## [BAREVNÝ SVÁTEK HOLI – Fotoexpedice pestré Indie](https://www.livingstone.cz/zajezdy/asie/indie-fotoexpedice-235)
-
-
-      Staňte se svědky bouřlivých oslav a nejbizarnějších svátků světa. Zažijte nejbarevnější Holi v pestré Indii! Oslava příchodu jara, vítězství dobra nad zlem. Lidé se smějí, odpouštějí si a přejí „šťastný svátek Holi“. Zvesela prožijeme i Sikhskou slavnost Hola Mohála. Tradičně odění Sikhové, bohatý program. Jízda na koních, přehlídka bojových umění. Z akce přivezete parádní zážitky i fotky.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/12/value/fotka.jpg
-    odkaz: ''
-    text: '## [VÁNOCE A SILVESTR V JIŽNÍ INDII](https://www.livingstone.cz/zajezdy/asie/silvestr-v-jizni-indii-245)
-
-
-      Vánoce pod palmami pláží Goa. Badamí i Hampi. Národní park s šancí na tygry a slony. Tradiční svět izolovaného etnika Todů. Malý Silvestr v Modrých horách, Silvestr v exotickém Cochin. Romantické plavby po zajímavých říčních cestách. Omamné masáže i mystická širodara. Provoněný jih je plný mystiky. Možnost prodloužení o tropický ráj Andamanských ostrovů!'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/13/value/fotka.jpg
-    odkaz: ''
-    text: '## [SEVEROVÝCHODNÍ INDIE – OBLAST 7 SESTER – „ZAKÁZANÉ” STÁTY NA SILVESTRA](https://www.livingstone.cz/zajezdy/asie/severovychodni-indie-oblast-7-sester-299)
-
-
-      Angličané celou oblast nazývali 7 Sisters, čtyři státy – „sestry“ navštívíme. Vychutnáme lokality nejlepšího čaje světa, prozkoumáme oblasti rozličných etnik, zvyků a tradic. Projedeme velké území svérázných kmenů, kde se místy zastavil čas. Poznáme státy Assam – Meghalaya – Nagaland – Arunachal Pradesh. Výprava do záhadné severovýchodní INDIE vklíněné mezi Tibet, Bhútán, Barmu a Bangladéš.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/14/value/fotka.jpg
-    odkaz: ''
-    text: '## [BHÚTÁN – MALÝ SNOWMAN – Nejslavnější trek](https://www.livingstone.cz/zajezdy/asie/bhutan-maly-snowman-274)
-
-
-      Nejkrásnější trek světa pod posvátnou Čomolhari. Stará kupecká stezka směřuje až do Tibetu. Horské osady vzdálené civilizaci. Mimořádně barevný trek si užijeme nalehko! Špičkový servis s kuchaři a personálem starajícím se o zavazadla, batohy nesou muly… Účast česky mluvícího průvodce od 8 osob!'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/15/value/fotka.jpg
-    odkaz: ''
-    text: '## [PEKING (ČÍNA) – LHASA (TIBET) – KÁTHMÁNDÚ (NEPÁL) – KOMFORTNĚJI](https://www.livingstone.cz/zajezdy/asie/cina-tibet-nepal-indie-246)
-
-
-      Hlavní atrakce Pekingu. Tibetské „město bohů“ – Lhasa. Letní sídlo dalajlámů Norbulinka a sídlo Potala. Šestidenní jízda po nejvýše položené silnici světa – vyhlášené Friendship Highway. Zajímavé zastávky na nejatraktivnějších místech. Spatříme i Mt. Everest? Starobylé chrámy, svatyně a paláce Káthmándského údolí.'
-- discriminant: fotka_text
-  value:
-    fotka: /src/assets/img/stranky/vypravy/sekce/16/value/fotka.jpg
-    odkaz: ''
-    text: '## [TIBET – NEPÁL – Kailás, království Guge i Everest](https://www.livingstone.cz/zajezdy/asie/tibet-nepal-298)
-
-
-      Město bohů Lhasa. Nejvýše položená silnice světa Friendship Highway. Mystický Kailás je nejdůležitější horou pro světová náboženství. Třídenní trek kolem posvátné hory. Zářivě modré jezero Manasarovar. Tajemné království Guge. Bönistické kořeny říše Žamžung. Mystický západní Tibet. Nekonečné divoké prostory, pouště i polopouště. Základní tábor Everestu.'
+        Těší se na vás Ruda Švaříček i všichni z CK LIVINGSTONE!
+      kotva: ''
+  - discriminant: sloupce
+    value:
+      polozky:
+        - nadpis: PESTRÁ NABÍDKA ZÁJEZDŮ NEJEN DO REGIONU HIMÁLAJE
+          text: Zajímavou akci uskutečníme i pro vás. Ano, i pro Vás! Připravíme i netradiční cesty na míru. Inspirací jsou naše atypické akce. Kontaktujte CK Livingstone.
+        - nadpis: "Proč právě s\_CK Livingstone?"
+          text: "Cestujeme v malých skupinkách. Přes 20 let zkušeností. Individuální přístup. Kvalitní čeští průvodci, znalci oblasti.\_Rozmanité ostrovy nadělují unikátní zážitky. Bohaté zkušenosti vedou k zajímavým cílům. Zážitkové akce nadchnou všechny skupiny. Získejte na cestách novou energii! Odpočívejte aktivně! V každém věku…"
+  - discriminant: karty
+    value:
+      nad: Zažijte s námi
+      nadpis: Nepál, Indii, Tibet či Bhútán!
+      pod: Splňte si svůj sen!
+      polozky:
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/0/fotka.jpg
+          nadpis: PEKING (ČÍNA) – LHASA (TIBET) – NEPÁL – INDIE – KOMFORTNĚJI
+          odkaz: https://www.livingstone.cz/zajezdy/asie/cina-tibet-nepal-230
+          text: Hlavní atrakce Pekingu. Tibetské “město bohů” – Lhasa. Šestidenní jízda po nejvýše položené silnici světa – vyhlášené Friendship Highway. Zajímavé zastávky v nejatraktivnějších místech s výhledem i na Mt. Everest. Svérázné horské městečko Pokhara. Lumbini, rodiště Buddhy. Plavba po posvátné řece Ganze. Spalovací gháty ve Varanásí. Jednodenní výlet do Agry na Taj Mahal. Kouzlo starého Díllí s mughalskými památkami.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/1/fotka.jpg
+          nadpis: NEPÁL – Everest Base Camp trek
+          odkaz: https://www.livingstone.cz/zajezdy/asie/nepal-everest-base-camp-trek-233
+          text: Oblíbený trek do základního tábora Everestu s výhledy na další osmitisícovky Lhotse, Cho Oyu, Makalu a půvabnou „sedmu“ Nuptse, pyramidu Pumori, elegantní Ama Dablam. Po legendárním ledovci Solo Khumbu se podíváme i do základního horolezeckého tábora, odkud vyrážejí expedice na nejvyšší vrchol světa. Možnost výstupu na vyhlídkovou horu Gokyo Ri (5 357 m), nezapomenutelný pohled na čtyři osmitisícovky najednou.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/2/fotka.jpg
+          nadpis: ZÁŽITKOVÝ NEPÁL – S pohodovým trekem
+          odkaz: https://www.livingstone.cz/zajezdy/asie/zazitkovy-nepal-234
+          text: Netroufáte si na dlouhý pochod ve velkých nadmořských výškách, ale přesto byste rádi „ochutnali“ himálajskou atmosféru? Uvidíte Mt. Everest stejně jako krásnou Ama Dablam. Namche Bazar – centrum šerpského národa, aklimatizační zastávka všech horolezeckých expedic. Buddhistická svatyně Thame gompa skrytá v horách. Památky Káthmándú a okolí.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/3/fotka.jpg
+          nadpis: ČÍNA – TIBET – NEPÁL – INDIE – Tibetské dobrodružství
+          odkaz: https://www.livingstone.cz/zajezdy/asie/cina-tibet-nepal-indie-236
+          text: Hlavní lákadla čínské metropole – náměstí Nebeského klidu, Zakázané město a Velká čínská zeď. Terakotová armáda a posvátná hora Emei Shan v blízkosti Chengdu. Chovná stanice chráněné pandy velké. Vysoko položená tibetská Lhasa. Přejezd po nejvyšší silnici světa Friendship Highway. Výhled na nejvyšší vrchol světa Mt. Everest. Starobylé Káthmándú, spalovací gháty ve Varanásí a nezapomenutelný pomník lásky Taj Mahal v Agře. Hlavní atrakce Starého i Nového Díllí.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/4/fotka.jpg
+          nadpis: NEPÁL – MUSTANG – Tajemný buddhistický svět
+          odkaz: https://www.livingstone.cz/zajezdy/asie/nepal-mustang-237
+          text: Tajemný Mustang opředený legendami s přetrvávajícím středověkým způsobem života. Po letité izolaci se uzavřená oblast nesměle odhaluje. Desetidenní trek s kompletním servisem (plná penze, služby nosičů, muly na nesení nákladů). Nejhlubší údolí světa, horská poušť, zelené vesničky, šťavnaté oázy i sedla s výhledy na osmitisícovky Annapurny a Dhaulaghirí. Posvátné hinduistické místo Muktinath. Historické Káthmándú. Možnost prodloužení o výlet do NP Chitwan.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/5/fotka.jpg
+          nadpis: NEPÁL – BHÚTÁN – ZÁPADNÍ BENGÁLSKO KOMFORTNĚJI
+          odkaz: https://www.livingstone.cz/zajezdy/asie/nepal-bhutan-zapadni-bengalsko-238
+          text: Poslední Šangri-la, tak je často přezdíván Bhútán, jedna z nejuzavřenějších zemí světa. Jen málokdo se může pochlubit, že Bhútán navštívil. Bhútánský král přísně dbá na to, aby množství cizinců nenarušilo tradiční kulturu tibetského buddhismu, která v hlubokých a obtížně dostupných himálajských údolích vzkvétá už po celá staletí. Uvidíme, jak pokrok může jít ruku v ruce s tradičními hodnotami. Na závěr si dopřejeme safari na sloním hřbetu v NP Jaldhapara, který je domovem nosorožce indického. Pro zájemce je možné před návštěvou Bhútánu ještě strávit několik dní v Káthmándském údolí v Nepálu. Navštívíme významné památky starobylých měst Káthmándú, Patánu a Bhaktapuru.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/6/fotka.jpg
+          nadpis: DÁRDŽILING – SIKKIM – BHÚTÁN – KÁTHMÁNDÚ – ČTYŘI KLENOTY HIMÁLAJE
+          odkaz: https://www.livingstone.cz/zajezdy/asie/dardziling-sikkim-bhutan-kathmandu-239
+          text: Čajová metropole Dárdžiling, kde roste nejlepší čaj na světě. Tajemný buddhistický Sikkim s Himálajem na dosah. Monumentální hrady a panenská příroda v tradičním království Bhútán. Kvůli přísné vízové politice navštěvuje zemi jen malé množství turistů a Bhútánci jsou tak stále věrní své starobylé buddhistické kultuře. Zájemci o prodlouženou variantu navštíví na začátku pamětihodnosti Káthmándského údolí, jehož kultura byla utvářena splýváním buddhismu a hinduismu.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/7/fotka.jpg
+          nadpis: TO NEJLEPŠÍ Z INDIE – Letecky ze severu na jih Indie
+          odkaz: https://www.livingstone.cz/zajezdy/asie/to-nejlepsi-z-indie-228
+          text: Nejatraktivnější místa indického subkontinentu. Památky UNESCO, bájné chrámy a slavné stavby muslimů, hinduistů i posvátná řeka Ganga. Barevný Radžastán. Jaipur, Růžové město. Agra proslulá indo-muslimskou architekturou s nezapomenutelnou návštěvou Taj Mahalu. Bombaj, brána Indie. Odpočinkový pobyt u Arabského moře. Exotická koření a rušné bazary.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/8/fotka.jpg
+          nadpis: NEPÁL – INDIE – KOMFORTNĚJI – Posvátná místa pod Himálajem
+          odkaz: https://www.livingstone.cz/zajezdy/asie/nepal-indie-231
+          text: To nejlepší z NEPÁLU a INDIE v komfortním balení. Během jedné cesty navštívíme buddhistická, hinduistická i islámská posvátná místa. Starobylé Káthmándské údolí. Možnost letu k nejvyšší hoře světa Mt. Everestu. Svérázné horské městečko Pokhara. Lumbini, rodiště Buddhy. Plavba po posvátné řece Ganze. Spalovací gháty ve Varanásí. Jednodenní výlet do Agry na Taj Mahal. Kouzlo starého Díllí s mughalskými památkami.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/9/fotka.jpg
+          nadpis: BAREVNÝ SVÁTEK HOLI – Fotoexpedice pestré Indie
+          odkaz: https://www.livingstone.cz/zajezdy/asie/indie-fotoexpedice-235
+          text: Staňte se svědky bouřlivých oslav a nejbizarnějších svátků světa. Zažijte nejbarevnější Holi v pestré Indii! Oslava příchodu jara, vítězství dobra nad zlem. Lidé se smějí, odpouštějí si a přejí „šťastný svátek Holi“. Zvesela prožijeme i Sikhskou slavnost Hola Mohála. Tradičně odění Sikhové, bohatý program. Jízda na koních, přehlídka bojových umění. Z akce přivezete parádní zážitky i fotky.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/10/fotka.jpg
+          nadpis: VÁNOCE A SILVESTR V JIŽNÍ INDII
+          odkaz: https://www.livingstone.cz/zajezdy/asie/silvestr-v-jizni-indii-245
+          text: Vánoce pod palmami pláží Goa. Badamí i Hampi. Národní park s šancí na tygry a slony. Tradiční svět izolovaného etnika Todů. Malý Silvestr v Modrých horách, Silvestr v exotickém Cochin. Romantické plavby po zajímavých říčních cestách. Omamné masáže i mystická širodara. Provoněný jih je plný mystiky. Možnost prodloužení o tropický ráj Andamanských ostrovů!
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/11/fotka.jpg
+          nadpis: SEVEROVÝCHODNÍ INDIE – OBLAST 7 SESTER – „ZAKÁZANÉ” STÁTY NA SILVESTRA
+          odkaz: https://www.livingstone.cz/zajezdy/asie/severovychodni-indie-oblast-7-sester-299
+          text: Angličané celou oblast nazývali 7 Sisters, čtyři státy – „sestry“ navštívíme. Vychutnáme lokality nejlepšího čaje světa, prozkoumáme oblasti rozličných etnik, zvyků a tradic. Projedeme velké území svérázných kmenů, kde se místy zastavil čas. Poznáme státy Assam – Meghalaya – Nagaland – Arunachal Pradesh. Výprava do záhadné severovýchodní INDIE vklíněné mezi Tibet, Bhútán, Barmu a Bangladéš.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/12/fotka.jpg
+          nadpis: BHÚTÁN – MALÝ SNOWMAN – Nejslavnější trek
+          odkaz: https://www.livingstone.cz/zajezdy/asie/bhutan-maly-snowman-274
+          text: Nejkrásnější trek světa pod posvátnou Čomolhari. Stará kupecká stezka směřuje až do Tibetu. Horské osady vzdálené civilizaci. Mimořádně barevný trek si užijeme nalehko! Špičkový servis s kuchaři a personálem starajícím se o zavazadla, batohy nesou muly… Účast česky mluvícího průvodce od 8 osob!
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/13/fotka.jpg
+          nadpis: PEKING (ČÍNA) – LHASA (TIBET) – KÁTHMÁNDÚ (NEPÁL) – KOMFORTNĚJI
+          odkaz: https://www.livingstone.cz/zajezdy/asie/cina-tibet-nepal-indie-246
+          text: Hlavní atrakce Pekingu. Tibetské „město bohů“ – Lhasa. Letní sídlo dalajlámů Norbulinka a sídlo Potala. Šestidenní jízda po nejvýše položené silnici světa – vyhlášené Friendship Highway. Zajímavé zastávky na nejatraktivnějších místech. Spatříme i Mt. Everest? Starobylé chrámy, svatyně a paláce Káthmándského údolí.
+        - fotka: /src/assets/img/stranky/vypravy/sekce/2/value/polozky/14/fotka.jpg
+          nadpis: TIBET – NEPÁL – Kailás, království Guge i Everest
+          odkaz: https://www.livingstone.cz/zajezdy/asie/tibet-nepal-298
+          text: Město bohů Lhasa. Nejvýše položená silnice světa Friendship Highway. Mystický Kailás je nejdůležitější horou pro světová náboženství. Třídenní trek kolem posvátné hory. Zářivě modré jezero Manasarovar. Tajemné království Guge. Bönistické kořeny říše Žamžung. Mystický západní Tibet. Nekonečné divoké prostory, pouště i polopouště. Základní tábor Everestu.

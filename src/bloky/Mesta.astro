@@ -1,0 +1,37 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Nadpis from '../components/Nadpis.astro';
+import Tlacitko from '../components/Tlacitko.astro';
+type Props = HodnotaSekce<'mesta'>;
+const { nad, nadpis, pod, polozky, dalsi, odkaz_text, odkaz, kotva } = Astro.props;
+---
+<section class="mesta" id={kotva || undefined}>
+  <Nadpis nad={nad} nadpis={nadpis} pod={pod} />
+  <div class="snury">
+    <svg aria-hidden="true"></svg>
+    <ul>
+      {polozky.map((m) => <li><h3>{m.mesto}</h3><div>{m.misto && <p>{m.misto}</p>}<p>{m.roky}</p></div></li>)}
+      {dalsi && <li class="dalsi"><h3>{dalsi}</h3></li>}
+    </ul>
+  </div>
+  <Tlacitko text={odkaz_text} odkaz={odkaz} druh="odkaz" />
+</section>
+<script>
+  // Každá řada vlajek visí na prověšené šňůře. Překreslí se při změně šířky okna.
+  document.querySelectorAll<HTMLElement>('.snury').forEach((pas) => {
+    const svg = pas.querySelector('svg')!;
+    const vlajky = [...pas.querySelectorAll<HTMLElement>('li')];
+    const kresli = () => {
+      const W = pas.clientWidth;
+      const pruves = Math.max(16, Math.min(76, W * 0.036));
+      const rady = [...new Set(vlajky.map((v) => v.offsetTop))];
+      for (const v of vlajky) {
+        const t = (v.offsetLeft + v.offsetWidth / 2) / W;
+        v.style.translate = `0 ${Math.round(pruves * 4 * t * (1 - t))}px`;
+      }
+      svg.setAttribute('viewBox', `0 0 ${W} ${pas.clientHeight}`);
+      svg.innerHTML = rady.map((y) => `<path d="M0 ${y}Q${W / 2} ${y + 2 * pruves} ${W} ${y}"/>`).join('');
+    };
+    new ResizeObserver(kresli).observe(pas);
+  });
+</script>

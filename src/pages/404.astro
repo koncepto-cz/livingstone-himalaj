@@ -1,7 +1,10 @@
 ---
-import Titulek from '../components/Titulek.astro';
+import Fotka from '../components/Fotka.astro';
 import Zaklad from '../layouts/Zaklad.astro';
 ---
 <Zaklad titulek="Stránka nenalezena">
-  <Titulek nadpis="Stránka nenalezena"><p><a class="btn" href="/">Zpět na úvod</a></p></Titulek>
+  <section class="velka-fotka nenalezeno">
+    <Fotka src="/src/assets/img/galerie/region-himalaje/fotky/8/fotka.jpg" sizes="(max-width: 767px) 260vw, 100vw" hned />
+    <div><h1>Stránka nenalezena</h1><a class="btn zlute" href="/">Zpět na úvod</a></div>
+  </section>
 </Zaklad>

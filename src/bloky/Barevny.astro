@@ -1,0 +1,18 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Nadpis from '../components/Nadpis.astro';
+import Text from '../components/Text.astro';
+import { adresa } from '../odkazy.ts';
+import { uzly } from '../text.ts';
+type Props = HodnotaSekce<'barevny'>;
+const { nad, nadpis, text, velky_odkaz, odkaz, barva } = Astro.props;
+const href = adresa(odkaz);
+const maText = (await uzly(text)).length > 0;
+---
+{href && !velky_odkaz
+  ? <section class:list={['barevny', 'cely', `b-${barva}`]}><h2><a href={href}>{nadpis}</a></h2><span aria-hidden="true">→</span></section>
+  : <section class:list={['barevny', `b-${barva}`]}>
+      <Nadpis nad={nad} nadpis={nadpis} />
+      {maText && <Text obsah={text} />}
+      {href && <a class="velky" href={href}>{velky_odkaz}</a>}
+    </section>}

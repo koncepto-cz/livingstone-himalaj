@@ -1,11 +1,15 @@
 ---
-import Praporky from './Praporky.astro';
-interface Props { nadpis: string; barva?: string; zpet?: { url: string; text: string } }
-const { nadpis, barva = 'modra', zpet } = Astro.props;
+import Fotka from './Fotka.astro';
+interface Props { nadpis: string; fotka?: string | null; zpet?: { url: string; text: string }; mensi?: boolean }
+const { nadpis, fotka, zpet, mensi } = Astro.props;
 ---
-<header class:list={['titulek', `b-${barva}`]}>
-  <Praporky />
-  {zpet && <a href={zpet.url}>← {zpet.text}</a>}
-  <h1>{nadpis}</h1>
-  <slot />
+<header class:list={['titulek', fotka && 's-fotkou', mensi && 'mensi']}>
+  {fotka && <div class="ram"><Fotka src={fotka} hned /></div>}
+  <div class="in">
+    {zpet && !fotka && <a class="zpet" href={zpet.url}>← {zpet.text}</a>}
+    <h1>{nadpis}</h1>
+    {zpet && fotka && <a class="zpet" href={zpet.url}>← {zpet.text}</a>}
+    <slot />
+  </div>
+  <slot name="vedle" />
 </header>

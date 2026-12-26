@@ -1,18 +1,11 @@
 nadpis: Tajemná hora Kailás
-barva: modra
 sekce:
-- discriminant: text
-  value:
-    text: 'Tajemná hora Kailás je považována za střed světa a osu vesmíru, kolem které se vše otáčí. „Vzácný sněžný vrchol“ západního Tibetu je nejvýznamnější náboženský masiv planety. Koncentruje mystické duchovno, síla místa je mimořádná! Everest je vyšší, Kailás jej předčí atmosférou. Pohled na velkolepou krásu hory plní srdce radostí i děsem. Nezkameníme před kolosem ohromením…? Jako sídlo bohů uctívají Kailás všechny národy Himálaje i světová náboženství: buddhismus, hinduismus, bönismus, džinismus…\
-
-      Na úpatí hory meditoval tibetský světec Milaräpa, podle legendy zde vedl vítězný boj s bönistickým mágem Naro Bončhugem. Pod horou Kailás se poprvé milovali Šiva s Párvátí. Soumrak pod horou vdechne dávným bájím život i dnes. Kailás je mužským prvkem, jezero Manasaróvar ženským. Spojením protikladných sil vzniká harmonie. Pokochejme se pohledem, který odjakživa patřil výhradně bohům. Ráj se dá nalézt leckde na zemi. Vytvoříme si jej – nebo zničíme?!
-
-
-      Více o zajímavostech z regionu Himálaje se dozvíte v naší výstavě Magický Himálaj.\
-
-      Těšíme se na vás!'
-- discriminant: obrazek
-  value:
-    fotka: /src/assets/img/stranky/tajemna-hora-kailas/sekce/1/value/fotka.jpg
-    popis: ''
-    odkaz: ''
+  - discriminant: text
+    value:
+      text: "Tajemná hora Kailás je považována za střed světa a osu vesmíru, kolem které se vše otáčí. „Vzácný\_sněžný vrchol“ západního Tibetu je nejvýznamnější náboženský masiv planety. Koncentruje mystické\_duchovno, síla místa je mimořádná! Everest je vyšší, Kailás jej předčí atmosférou. Pohled na velkolepou\_krásu hory plní srdce radostí i děsem. Nezkameníme před kolosem ohromením…? Jako sídlo bohů uctívají\_Kailás všechny národy Himálaje i světová náboženství: buddhismus, hinduismus, bönismus, džinismus…\\\nNa úpatí hory meditoval tibetský světec Milaräpa, podle legendy zde vedl vítězný boj s bönistickým mágem\_Naro Bončhugem. Pod horou Kailás se poprvé milovali Šiva s Párvátí. Soumrak pod horou vdechne dávným\_bájím život i dnes. Kailás je mužským prvkem, jezero Manasaróvar ženským. Spojením protikladných sil\_vzniká harmonie. Pokochejme se pohledem, který odjakživa patřil výhradně bohům.\_Ráj se dá nalézt leckde na zemi. Vytvoříme si jej – nebo zničíme?!\n\nVíce o zajímavostech z regionu Himálaje se dozvíte v naší výstavě Magický Himálaj.\\\nTěšíme se na vás!"
+      barva: bila
+  - discriminant: obrazek
+    value:
+      fotka: /src/assets/img/stranky/tajemna-hora-kailas/sekce/1/value/fotka.jpg
+      popis: ''
+      odkaz: ''

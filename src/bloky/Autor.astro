@@ -1,20 +1,13 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
 import Fotka from '../components/Fotka.astro';
+import Nadpis from '../components/Nadpis.astro';
 import Text from '../components/Text.astro';
 type Props = HodnotaSekce<'autor'>;
-const { nadpis, text, knihy, barva, kotva } = Astro.props;
+const { nadpis, pod, fotka, popis, text, fotky, kotva } = Astro.props;
 ---
-<section class:list={['author', `b-${barva}`]} id={kotva || undefined}>
-  <div class="top"><h2>{nadpis}</h2><Text obsah={text} /></div>
-  {!!knihy.length && (
-    <div class="books">
-      {knihy.map((k) => (
-        <article>
-          <Fotka src={k.obalka} alt={`Obálka: ${k.nazev}`} sizes="130px" />
-          <div><h3>{k.nazev}</h3>{k.cena && <p>{k.cena}</p>}</div>
-        </article>
-      ))}
-    </div>
-  )}
+<section class="autor" id={kotva || undefined}>
+  <Nadpis nadpis={nadpis} pod={pod} class="obri" />
+  <div class="dvojice"><Fotka src={fotka} alt={popis} sizes="(max-width: 1199px) 90vw, 960px" /><Text obsah={text} /></div>
+  <div class="trojice">{fotky.map((f) => <figure><Fotka src={f.fotka} sizes="(max-width: 767px) 90vw, 33vw" /><figcaption>{f.popis}</figcaption></figure>)}</div>
 </section>

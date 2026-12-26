@@ -1,6 +1,7 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
-import Text from '../components/Text.astro';
-type Props = HodnotaSekce<'text'>;
+import Casti from '../components/Casti.astro';
+type Props = HodnotaSekce<'text'> & { nazev?: string; prvni?: boolean };
+const { text, barva, nazev, prvni } = Astro.props;
 ---
-<div class="clanek"><Text obsah={Astro.props.text} /></div>
+<Casti obsah={text} barva={barva} nazev={nazev} perex={prvni || barva !== 'bila'} />

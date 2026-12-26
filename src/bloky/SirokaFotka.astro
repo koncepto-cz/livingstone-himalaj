@@ -3,4 +3,4 @@ import type { HodnotaSekce } from '../obsah.ts';
 import Fotka from '../components/Fotka.astro';
 type Props = HodnotaSekce<'siroka_fotka'>;
 ---
-<Fotka src={Astro.props.fotka} alt={Astro.props.popis} class="full" />
+<div class="siroka"><Fotka src={Astro.props.fotka} alt={Astro.props.popis} /></div>

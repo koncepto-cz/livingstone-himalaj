@@ -12,15 +12,14 @@ const nadpis = (label = 'Nadpis') =>
   });
 const barva = fields.select({
   label: 'Barva pozadí',
-  description: 'Barvy pěti modlitebních praporků',
   defaultValue: 'bila',
-  options: [
-    { label: 'Bílá', value: 'bila' },
-    { label: 'Modrá', value: 'modra' },
-    { label: 'Červená', value: 'cervena' },
-    { label: 'Zelená', value: 'zelena' },
-    { label: 'Žlutá', value: 'zluta' },
-  ],
+  options: [{ label: 'Bílá', value: 'bila' }, { label: 'Modrá', value: 'modra' }, { label: 'Žlutá', value: 'zluta' }],
+});
+/** Nadpis složený z menšího řádku, velkého řádku a dalšího menšího řádku. */
+const nadpisy = <S extends boolean = true>(sTretim: S = true as S) => ({
+  nad: text('Menší řádek nad nadpisem'),
+  nadpis: text('Velký nadpis'),
+  ...((sTretim ? { pod: text('Menší řádek pod nadpisem') } : {}) as S extends true ? { pod: ReturnType<typeof text> } : {}),
 });
 
 const formatovani = {
@@ -50,50 +49,71 @@ function sekce(slozka: string) {
       uvod: {
         label: 'Úvodní vizuál',
         schema: fields.object({
-          nadpis: text('Nadpis'), horni_text: text('Text nad'), podtitul: text('Podtitul'),
-          fotka: fotka('Klíčový vizuál'), popis: text('Popis vizuálu'), tlacitko: text('Text tlačítka'), odkaz: adresa('Kam tlačítko vede'),
+          ...nadpisy(false), jmeno: text('Název výstavy'), text: delsi('Text pod názvem', 'Každý řádek zvlášť'),
+          fotka: fotka('Klíčový vizuál'), popis: text('Popis vizuálu'),
+          tlacitko: text('Text prvního tlačítka'), odkaz: adresa('Kam první tlačítko vede'),
+          tlacitko2: text('Text druhého tlačítka'), odkaz2: adresa('Kam druhé tlačítko vede'),
         }),
       },
-      nadpis_text: {
-        label: 'Velký nadpis a text',
-        itemLabel: (p) => p.fields.nadpis.value,
-        schema: fields.object({ nadpis: text('Nadpis'), text: vlozenyText(), barva, kotva }),
-      },
-      text: { label: 'Text', schema: fields.object({ text: vlozenyText() }) },
-      obrazek: { label: 'Obrázek', schema: fields.object({ fotka: fotka(), popis: text('Popis'), odkaz: adresa() }) },
-      fotka_text: { label: 'Obrázek vedle textu', schema: fields.object({ fotka: fotka(), odkaz: adresa('Odkaz na obrázku'), text: vlozenyText() }) },
-      siroka_fotka: { label: 'Fotka přes celou šířku', schema: fields.object({ fotka: fotka(), popis: text('Popis') }) },
-      zastavky: {
-        label: 'Posuvný pás fotek',
+      pruh: { label: 'Žlutý pruh s oznámením', schema: fields.object({ text: vlozenyText(), odkaz_text: text('Text odkazu'), odkaz: adresa() }) },
+      nadpis_fotka: {
+        label: 'Velký nadpis, fotka a text',
         itemLabel: (p) => p.fields.nadpis.value,
         schema: fields.object({
-          nadpis: text('Nadpis'),
-          polozky: fields.array(fields.object({ fotka: fotka(), text: delsi('Text') }), { label: 'Fotky', itemLabel: (p) => p.fields.text.value }),
-          barva, kotva,
+          ...nadpisy(), fotka: fotka(), popis: text('Popis fotky'), odkaz_fotky: adresa('Odkaz na fotce'),
+          strana: fields.select({ label: 'Fotka je', defaultValue: 'vlevo', options: [{ label: 'Vlevo', value: 'vlevo' }, { label: 'Vpravo', value: 'vpravo' }] }),
+          text: vlozenyText(), kotva,
+        }),
+      },
+      zeme: {
+        label: 'Země jako schody',
+        itemLabel: (p) => p.fields.nadpis.value,
+        schema: fields.object({
+          ...nadpisy(false), text: delsi('Text'),
+          polozky: fields.array(fields.object({ nazev: text('Název'), fotka: fotka() }), { label: 'Země', itemLabel: (p) => p.fields.nazev.value, validation: { length: { max: 4 } } }),
+          kotva,
+        }),
+      },
+      zastavky: {
+        label: 'Zážitky s velkým slovem',
+        itemLabel: (p) => p.fields.nadpis.value,
+        schema: fields.object({
+          ...nadpisy(false),
+          polozky: fields.array(fields.object({ fotka: fotka(), nazev: text('Velké slovo'), text: delsi('Pokračování věty') }), { label: 'Zážitky', itemLabel: (p) => p.fields.nazev.value }),
+          kotva,
         }),
       },
       velka_fotka: {
         label: 'Velká fotka s nápisem',
-        schema: fields.object({ napis: delsi('Velký nápis', 'Každý název na vlastní řádek'), text: delsi('Text'), fotka: fotka(), popis: text('Popis fotky'), kotva }),
+        itemLabel: (p) => p.fields.nadpis.value,
+        schema: fields.object({ ...nadpisy(false), fotka: fotka(), popis: text('Popis fotky'), kotva }),
+      },
+      autor: {
+        label: 'Autor',
+        schema: fields.object({ nadpis: text('Nadpis'), pod: text('Menší řádek pod nadpisem'), fotka: fotka(), popis: text('Popis fotky'), text: vlozenyText(), fotky: fotky('Fotky s popiskem'), kotva }),
+      },
+      mesta: {
+        label: 'Místa výstavy na šňůře',
+        schema: fields.object({
+          ...nadpisy(),
+          polozky: fields.array(fields.object({ mesto: text('Město'), misto: text('Místo'), roky: text('Roky') }), { label: 'Místa', itemLabel: (p) => `${p.fields.mesto.value} ${p.fields.roky.value}` }),
+          dalsi: text('Text na poslední vlajce', 'Prázdné pole vlajku skryje.'), odkaz_text: text('Text odkazu'), odkaz: adresa(), kotva,
+        }),
       },
       vyzva: {
         label: 'Fotka s výzvou',
         itemLabel: (p) => p.fields.nadpis.value,
-        schema: fields.object({ nadpis: text('Nadpis'), text: delsi('Text'), fotka: fotka(), popis: text('Popis fotky'), tlacitko: text('Text tlačítka'), odkaz: adresa(), barva, kotva }),
+        schema: fields.object({ ...nadpisy(false), fotka: fotka(), popis: text('Popis fotky'), tlacitko: text('Text tlačítka'), odkaz: adresa(), kotva }),
       },
-      galerie: {
-        label: 'Fotogalerie',
-        itemLabel: (p) => p.fields.nadpis.value || 'Fotogalerie',
-        schema: fields.object({ nadpis: text('Nadpis'), fotky: fotky(), barva, kotva }),
-      },
-      autor: {
-        label: 'Autor a knihy',
+      novinky_knihy: {
+        label: 'Nejnovější aktuality a knihy',
         schema: fields.object({
-          nadpis: text('Nadpis'), text: vlozenyText(),
+          nadpis: text('Nadpis aktualit'), pocet: fields.integer({ label: 'Kolik aktualit', defaultValue: 3 }), odkaz_text: text('Text odkazu na všechny'), odkaz: adresa('Odkaz na všechny'),
+          nadpis_knih: text('Nadpis knih'), odkaz_knih: adresa('Odkaz na knihy'),
           knihy: fields.array(fields.object({ nazev: text('Název'), cena: text('Cena'), obalka: fotka('Obálka') }), { label: 'Knihy', itemLabel: (p) => p.fields.nazev.value }),
-          barva, kotva,
         }),
       },
+      pas_fotek: { label: 'Pás čtyř fotek', schema: fields.object({ nadpis: text('Nadpis'), fotky: fotky(), odkaz_text: text('Text odkazu'), odkaz: adresa() }) },
       navsteva: {
         label: 'Kde a kdy',
         schema: fields.object({
@@ -102,20 +122,51 @@ function sekce(slozka: string) {
           do: fields.date({ label: 'Konec', description: 'Po tomto dni web sám ukáže text o ukončení.' }),
           text_po_skonceni: delsi('Text po skončení výstavy'),
           kontakty: fields.array(fields.object({ nadpis: text('Nadpis'), text: vlozenyText() }), { label: 'Kontakty', itemLabel: (p) => p.fields.nadpis.value }),
-          barva, kotva,
+          kotva,
         }),
       },
+      text: { label: 'Text', schema: fields.object({ text: vlozenyText('Text (nadpisy druhé úrovně se ukážou vlevo)'), barva }) },
+      foto_text: { label: 'Fotka vedle textu', schema: fields.object({ fotka: fotka(), popis: text('Popis fotky'), text: vlozenyText() }) },
+      sloupce: {
+        label: 'Texty ve dvou sloupcích',
+        schema: fields.object({ polozky: fields.array(fields.object({ nadpis: text('Nadpis'), text: vlozenyText() }), { label: 'Sloupce', itemLabel: (p) => p.fields.nadpis.value }) }),
+      },
+      obrazek: { label: 'Obrázek', schema: fields.object({ fotka: fotka(), popis: text('Popis'), odkaz: adresa() }) },
+      siroka_fotka: { label: 'Fotka přes celou šířku', schema: fields.object({ fotka: fotka(), popis: text('Popis') }) },
+      citat: { label: 'Velký citát', schema: fields.object({ text: delsi('Text') }) },
+      seznam: {
+        label: 'Seznam zážitků',
+        itemLabel: (p) => p.fields.nadpis.value,
+        schema: fields.object({ nadpis: text('Nadpis'), polozky: fields.array(fields.object({ nazev: text('Velké slovo'), text: text('Pokračování věty') }), { label: 'Položky', itemLabel: (p) => p.fields.nazev.value }) }),
+      },
+      karty: {
+        label: 'Karty zájezdů',
+        itemLabel: (p) => p.fields.nadpis.value,
+        schema: fields.object({
+          ...nadpisy(),
+          polozky: fields.array(fields.object({ fotka: fotka(), nadpis: text('Nadpis'), odkaz: adresa(), text: vlozenyText() }), { label: 'Karty', itemLabel: (p) => p.fields.nadpis.value }),
+        }),
+      },
+      knihy: {
+        label: 'Knihy a filmy',
+        schema: fields.object({
+          polozky: fields.array(fields.object({ fotka: fotka('Obálka'), nadpis: text('Název'), odkaz: adresa(), text: vlozenyText(), cena: text('Cena') }), { label: 'Knihy a filmy', itemLabel: (p) => p.fields.nadpis.value }),
+        }),
+      },
+      barevny: {
+        label: 'Barevný pruh',
+        itemLabel: (p) => p.fields.nadpis.value,
+        schema: fields.object({ ...nadpisy(false), text: vlozenyText(), velky_odkaz: text('Velký odkaz pod textem', 'Když zůstane prázdný, vede odkaz z nadpisu.'), odkaz: adresa(), barva }),
+      },
+      galerie: { label: 'Fotogalerie', itemLabel: (p) => p.fields.nadpis.value || 'Fotogalerie', schema: fields.object({ nadpis: text('Nadpis'), fotky: fotky() }) },
       vypis: {
         label: 'Výpis aktualit, akcí nebo galerií',
-        itemLabel: (p) => p.fields.nadpis.value || p.fields.co.value,
+        itemLabel: (p) => p.fields.co.value,
         schema: fields.object({
-          nadpis: text('Nadpis'),
           co: fields.select({
             label: 'Co vypsat', defaultValue: 'novinky',
             options: [{ label: 'Aktuality', value: 'novinky' }, { label: 'Akce', value: 'akce' }, { label: 'Fotogalerie', value: 'galerie' }],
           }),
-          pocet: fields.integer({ label: 'Kolik nejnovějších', description: 'Prázdné znamená všechny.' }),
-          odkaz_text: text('Text odkazu na vše'), odkaz: adresa(), barva, kotva,
         }),
       },
     },
@@ -184,7 +235,7 @@ export default config({
       path: 'src/obsah/stranky/*',
       slugField: 'nadpis',
       previewUrl: '/{slug}/',
-      schema: { nadpis: nadpis(), barva, sekce: sekce('stranky') },
+      schema: { nadpis: nadpis(), fotka: obrazky('stranky').fotka('Fotka v záhlaví (nemusí být)'), sekce: sekce('stranky') },
     }),
   },
   singletons: {

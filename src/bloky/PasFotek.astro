@@ -1,0 +1,11 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Tlacitko from '../components/Tlacitko.astro';
+type Props = HodnotaSekce<'pas_fotek'>;
+const { nadpis, fotky, odkaz_text, odkaz } = Astro.props;
+---
+<section class="pas-fotek" id="galerie">
+  <div class="fotky">{fotky.map((f) => <Fotka src={f.fotka} alt={f.popis} sizes="(max-width: 767px) 50vw, 30vw" />)}</div>
+  <div class="pod"><h2>{nadpis}</h2><Tlacitko text={odkaz_text} odkaz={odkaz} druh="odkaz" /></div>
+</section>

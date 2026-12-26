@@ -1,0 +1,17 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Nadpis from '../components/Nadpis.astro';
+import Text from '../components/Text.astro';
+import { adresa } from '../odkazy.ts';
+type Props = HodnotaSekce<'nadpis_fotka'>;
+const { nad, nadpis, pod, fotka, popis, odkaz_fotky, strana, text, kotva } = Astro.props;
+const href = adresa(odkaz_fotky);
+---
+<section class:list={['nadpis-fotka', strana]} id={kotva || undefined}>
+  <Nadpis nad={nad} nadpis={nadpis} pod={pod} />
+  <div class="dvojice">
+    {href ? <a class="foto" href={href}><Fotka src={fotka} alt={popis} sizes="(max-width: 1199px) 100vw, 60vw" /></a> : <div class="foto"><Fotka src={fotka} alt={popis} sizes="(max-width: 1199px) 100vw, 60vw" /></div>}
+    <Text obsah={text} />
+  </div>
+</section>

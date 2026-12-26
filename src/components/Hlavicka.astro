@@ -4,14 +4,17 @@ import { adresa } from '../odkazy.ts';
 interface Props { web: Nastaveni }
 const { web } = Astro.props;
 const tady = Astro.url.pathname.replace(/\/?$/, '/');
-const stav = (o: string) => (adresa(o) === tady ? 'page' : undefined);
+// Detaily novinek, akcí a galerií patří pod svůj výpis.
+const VYPISY: Record<string, string> = { novinka: '/novinky/', akce: '/nejblizsi-akce/', 'gallery-item': '/fotogalerie-2/' };
+const rodic = VYPISY[tady.split('/')[1] ?? ''];
+const stav = (o: string) => (adresa(o) === tady ? 'page' : rodic && adresa(o) === rodic ? 'true' : undefined);
 ---
 <header class="nav">
   <a href="/">{web.nazev}</a>
   <button type="button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Hlavní menu">
     {web.menu.map((o) => o.podmenu.length ? (
-      <details>
+      <details class:list={[o.podmenu.some((p) => stav(p.odkaz)) && 'tady']}>
         <summary>{o.text}</summary>
         <div>{o.podmenu.map((p) => <a href={adresa(p.odkaz)} aria-current={stav(p.odkaz)}>{p.text}</a>)}</div>
       </details>
@@ -23,13 +26,12 @@ const stav = (o: string) => (adresa(o) === tady ? 'page' : undefined);
   const tlacitko = hlavicka.querySelector<HTMLButtonElement>('.menu')!;
   const menu = hlavicka.querySelector('nav')!;
   const podmenu = [...menu.querySelectorAll('details')];
-  const mobil = matchMedia('(max-width:900px)');
-  const podklad = () => hlavicka.classList.toggle('on', scrollY > 80 || menu.classList.contains('open'));
+  const mobil = matchMedia('(max-width:1199px)');
   const prepni = (otevrit: boolean) => {
+    document.documentElement.classList.toggle('menu-otevrene', otevrit);
     menu.classList.toggle('open', otevrit);
     tlacitko.setAttribute('aria-expanded', String(otevrit));
     tlacitko.textContent = otevrit ? 'Zavřít' : 'Menu';
-    podklad();
   };
   tlacitko.addEventListener('click', () => prepni(!menu.classList.contains('open')));
   // Na počítači se rozbalené podmenu zavře kliknutím jinam nebo klávesou Esc.
@@ -41,6 +43,4 @@ const stav = (o: string) => (adresa(o) === tady ? 'page' : undefined);
     for (const d of podmenu) if (d.open) { d.open = false; d.querySelector('summary')!.focus(); }
     if (menu.classList.contains('open')) { prepni(false); tlacitko.focus(); }
   });
-  addEventListener('scroll', podklad, { passive: true });
-  podklad();
 </script>

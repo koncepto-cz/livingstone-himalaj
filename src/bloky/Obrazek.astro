@@ -7,5 +7,5 @@ const { fotka, popis, odkaz } = Astro.props;
 const href = adresa(odkaz);
 ---
 <figure class="obrazek">
-  {href ? <a href={href}><Fotka src={fotka} alt={popis} sizes="(max-width: 1100px) 90vw, 1000px" /></a> : <Fotka src={fotka} alt={popis} sizes="(max-width: 1100px) 90vw, 1000px" />}
+  {href ? <a href={href}><Fotka src={fotka} alt={popis} sizes="(max-width: 1199px) 90vw, 860px" /></a> : <Fotka src={fotka} alt={popis} sizes="(max-width: 1199px) 90vw, 860px" />}
 </figure>

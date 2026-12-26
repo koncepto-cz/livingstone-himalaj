@@ -1,17 +1,19 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
 import Fotka from '../components/Fotka.astro';
-import Praporky from '../components/Praporky.astro';
-import { adresa } from '../odkazy.ts';
+import Nadpis from '../components/Nadpis.astro';
+import Tlacitko from '../components/Tlacitko.astro';
+import { radky } from '../odkazy.ts';
 type Props = HodnotaSekce<'uvod'>;
-const { nadpis, horni_text, podtitul, fotka, popis, tlacitko, odkaz } = Astro.props;
+const { nad, nadpis, jmeno, text, fotka, popis, tlacitko, odkaz, tlacitko2, odkaz2 } = Astro.props;
 ---
-<div class="hero">
-  <Praporky />
-  <h1>{nadpis}</h1>
-  <Fotka src={fotka} alt={popis} hned kvalita={85} class="vizual" />
-  <div class="foot">
-    <p>{horni_text}<br /><strong>{podtitul}</strong></p>
-    {tlacitko && <a class="btn" href={adresa(odkaz)}>{tlacitko}</a>}
+<section class="hero">
+  <div class="kolaz"><Fotka src={fotka} alt={popis} hned kvalita={88} sizes="(max-width: 767px) 240vw, 100vw" /></div>
+  <div class="in">
+    <Nadpis uroven="h1" nad={nad} nadpis={nadpis} />
+    <div class="foot">
+      <div><p class="jmeno">{jmeno}</p>{radky(text).map((r) => <p>{r}</p>)}</div>
+      <div class="tlacitka"><Tlacitko text={tlacitko} odkaz={odkaz} /><Tlacitko text={tlacitko2} odkaz={odkaz2} druh="obrys" /></div>
+    </div>
   </div>
-</div>
+</section>

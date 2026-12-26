@@ -1,0 +1,8 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Text from '../components/Text.astro';
+import Tlacitko from '../components/Tlacitko.astro';
+type Props = HodnotaSekce<'pruh'>;
+const { text, odkaz_text, odkaz } = Astro.props;
+---
+<section class="pruh"><Text obsah={text} /><Tlacitko text={odkaz_text} odkaz={odkaz} druh="odkaz" /></section>

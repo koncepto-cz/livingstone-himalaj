@@ -1,34 +1,57 @@
 ---
 import type { Sekce } from '../obsah.ts';
 import Autor from '../bloky/Autor.astro';
-import FotkaText from '../bloky/FotkaText.astro';
+import Barevny from '../bloky/Barevny.astro';
+import Citat from '../bloky/Citat.astro';
+import FotoText from '../bloky/FotoText.astro';
 import Galerie from '../bloky/Galerie.astro';
-import NadpisText from '../bloky/NadpisText.astro';
+import Karty from '../bloky/Karty.astro';
+import Knihy from '../bloky/Knihy.astro';
+import Mesta from '../bloky/Mesta.astro';
+import NadpisFotka from '../bloky/NadpisFotka.astro';
 import Navsteva from '../bloky/Navsteva.astro';
+import NovinkyKnihy from '../bloky/NovinkyKnihy.astro';
 import Obrazek from '../bloky/Obrazek.astro';
+import PasFotek from '../bloky/PasFotek.astro';
+import Pruh from '../bloky/Pruh.astro';
+import Seznam from '../bloky/Seznam.astro';
 import SirokaFotka from '../bloky/SirokaFotka.astro';
+import Sloupce from '../bloky/Sloupce.astro';
 import TextBlok from '../bloky/TextBlok.astro';
 import Uvod from '../bloky/Uvod.astro';
 import VelkaFotka from '../bloky/VelkaFotka.astro';
 import Vypis from '../bloky/Vypis.astro';
 import Vyzva from '../bloky/Vyzva.astro';
 import Zastavky from '../bloky/Zastavky.astro';
-interface Props { sekce: readonly Sekce[] }
+import Zeme from '../bloky/Zeme.astro';
+interface Props { sekce: readonly Sekce[]; nazev?: string }
+const { sekce, nazev } = Astro.props;
 ---
-{Astro.props.sekce.map((s) => {
+{sekce.map((s, i) => {
   switch (s.discriminant) {
     case 'uvod': return <Uvod {...s.value} />;
-    case 'nadpis_text': return <NadpisText {...s.value} />;
-    case 'text': return <TextBlok {...s.value} />;
-    case 'obrazek': return <Obrazek {...s.value} />;
-    case 'fotka_text': return <FotkaText {...s.value} />;
-    case 'siroka_fotka': return <SirokaFotka {...s.value} />;
+    case 'pruh': return <Pruh {...s.value} />;
+    case 'nadpis_fotka': return <NadpisFotka {...s.value} />;
+    case 'zeme': return <Zeme {...s.value} />;
     case 'zastavky': return <Zastavky {...s.value} />;
     case 'velka_fotka': return <VelkaFotka {...s.value} />;
-    case 'vyzva': return <Vyzva {...s.value} />;
-    case 'galerie': return <Galerie {...s.value} />;
     case 'autor': return <Autor {...s.value} />;
+    case 'mesta': return <Mesta {...s.value} />;
+    case 'vyzva': return <Vyzva {...s.value} />;
+    case 'novinky_knihy': return <NovinkyKnihy {...s.value} />;
+    case 'pas_fotek': return <PasFotek {...s.value} />;
     case 'navsteva': return <Navsteva {...s.value} />;
+    case 'text': return <TextBlok {...s.value} nazev={nazev} prvni={i === 0} />;
+    case 'foto_text': return <FotoText {...s.value} />;
+    case 'sloupce': return <Sloupce {...s.value} />;
+    case 'obrazek': return <Obrazek {...s.value} />;
+    case 'siroka_fotka': return <SirokaFotka {...s.value} />;
+    case 'citat': return <Citat {...s.value} />;
+    case 'seznam': return <Seznam {...s.value} />;
+    case 'karty': return <Karty {...s.value} />;
+    case 'knihy': return <Knihy {...s.value} />;
+    case 'barevny': return <Barevny {...s.value} />;
+    case 'galerie': return <Galerie {...s.value} />;
     case 'vypis': return <Vypis {...s.value} />;
   }
 })}

@@ -1,0 +1,8 @@
+---
+import { adresa, jeVnejsi } from '../odkazy.ts';
+interface Props { text?: string; odkaz?: string; druh?: 'zlute' | 'obrys' | 'tmave' | 'odkaz' }
+const { text, odkaz, druh = 'zlute' } = Astro.props;
+const href = adresa(odkaz);
+const ven = jeVnejsi(href);
+---
+{href && text && <a class={druh === 'odkaz' ? 'vic' : `btn ${druh}`} href={href} target={ven ? '_blank' : undefined} rel={ven ? 'noopener' : undefined}>{text}</a>}

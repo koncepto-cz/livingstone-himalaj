@@ -1,35 +1,11 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
-import Fotka from '../components/Fotka.astro';
+import Dlazdice from '../components/Dlazdice.astro';
+import Nadpis from '../components/Nadpis.astro';
 type Props = HodnotaSekce<'zastavky'>;
-const { nadpis, polozky, barva, kotva } = Astro.props;
+const { nad, nadpis, polozky, kotva } = Astro.props;
 ---
-<section class:list={['stops', `b-${barva}`]} id={kotva || undefined}>
-  <div class="head">
-    <h2>{nadpis}</h2>
-    <div class="arrows">
-      <button type="button" data-smer="-1" aria-label="Předchozí">←</button>
-      <button type="button" data-smer="1" aria-label="Další">→</button>
-    </div>
-  </div>
-  <div class="track" tabindex="0" role="group" aria-label={nadpis}>
-    {polozky.map((z) => (
-      <figure>
-        <Fotka src={z.fotka} sizes="(max-width: 970px) 78vw, 760px" />
-        <figcaption>{z.text}</figcaption>
-      </figure>
-    ))}
-  </div>
+<section class="zastavky" id={kotva || undefined}>
+  <Nadpis nad={nad} nadpis={nadpis} class="stredni" />
+  <Dlazdice polozky={polozky.map((z) => ({ fotka: z.fotka, nadpis: z.nazev, text: z.text }))} />
 </section>
-<script>
-  document.querySelectorAll<HTMLElement>('.stops').forEach((sekce) => {
-    const pas = sekce.querySelector<HTMLElement>('.track')!;
-    const posun = (smer: number) => pas.scrollBy({ left: smer * (pas.firstElementChild?.getBoundingClientRect().width ?? 0), behavior: 'smooth' });
-    sekce.querySelectorAll<HTMLButtonElement>('[data-smer]').forEach((b) => b.addEventListener('click', () => posun(Number(b.dataset.smer))));
-    pas.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      posun(e.key === 'ArrowRight' ? 1 : -1);
-    });
-  });
-</script>

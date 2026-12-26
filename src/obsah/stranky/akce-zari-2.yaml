@@ -1,31 +1,25 @@
 nadpis: ROK SOUCÍTĚNÍ!
-barva: modra
 sekce:
-- discriminant: obrazek
-  value:
-    fotka: /src/assets/img/stranky/akce-zari-2/sekce/0/value/fotka.jpg
-    popis: ''
-    odkaz: ''
-- discriminant: text
-  value:
-    text: '## Přání Dalajlámovi – popřejte mu i vy!
+  - discriminant: obrazek
+    value:
+      fotka: /src/assets/img/stranky/akce-zari-2/sekce/0/value/fotka.jpg
+      popis: ''
+      odkaz: ''
+  - discriminant: text
+    value:
+      text: |-
+        ## Přání Dalajlámovi – popřejte mu i vy!
 
+        6\. července 2025 se Jeho Svátost tibetský dalajlama Tändzin Gjamccho dožil 90 let.
 
-      6\. července 2025 se Jeho Svátost tibetský dalajlama Tändzin Gjamccho dožil 90 let.
+        Tibeťané vyhlásili celý rok do příštích narozenin “**Rokem soucítění**“. Důležité vlastnosti jako jsou milující laskavost, nenásilí, soucítění, altruismus a vzájemný respekt by se měly stát součástí našeho života a rezonovat v našich skutcích.
 
+        Chcete-li dalajlámovi popřát, vyjádřit úctu, svou podporu či poděkovat, můžete ve výstavě Velehory v Hradci Králové – Magický Himálaj vložit svůj podepsaný příspěvek do označené schránky.
 
-      Tibeťané vyhlásili celý rok do příštích narozenin “**Rokem soucítění**“. Důležité vlastnosti jako jsou milující laskavost, nenásilí, soucítění, altruismus a vzájemný respekt by se měly stát součástí našeho života a rezonovat v našich skutcích.
+        Přání bude možné napsat na místě na připravené listy, anebo jej přinést při návštěvě muzea.
 
+        Příspěvky a vzkazy budou naskenovány na veřejnou gratulační nástěnku na speciálních stránkách a předány adresátovi.
 
-      Chcete-li dalajlámovi popřát, vyjádřit úctu, svou podporu či poděkovat, můžete ve výstavě Velehory v Hradci Králové – Magický Himálaj vložit svůj podepsaný příspěvek do označené schránky.
-
-
-      Přání bude možné napsat na místě na připravené listy, anebo jej přinést při návštěvě muzea.
-
-
-      Příspěvky a vzkazy budou naskenovány na veřejnou gratulační nástěnku na speciálních stránkách a předány adresátovi.
-
-
-      Těšíme se na vás\
-
-      kolektiv CK LIVINGSTONE'
+        Těšíme se na vás\
+        kolektiv CK LIVINGSTONE
+      barva: bila

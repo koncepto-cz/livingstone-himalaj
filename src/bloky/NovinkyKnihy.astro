@@ -1,0 +1,19 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Radky from '../components/Radky.astro';
+import Tlacitko from '../components/Tlacitko.astro';
+import { vypis } from '../obsah.ts';
+import { adresa } from '../odkazy.ts';
+type Props = HodnotaSekce<'novinky_knihy'>;
+const { nadpis, pocet, odkaz_text, odkaz, nadpis_knih, odkaz_knih, knihy } = Astro.props;
+const novinky = (await vypis('novinky')).slice(0, pocet ?? 3);
+const kam = adresa(odkaz_knih);
+---
+<section class="novinky-knihy" id="novinky">
+  <div><h2>{nadpis}</h2><Radky polozky={novinky} /><Tlacitko text={odkaz_text} odkaz={odkaz} druh="odkaz" /></div>
+  <div>
+    <h2>{kam ? <a href={kam}>{nadpis_knih}</a> : nadpis_knih}</h2>
+    <ul class="male-knihy">{knihy.map((k) => <li><Fotka src={k.obalka} sizes="64px" /><div><h3>{k.nazev}</h3><p>{k.cena}</p></div></li>)}</ul>
+  </div>
+</section>

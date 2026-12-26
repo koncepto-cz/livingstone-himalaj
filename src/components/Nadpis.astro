@@ -1,0 +1,5 @@
+---
+interface Props { nad?: string; nadpis: string; pod?: string; uroven?: 'h1' | 'h2'; class?: string }
+const { nad, nadpis, pod, uroven: Uroven = 'h2', class: trida } = Astro.props;
+---
+<Uroven class:list={['slozeny', trida]}>{nad && <span class="m">{nad}{' '}</span>}<span class="v">{nadpis}</span>{pod && <span class="m">{' '}{pod}</span>}</Uroven>

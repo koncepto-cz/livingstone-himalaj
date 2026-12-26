@@ -1,18 +1,23 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Fotka from '../../components/Fotka.astro';
-import Text from '../../components/Text.astro';
+import Casti from '../../components/Casti.astro';
+import Radky from '../../components/Radky.astro';
 import Titulek from '../../components/Titulek.astro';
 import Zaklad from '../../layouts/Zaklad.astro';
-import { ceskeDatum, obsah } from '../../obsah.ts';
+import { VELKA, najdiFotku } from '../../fotky.ts';
+import { ceskeDatum, obsah, vypis } from '../../obsah.ts';
 export const getStaticPaths = (async () =>
   (await obsah.collections.novinky.all()).map(({ slug, entry }) => ({ params: { slug }, props: { entry } }))) satisfies GetStaticPaths;
 const { entry } = Astro.props;
+const { slug } = Astro.params;
+const velka = ((await najdiFotku(entry.fotka))?.width ?? 0) >= VELKA;
+const dalsi = (await vypis('novinky')).filter((n) => n.url !== `/novinka/${slug}/`).slice(0, 3);
 ---
 <Zaklad titulek={entry.nadpis}>
-  <Titulek nadpis={entry.nadpis} barva="zluta" zpet={{ url: '/novinky/', text: 'Novinky' }}><p>{ceskeDatum(entry.datum)}</p></Titulek>
-  <div class="obsah detail">
-    <Text obsah={entry.text} />
-    <Fotka src={entry.fotka} sizes="(max-width: 800px) 90vw, 45vw" />
-  </div>
+  <Titulek nadpis={entry.nadpis} fotka={velka ? entry.fotka : null} mensi zpet={{ url: '/novinky/', text: 'Novinky' }} />
+  <Casti obsah={entry.text} nazev={entry.nadpis} perex vlevo={ceskeDatum(entry.datum)}>
+    {!velka && <Fotka slot="vlevo" src={entry.fotka} sizes="(max-width: 1199px) 90vw, 500px" />}
+  </Casti>
+  <section class="dalsi-novinky"><h2>Novinky</h2><Radky polozky={dalsi} /><a class="vic" href="/novinky/">Všechny novinky</a></section>
 </Zaklad>

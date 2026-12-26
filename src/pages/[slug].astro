@@ -9,6 +9,6 @@ export const getStaticPaths = (async () =>
 const { entry } = Astro.props;
 ---
 <Zaklad titulek={entry.nadpis}>
-  <Titulek nadpis={entry.nadpis} barva={entry.barva} />
-  <div class="obsah"><Sekce sekce={entry.sekce} /></div>
+  <Titulek nadpis={entry.nadpis} fotka={entry.fotka} mensi={entry.nadpis.length > 14} />
+  <Sekce sekce={entry.sekce} nazev={entry.nadpis} />
 </Zaklad>

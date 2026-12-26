@@ -1,0 +1,21 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Nadpis from '../components/Nadpis.astro';
+import Text from '../components/Text.astro';
+import { adresa } from '../odkazy.ts';
+type Props = HodnotaSekce<'karty'>;
+const { nad, nadpis, pod, polozky } = Astro.props;
+---
+<section class="karty tmavy">
+  <Nadpis nad={nad} nadpis={nadpis} pod={pod} class="stredni" />
+  <ul>
+    {polozky.map((k) => (
+      <li class="karta">
+        <span class="ram"><Fotka src={k.fotka} sizes="(max-width: 767px) 90vw, (max-width: 1919px) 45vw, 512px" /></span>
+        <h3>{adresa(k.odkaz) ? <a href={adresa(k.odkaz)} target="_blank" rel="noopener">{k.nadpis}</a> : k.nadpis}</h3>
+        <Text obsah={k.text} />
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,98 +1,92 @@
 nadpis: Projekt
-barva: modra
+fotka: /src/assets/img/stranky/projekt/fotka.jpg
 sekce:
-- discriminant: obrazek
-  value:
-    fotka: /src/assets/img/stranky/projekt/sekce/0/value/fotka.jpg
-    popis: ''
-    odkaz: ''
-- discriminant: text
-  value:
-    text: '## MAGICKÝ HIMÁLAJ
-
-
-      Největší autorská výstava svého druhu ve Střední Evropě. Podává zajímavý přehled o čtyřech zemích: NEPÁL – TIBET – BHÚTÁN – INDIE. Výstava MAGICKÝ HIMÁLAJ je obrazem 27 let putování cestovatele Rudolfa Švaříčka do oblasti Himálaje. Věnuje nejen nejvyššímu pohoří světa, ale hlavně zajímavému životu pod ledovými vrcholy.
-
-
-      Dostává se pod kůži každodennímu dění, odhaluje neuvěřitelnou pestrost exotických zemí. Projekt není jen o „jedné cestě na Everest“ vytržené z kontextu. Čtvrt století vznikaly snímky etnik a jejich lidských příběhů. Sekce NEPÁL, TIBET, BHÚTÁN A INDIE mapují země na svazích Himálaje. Poutavě prezentují čarovné kultury, tradice i svérázné rituály. Pátá část výstavy díky úspěšné česko-slovenské EXPEDICI EVEREST 2007 směřuje na nejvyšší horu světa. Prochází oblastí Khumbu, stoupá nebezpečným ledopádem a graduje panoramaty z nekrásnější „rozhledny“ planety.
-
-
-      Všechny sekce tvoří dohromady harmonický celek. Přináší barevné pohledy na barevný svět hor a lidí v něm. Z horkých terají a bujné zeleně džungle směřuje přes odlišná vegetační pásma až do oblasti věčného sněhu a ledu. Poznáme křehké kultury, duchovní proudy i světová náboženství – animismus, hinduismus, buddhismus, sikhismus, islám i tajemný bon… Navíc Flóra a fauna, Šerpové, dalajlama, cestovatelé Jiří Hanzelka + Miloslav Zikmund, Koruna planety. V obrovské šíři záběru je hlavní síla výjimečného díla.
-
-
-      Vše začíná v barvitém animismu, působivém zrodu dalších kultur. Projdeme tropickým pralesem s živými zvířaty. Expozici mnoha vděčných zážitkových instalací provází stovky velkoplošných fotografií a tisíce cenných sbírkových předmětů. Vše pojí vůně buddhistických tyčinek, indického koření a čajů. Návštěvník se zatajeným dechem hltá tajemství džungle, příhody z hor i příběhy zajímavých lidí. Dobrodružné snímky střídají nejvyšší ledovce, jedinečná příroda i senzační místa extrémního světa. Expozice odhaluje vzrušující záhady a rituály.
-
-
-      Expozice má moderní interaktivní způsob vzdělávání, chválí ji i nároční zahraniční turisté. Expozice díky velkému přesahu významně propaguje i město a kraj, kde se expozice koná. Je zajímavá pro návštěvníky všech věkových kategorií se zájmy o kulturu, přírodu, fotografování, aktivní prožití života. Obrovský ohlas má u škol. Na vyžádání zajistíme i prohlídky s lektorem.
-
-
-      Nechejte se unést mozaikou impresí, vjemů a vyprávění. Vydejte se na cestu, která možná nikdy nekončí! K místu, které možná neexistuje. Dveře mysterií otevírá LIVINGSTONE!
-
-
-      ## Virtuální prohlídka výstavy
-
-
-      ## Degustace výstavy
-
-
-      - Projděte se exotikou s atraktivní faunou i flórou!
-
-      - Navštivte tropický prales!
-
-      - Zažijte džungli ukrývající tygra!
-
-      - Vstupte do chrámu, kláštera a hinduistického ašramu!
-
-      - Meditujte v buddhistické gompě a svatyni s duchovní knihovnou!
-
-      - Polijte pro štěstí sloního boha Ganešu, odstraňovače překážek!
-
-      - Osvěžte se u historické studny na terase jediné živé bohyně světa, kumari!
-
-      - Roztočte obří modlitební mlýn i barevné duchovní mlýnky!
-
-      - Prozkoumejte bhútánské domky s projekcí!
-
-      - Vstupte do mohutných vrat mešity, projděte místa odlišných náboženství!
-
-      - Vzhlédněte ke střeše kláštera s laněmi u kola nauky a zlacenými pilíři vítězství!
-
-      - Vejděte do horolezeckého base campu s horolezci na mačkách a cepínech!
-
-      - Nasajte odér nomádského stanu z jačích chlupů!
-
-      - Korzujte pestrou indickou tržnicí s pekařem, zubařem, zelinářem i holičem!
-
-      - Svezte se exotickou rikšou, přijela až z Delhi!
-
-      - Zahrajte si na indický sitár, harmonium, obrovské modlitební roury, mystické hrací mísy!
-
-      - Spalovací ghát pojme bambusová nosítka poslední pouti…
-
-      - Prožijte naplno filmové projekce a zvukové kulisy!
-
-      - Překvapí tajemný yeti…?'
-- discriminant: galerie
-  value:
-    nadpis: ''
-    fotky:
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/0/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/1/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/2/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/3/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/4/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/5/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/6/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/7/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotky/8/fotka.jpg
-      popis: ''
-    barva: bila
-    kotva: ''
+  - discriminant: text
+    value:
+      text: "## MAGICKÝ HIMÁLAJ\n\nNejvětší autorská výstava svého druhu ve Střední Evropě. Podává zajímavý přehled o čtyřech zemích: NEPÁL – TIBET – BHÚTÁN – INDIE. Výstava MAGICKÝ HIMÁLAJ je obrazem 27 let putování cestovatele Rudolfa Švaříčka do oblasti Himálaje. Věnuje nejen nejvyššímu pohoří světa, ale hlavně zajímavému životu pod ledovými vrcholy.\n\nDostává se pod kůži každodennímu dění, odhaluje neuvěřitelnou pestrost exotických zemí. Projekt není jen o „jedné cestě na Everest“ vytržené z kontextu. Čtvrt století vznikaly snímky etnik a jejich lidských příběhů. Sekce NEPÁL, TIBET, BHÚTÁN A INDIE mapují země na svazích Himálaje. Poutavě prezentují čarovné kultury, tradice i svérázné rituály. Pátá část výstavy díky úspěšné česko-slovenské EXPEDICI EVEREST 2007 směřuje na nejvyšší horu světa. Prochází oblastí Khumbu, stoupá nebezpečným ledopádem a graduje panoramaty z nekrásnější „rozhledny“ planety.\n\nVšechny sekce tvoří dohromady harmonický celek. Přináší barevné pohledy na barevný svět hor a lidí v něm. Z horkých terají a bujné zeleně džungle směřuje přes odlišná vegetační pásma až do oblasti věčného sněhu a ledu. Poznáme křehké kultury, duchovní proudy i světová náboženství – animismus, hinduismus, buddhismus, sikhismus, islám i tajemný bon… Navíc Flóra a fauna, Šerpové, dalajlama, cestovatelé Jiří Hanzelka + Miloslav Zikmund, Koruna planety. V\_obrovské šíři záběru je hlavní síla výjimečného díla."
+      barva: bila
+  - discriminant: siroka_fotka
+    value:
+      fotka: /src/assets/img/stranky/projekt/sekce/1/value/fotka.jpg
+      popis: Hlavní sál výstavy
+  - discriminant: foto_text
+    value:
+      fotka: /src/assets/img/stranky/projekt/sekce/2/value/fotka.jpg
+      popis: Stan nomádů ve výstavě
+      text: "Vše začíná v\_barvitém animismu, působivém zrodu dalších kultur. Projdeme tropickým pralesem s živými zvířaty. Expozici mnoha vděčných zážitkových instalací provází stovky velkoplošných fotografií a tisíce cenných sbírkových předmětů. Vše pojí vůně buddhistických tyčinek, indického koření a čajů. Návštěvník se zatajeným dechem hltá tajemství džungle, příhody z hor i příběhy zajímavých lidí. Dobrodružné snímky střídají nejvyšší ledovce, jedinečná příroda i senzační místa extrémního světa. Expozice odhaluje vzrušující záhady a rituály.\n\nExpozice má moderní interaktivní způsob vzdělávání, chválí ji i nároční zahraniční turisté. Expozice díky velkému přesahu významně propaguje i město a kraj, kde se expozice koná. Je zajímavá pro návštěvníky všech věkových kategorií se zájmy o kulturu, přírodu, fotografování, aktivní prožití života. Obrovský ohlas má u škol. Na vyžádání zajistíme i prohlídky s\_lektorem."
+  - discriminant: citat
+    value:
+      text: Nechejte se unést mozaikou impresí, vjemů a vyprávění. Vydejte se na cestu, která možná nikdy nekončí! K místu, které možná neexistuje. Dveře mysterií otevírá LIVINGSTONE!
+  - discriminant: vyzva
+    value:
+      nad: ''
+      nadpis: Virtuální prohlídka výstavy
+      fotka: /src/assets/img/stranky/projekt/sekce/4/value/fotka.jpg
+      popis: Bílá stúpa ve výstavním sále
+      tlacitko: Virtuální prohlídka
+      odkaz: https://www.sangri-la.cz/virtualky/tour.html
+      kotva: ''
+  - discriminant: seznam
+    value:
+      nadpis: Degustace výstavy
+      polozky:
+        - nazev: Projděte se
+          text: exotikou s atraktivní faunou i flórou!
+        - nazev: Navštivte
+          text: tropický prales!
+        - nazev: Zažijte
+          text: džungli ukrývající tygra!
+        - nazev: Vstupte
+          text: do chrámu, kláštera a hinduistického ašramu!
+        - nazev: Meditujte
+          text: v buddhistické gompě a svatyni s duchovní knihovnou!
+        - nazev: Polijte
+          text: pro štěstí sloního boha Ganešu, odstraňovače překážek!
+        - nazev: Osvěžte se
+          text: u historické studny na terase jediné živé bohyně světa, kumari!
+        - nazev: Roztočte
+          text: obří modlitební mlýn i barevné duchovní mlýnky!
+        - nazev: Prozkoumejte
+          text: bhútánské domky s projekcí!
+        - nazev: Vstupte
+          text: do mohutných vrat mešity, projděte místa odlišných náboženství!
+        - nazev: Vzhlédněte
+          text: ke střeše kláštera s laněmi u kola nauky a zlacenými pilíři vítězství!
+        - nazev: Vejděte
+          text: do horolezeckého base campu s horolezci na mačkách a cepínech!
+        - nazev: Nasajte
+          text: odér nomádského stanu z jačích chlupů!
+        - nazev: Korzujte
+          text: pestrou indickou tržnicí s pekařem, zubařem, zelinářem i holičem!
+        - nazev: Svezte se
+          text: exotickou rikšou, přijela až z Delhi!
+        - nazev: Zahrajte si
+          text: na indický sitár, harmonium, obrovské modlitební roury, mystické hrací mísy!
+        - nazev: Spalovací ghát
+          text: pojme bambusová nosítka poslední pouti…
+        - nazev: Prožijte
+          text: naplno filmové projekce a zvukové kulisy!
+        - nazev: Překvapí
+          text: tajemný yeti…?
+  - discriminant: galerie
+    value:
+      nadpis: ''
+      fotky:
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/0/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/1/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/2/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/3/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/4/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/5/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/6/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/7/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/projekt/sekce/6/value/fotky/8/fotka.jpg
+          popis: ''

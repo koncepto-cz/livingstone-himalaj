@@ -1,43 +1,21 @@
 nadpis: Odneste si svůj modlitební praporek
-barva: modra
 sekce:
-- discriminant: obrazek
-  value:
-    fotka: /src/assets/img/stranky/akce-zari/sekce/0/value/fotka.jpg
-    popis: ''
-    odkaz: ''
-- discriminant: text
-  value:
-    text: '## Navštivte výstavu v měsíci září a odneste si svůj dárek!
-
-
-      Region Himálaje turisty překvapí svou panenskou přírodou, syrovou krásou hor i srdečností místních obyvatel. Stejnou silou však návštěvníky Tibetu ohromí i zdejší nesmírně bohatý duchovní život.
-
-
-      Modlitební zídky z kamenů s vyrytými mantrami jsou v Tibetu všudypřítomné. Chrání lidské duše a jejich příbytky před démony, kterých jsou údajně hory plné. Posvátná místa jsou navíc často ozdobena modlitebními praporky lungta v barvách pěti elementů: modrá – nebe, bílá – oblaka, červená – oheň, zelená – voda a žlutá – země. Ve svatyních, klášterech, na stúpách, vrcholech i horských sedlech se stále třepotají barevné praporky. Vítr čechrá provazce modlitebních praporců a koná tak věčnou modlitbu za prosebníky.
-
-
-      Praporce lungta zdobí texty manter a obrázky božstev.  Svůj modlitební praporek si mohou odnést všichni návštěvníci expozice Magický Himálaj v měsíci září.
-
-
-      Přinese štěstí i Vám?
-
-
-      Těšíme se na vás\
-
-      kolektiv CK LIVINGSTONE
-
-
-      ## [Vstupenky](/vstupne/)'
-- discriminant: galerie
-  value:
-    nadpis: ''
-    fotky:
-    - fotka: /src/assets/img/stranky/akce-zari/sekce/2/value/fotky/0/fotka.jpg
+  - discriminant: obrazek
+    value:
+      fotka: /src/assets/img/stranky/akce-zari/sekce/0/value/fotka.jpg
       popis: ''
-    - fotka: /src/assets/img/stranky/akce-zari/sekce/2/value/fotky/1/fotka.jpg
-      popis: ''
-    - fotka: /src/assets/img/stranky/akce-zari/sekce/2/value/fotky/2/fotka.jpg
-      popis: ''
-    barva: bila
-    kotva: ''
+      odkaz: ''
+  - discriminant: text
+    value:
+      text: "## Navštivte výstavu v\_měsíci září a odneste si svůj dárek!\n\nRegion Himálaje turisty překvapí svou panenskou přírodou, syrovou krásou hor i srdečností místních obyvatel. Stejnou silou však návštěvníky Tibetu ohromí i zdejší nesmírně bohatý duchovní život.\n\nModlitební zídky z kamenů s vyrytými mantrami jsou v Tibetu všudypřítomné. Chrání lidské duše a jejich příbytky před démony, kterých jsou údajně hory plné. Posvátná místa jsou navíc často ozdobena modlitebními praporky lungta v barvách pěti elementů: modrá – nebe, bílá – oblaka, červená – oheň, zelená – voda a žlutá – země. Ve svatyních, klášterech, na stúpách, vrcholech i horských sedlech se stále třepotají barevné praporky. Vítr čechrá provazce modlitebních praporců a koná tak věčnou modlitbu za prosebníky.\n\nPraporce lungta zdobí texty manter a obrázky božstev.\_ Svůj modlitební praporek si mohou odnést všichni návštěvníci expozice Magický Himálaj v\_měsíci září.\n\nPřinese štěstí i Vám?\n\nTěšíme se na vás\\\nkolektiv CK LIVINGSTONE\n\n## [Vstupenky](/vstupne/)"
+      barva: bila
+  - discriminant: galerie
+    value:
+      nadpis: ''
+      fotky:
+        - fotka: /src/assets/img/stranky/akce-zari/sekce/2/value/fotky/0/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/akce-zari/sekce/2/value/fotky/1/fotka.jpg
+          popis: ''
+        - fotka: /src/assets/img/stranky/akce-zari/sekce/2/value/fotky/2/fotka.jpg
+          popis: ''

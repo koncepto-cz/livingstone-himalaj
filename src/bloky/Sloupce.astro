@@ -1,0 +1,6 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Text from '../components/Text.astro';
+type Props = HodnotaSekce<'sloupce'>;
+---
+<section class="sloupce">{Astro.props.polozky.map((p) => <div><h2>{p.nadpis}</h2><Text obsah={p.text} /></div>)}</section>

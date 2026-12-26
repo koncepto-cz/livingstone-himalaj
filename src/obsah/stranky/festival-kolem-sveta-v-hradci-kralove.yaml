@@ -1,94 +1,64 @@
 nadpis: Festival KOLEM SVĚTA v Muzeu Východních Čech
-barva: modra
 sekce:
-- discriminant: obrazek
-  value:
-    fotka: /src/assets/img/stranky/festival-kolem-sveta-v-hradci-kralove/sekce/0/value/fotka.jpg
-    popis: ''
-    odkaz: ''
-- discriminant: text
-  value:
-    text: '## Festival KOLEM SVĚTA v Muzeu Východních Čech
+  - discriminant: obrazek
+    value:
+      fotka: /src/assets/img/stranky/festival-kolem-sveta-v-hradci-kralove/sekce/0/value/fotka.jpg
+      popis: ''
+      odkaz: ''
+  - discriminant: text
+    value:
+      text: |-
+        ## Festival KOLEM SVĚTA v Muzeu Východních Čech
 
+        Pozvánka na dvoudenní festival KOLEM SVĚTA v Hradci Králové. Program nabitý zajímavými osobnostmi a jejich přednáškami.
 
-      Pozvánka na dvoudenní festival KOLEM SVĚTA v Hradci Králové. Program nabitý zajímavými osobnostmi a jejich přednáškami.
+        **Vstupné na festival: 150 Kč/den**
 
+        ## Čtvrtek 9. 4.
 
-      **Vstupné na festival: 150 Kč/den**
+        **16.30**
 
+        Komentovaná prohlídka výstavy MAGICKÝ HIMÁLAJ za účasti autora Rudy Švaříčka v MUZEU VÝCHODNÍCH ČECH
 
-      ## Čtvrtek 9. 4.
+        **17.00**
 
+        **MICHAL KLESLO, horolezec: LEDOVCOVÍ KRASAVCI JIŽNÍ AMERIKY**\
+        Andy protínají Jižní Ameriku od severu k jihu a na mnoha místech se přehoupnou přes hranici 6000 metrů. Ne všude však hory nabízejí ledovcové terény a na spoustě míst nás v nebetyčných výškách čeká pouze suchá poušť. Pojďme se tentokrát projít po těch ledovcových koutech, které jsou přece jen krásnější. Od Kolumbie přes Ekvádor do Peru a Bolívie, protože ty nejkrásnější ledovcové terény najdeme v tropickém pásmu, které zásobuje hory pravidelnými přívaly sněhových srážek. Ať se chcete pouze pokochat překrásnou andskou krajinou, nebo najít inspiraci pro vlastní výstupy, v obou případech jste zde správně.
 
-      **16.30**
+        **PETR HORKÝ, filmař: FENOMÉN MESSNER**\
+        Sdělí informace k poslední návštěvě Reinholda Messnera v ČR v dubnu 2026, jak ho a Jana Trávníčka legendární horolezec provází celým životem. Jak je inspiroval v mládí, jak se s ním opakovaně potkávají na cestách po světě, na horách i v přípravách expedic. V čem je učí dívat se na dobrodružství, odvahu a odpovědnost novým, náročnějším pohledem.
 
+        **19.30**
 
-      Komentovaná prohlídka výstavy MAGICKÝ HIMÁLAJ za účasti autora Rudy Švaříčka v MUZEU VÝCHODNÍCH ČECH
+        **LILIA KHOUSNOUTDINOVA, historička: BHÚTÁN + RITUÁLY**\
+        Bhútán je himálajská pohádka pro dospělé. Hrubé domácí štěstí, chrámy plné maleb milujících se párů, housenky dražší než zlato. Král, který se dobrovolně vzdal absolutní monarchie a nastolil demokracii. „Dračí království“ neboli Druk Yul, jak své malé a velice osobité zemi říkají Bhútánci, přináší mnoho překvapení. Lilia je zakladatelka spolku přátel Bhútánu pro ČR a NF Šťastné Česko.
 
+        **MARTINA PÁSKOVÁ, geografka: GEOPARKY VELEHOR – BHÚTÁN, PERU, EKVÁDOR**\
+        Vysoké hory vyprávějí příběhy Země i lidí, kteří v jejich stínu žijí. Nechte se zavést do And a Himálaje – krajin kaňonů, sopek, ledovcových údolí, termálních pramenů a posvátných hor, kde se geologické dědictví prolíná s vírou, tradicemi a každodenním zápasem místních komunit o obživu či dokonce přežití. Na příkladech z Peru a Ekvádoru i připravujícího se Bhútánu pochopíte, jak geoparky propojují vědu, kulturu a úctu k Matce Zemi na cestě k udržitelnému rozvoji. Geologie zde není jen vědou či přírodní kronikou, ale živým jazykem krajiny.\
+        ZUZANA ONDOMIŠIOVÁ, tibetoložka: TIBET, PO STOPÁCH DALAJLAMŮ VE LHASE\
+        Kde se vzali dalajlamové a proč byl třetí dalajlama první? Povíme si o vzniku a významu této linie převtělenců, která bez přerušení trvá již více než 600 let a seznámíme se s osudy těch nejvýznamnějších. Vydáme se po místech v tibetském hlavním městě Lhase, spojených s působením dalajlamů. Navštívíme nejen jejich sídla, z nichž nejznámější je Potala, ale i další důležitá místa.
 
-      **17.00**
+        ## Pátek 10. 4.
 
+        **16.30**
 
-      **MICHAL KLESLO, horolezec: LEDOVCOVÍ KRASAVCI JIŽNÍ AMERIKY**\
+        Komentovaná prohlídka výstavy MAGICKÝ HIMÁLAJ za účasti autora Rudy Švaříčka v MUZEU VÝCHODNÍCH ČECH
 
-      Andy protínají Jižní Ameriku od severu k jihu a na mnoha místech se přehoupnou přes hranici 6000 metrů. Ne všude však hory nabízejí ledovcové terény a na spoustě míst nás v nebetyčných výškách čeká pouze suchá poušť. Pojďme se tentokrát projít po těch ledovcových koutech, které jsou přece jen krásnější. Od Kolumbie přes Ekvádor do Peru a Bolívie, protože ty nejkrásnější ledovcové terény najdeme v tropickém pásmu, které zásobuje hory pravidelnými přívaly sněhových srážek. Ať se chcete pouze pokochat překrásnou andskou krajinou, nebo najít inspiraci pro vlastní výstupy, v obou případech jste zde správně.
+        **17.00**
 
+        **LIBOR DUŠEK, etnolog: PÁKISTÁN**\
+        Poutavé vyprávění o Vácháncích – etniku, které žije ve Váchánském koridoru, na násilně rozděleném území Tádžikistánu, Afghánistánu a Pákistánu, oslní vás vědomostmi, darem prezentace, slovní zásobou…
 
-      **PETR HORKÝ, filmař: FENOMÉN MESSNER**\
+        **PAVEL BÉM, lékař: EVEREST I K2**\
+        Který Čech slezl jako první obě nejvyšší hory světa? Pavel. Přidal i další osmitisícovky a ceněné vrcholy, absolvoval projekt Koruna planety. Hory s ním dostávají i další duchovní rozměr. Chystáme novou audioknihu Everest a K2, kdy si ji už užijete? „Před horou musíte být v hluboké pokoře,“ říká Pavel. Poutavé vyprávění přidá i zajímavé postřehy a cenné rady do hor.
 
-      Sdělí informace k poslední návštěvě Reinholda Messnera v ČR v dubnu 2026, jak ho a Jana Trávníčka legendární horolezec provází celým životem. Jak je inspiroval v mládí, jak se s ním opakovaně potkávají na cestách po světě, na horách i v přípravách expedic. V čem je učí dívat se na dobrodružství, odvahu a odpovědnost novým, náročnějším pohledem.
+        **19.30**
 
+        **HYNEK KMONÍČEK, diplomat: VIETNAM**\
+        Český velvyslanec ve 14 zemích a do nedávna český velvyslanec ve Vietnamu nás uvede do země, jakou ji turista nikdy vidět nemůže. Dvojnásobný náměstek ministra zahraničí a dnes národně bezpečnostní poradce přesvědčí, že ani vysoký státní úředník nemusí být suchar. I diplomat umí někdy rozesmát.
 
-      **19.30**
+        **RUDOLF ŠVAŘÍČEK, cestovatel: BHÚTÁN**\
+        Země štěstí a úsměvů je nejoblíbenější. Nejvíce neslezených vrcholů a 16 panenských sedmitisícovek leží právě zde. Bhútán láká… Království hřmícího draka vládne zastavený čas. Poslední země bez televize a internetu dnes drží jiné primáty. Král preferuje hrubé národní štěstí nad HDP. Turnaje lukostřelby a čhamové tance nadělují smích i spiritualitu. Magické zvyky, rituály a tradice jsou plné emocí. Tygří hnízdo na skále i Hořící jezero vládnou mystikou… Malované penisy mnicha Drukpy zdobí chýše i paláce. Poodhalíme i emoce z další audience u bhútánského krále.
 
-
-      **LILIA KHOUSNOUTDINOVA, historička: BHÚTÁN + RITUÁLY**\
-
-      Bhútán je himálajská pohádka pro dospělé. Hrubé domácí štěstí, chrámy plné maleb milujících se párů, housenky dražší než zlato. Král, který se dobrovolně vzdal absolutní monarchie a nastolil demokracii. „Dračí království“ neboli Druk Yul, jak své malé a velice osobité zemi říkají Bhútánci, přináší mnoho překvapení. Lilia je zakladatelka spolku přátel Bhútánu pro ČR a NF Šťastné Česko.
-
-
-      **MARTINA PÁSKOVÁ, geografka: GEOPARKY VELEHOR – BHÚTÁN, PERU, EKVÁDOR**\
-
-      Vysoké hory vyprávějí příběhy Země i lidí, kteří v jejich stínu žijí. Nechte se zavést do And a Himálaje – krajin kaňonů, sopek, ledovcových údolí, termálních pramenů a posvátných hor, kde se geologické dědictví prolíná s vírou, tradicemi a každodenním zápasem místních komunit o obživu či dokonce přežití. Na příkladech z Peru a Ekvádoru i připravujícího se Bhútánu pochopíte, jak geoparky propojují vědu, kulturu a úctu k Matce Zemi na cestě k udržitelnému rozvoji. Geologie zde není jen vědou či přírodní kronikou, ale živým jazykem krajiny.\
-
-      ZUZANA ONDOMIŠIOVÁ, tibetoložka: TIBET, PO STOPÁCH DALAJLAMŮ VE LHASE\
-
-      Kde se vzali dalajlamové a proč byl třetí dalajlama první? Povíme si o vzniku a významu této linie převtělenců, která bez přerušení trvá již více než 600 let a seznámíme se s osudy těch nejvýznamnějších. Vydáme se po místech v tibetském hlavním městě Lhase, spojených s působením dalajlamů. Navštívíme nejen jejich sídla, z nichž nejznámější je Potala, ale i další důležitá místa.
-
-
-      ## Pátek 10. 4.
-
-
-      **16.30**
-
-
-      Komentovaná prohlídka výstavy MAGICKÝ HIMÁLAJ za účasti autora Rudy Švaříčka v MUZEU VÝCHODNÍCH ČECH
-
-
-      **17.00**
-
-
-      **LIBOR DUŠEK, etnolog: PÁKISTÁN**\
-
-      Poutavé vyprávění o Vácháncích – etniku, které žije ve Váchánském koridoru, na násilně rozděleném území Tádžikistánu, Afghánistánu a Pákistánu, oslní vás vědomostmi, darem prezentace, slovní zásobou…
-
-
-      **PAVEL BÉM, lékař: EVEREST I K2**\
-
-      Který Čech slezl jako první obě nejvyšší hory světa? Pavel. Přidal i další osmitisícovky a ceněné vrcholy, absolvoval projekt Koruna planety. Hory s ním dostávají i další duchovní rozměr. Chystáme novou audioknihu Everest a K2, kdy si ji už užijete? „Před horou musíte být v hluboké pokoře,“ říká Pavel. Poutavé vyprávění přidá i zajímavé postřehy a cenné rady do hor.
-
-
-      **19.30**
-
-
-      **HYNEK KMONÍČEK, diplomat: VIETNAM**\
-
-      Český velvyslanec ve 14 zemích a do nedávna český velvyslanec ve Vietnamu nás uvede do země, jakou ji turista nikdy vidět nemůže. Dvojnásobný náměstek ministra zahraničí a dnes národně bezpečnostní poradce přesvědčí, že ani vysoký státní úředník nemusí být suchar. I diplomat umí někdy rozesmát.
-
-
-      **RUDOLF ŠVAŘÍČEK, cestovatel: BHÚTÁN**\
-
-      Země štěstí a úsměvů je nejoblíbenější. Nejvíce neslezených vrcholů a 16 panenských sedmitisícovek leží právě zde. Bhútán láká… Království hřmícího draka vládne zastavený čas. Poslední země bez televize a internetu dnes drží jiné primáty. Král preferuje hrubé národní štěstí nad HDP. Turnaje lukostřelby a čhamové tance nadělují smích i spiritualitu. Magické zvyky, rituály a tradice jsou plné emocí. Tygří hnízdo na skále i Hořící jezero vládnou mystikou… Malované penisy mnicha Drukpy zdobí chýše i paláce. Poodhalíme i emoce z další audience u bhútánského krále.
-
-
-      Těšíme se na vás!'
+        Těšíme se na vás!
+      barva: bila

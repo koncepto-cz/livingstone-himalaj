@@ -1,30 +1,11 @@
 nadpis: Pro školy
-barva: zelena
 sekce:
-- discriminant: obrazek
-  value:
-    fotka: /src/assets/img/stranky/pro-skoly/sekce/0/value/fotka.jpg
-    popis: ''
-    odkaz: ''
-- discriminant: text
-  value:
-    text: '## INFORMACE PRO ŠKOLY A SKUPINY
-
-
-      Výstava je vhodná pro všechny věkové skupiny, její koncepce je uzpůsobena poutavě i pro děti. Všichni si zde užijí exotiku, zajímavé prostředí, svět plný barev, historii, geografické exkurze, romantiku i koncentrované informace o vzdálených zemích a jejich životě.
-
-
-      Expozice je sice pro veřejnost otevřena pouze o víkendech, vycházíme však vstříc školám nebo zájmovým skupinám od 15 osob a na základě jejich předchozí telefonické objednávky zpřístupňujeme expozici i kdykoli ve všední den. Na přání může být prohlídka také komentovaná, cena vstupenky pro účastníka je 40 Kč, organizační ev. pedagogický doprovod zdarma. Dobu organizované prohlídky lze přizpůsobit požadavkům účastníků, stejně tak i obsah mluveného slova, např. podle věku školních dětí.
-
-
-      Prohlídky prosím **objednávejte předem** telefonicky či [e-mailem](mailto:magickyhimalaj@livingstone.cz).
-
-
-      ### Kontaktní osoba
-
-
-      Eva Daňková\
-
-      tel: 777 892 512\
-
-      e-mail: [magickyhimalaj@livingstone.cz](mailto:magickyhimalaj@livingstone.cz)'
+  - discriminant: obrazek
+    value:
+      fotka: /src/assets/img/stranky/pro-skoly/sekce/0/value/fotka.jpg
+      popis: ''
+      odkaz: ''
+  - discriminant: text
+    value:
+      text: "## INFORMACE PRO ŠKOLY A SKUPINY\n\nVýstava je vhodná pro všechny věkové skupiny, její koncepce je uzpůsobena poutavě i pro děti. Všichni si zde užijí exotiku, zajímavé prostředí, svět plný barev, historii, geografické exkurze, romantiku i koncentrované informace o vzdálených zemích a jejich životě.\n\nExpozice je sice pro veřejnost otevřena pouze o víkendech, vycházíme však vstříc školám nebo zájmovým skupinám od 15 osob a na základě jejich předchozí telefonické objednávky zpřístupňujeme expozici i kdykoli ve všední den. Na přání může být prohlídka také komentovaná, cena vstupenky pro účastníka je 40 Kč, organizační ev. pedagogický doprovod zdarma. Dobu organizované prohlídky lze přizpůsobit požadavkům účastníků, stejně tak i obsah mluveného slova, např. podle věku školních dětí.\n\nProhlídky prosím\_**objednávejte předem**\_telefonicky či\_[e-mailem](mailto:magickyhimalaj@livingstone.cz).\n\n### Kontaktní osoba\n\nEva Daňková\\\ntel: 777 892 512\\\ne-mail:\_[magickyhimalaj@livingstone.cz](mailto:magickyhimalaj@livingstone.cz)"
+      barva: bila

@@ -1,26 +1,66 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
+import Dlazdice from '../components/Dlazdice.astro';
 import Fotka from '../components/Fotka.astro';
+import { VELKA, najdiFotku } from '../fotky.ts';
 import { vypis } from '../obsah.ts';
-import { adresa } from '../odkazy.ts';
 type Props = HodnotaSekce<'vypis'>;
-const { nadpis, co, pocet, odkaz_text, odkaz, barva, kotva } = Astro.props;
-const polozky = (await vypis(co)).slice(0, pocet ?? undefined);
-const Uroven = nadpis ? 'h3' : 'h2';
+const { co } = Astro.props;
+const polozky = await vypis(co);
+const [prvni, ...dalsi] = polozky;
+const velka = ((await najdiFotku(prvni?.fotka))?.width ?? 0) >= VELKA;
+const NARAZ = 12;
 ---
-<section class:list={['vypis', `b-${barva}`]} id={kotva || undefined}>
-  {nadpis && <h2 class="hlavni">{nadpis}</h2>}
-  <ul class:list={[pocet && pocet <= 3 && `po${pocet}`]}>
-    {polozky.map((p) => (
-      <li>
-        <a href={p.url}>
-          <span class="ram"><Fotka src={p.fotka} sizes="(max-width: 800px) 90vw, 33vw" /></span>
-          {p.popisek && <small>{p.popisek}</small>}
-          <Uroven>{p.nadpis}</Uroven>
-          {p.perex && <p>{p.perex}</p>}
-        </a>
-      </li>
-    ))}
-  </ul>
-  {adresa(odkaz) && odkaz_text && <a class="btn" href={adresa(odkaz)}>{odkaz_text}</a>}
-</section>
+{co === 'galerie' && (
+  <section class="vypis-galerii"><Dlazdice dlouhe uroven="h2" polozky={polozky.map((p) => ({ fotka: p.fotka, nadpis: p.nadpis, text: p.perex, url: p.url }))} /></section>
+)}
+{co === 'akce' && (
+  <section class="vypis-akci">
+    <ul>
+      {polozky.map((p) => {
+        const [, den = p.popisek, cas = ''] = /^(\S+) - (\d\d:\d\d.*)$/.exec(p.popisek) ?? [];
+        return (
+          <li>
+            <div class:list={['kdy', den.length > 10 && 'dlouhe']}><b>{den}</b>{cas && <p>{cas}</p>}</div>
+            <h2><a href={p.url}>{p.nadpis}</a></h2>
+            <span class="ram"><Fotka src={p.fotka} sizes="(max-width: 767px) 90vw, 288px" /></span>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+{co === 'novinky' && prvni && (
+  <>
+    <section class:list={['nejnovejsi', !velka && 'mala']}>
+      <span class="ram"><Fotka src={prvni.fotka} hned sizes={velka ? '(max-width: 1799px) 95vw, 1680px' : '(max-width: 767px) 90vw, 500px'} /></span>
+      <div><p>{prvni.popisek}</p><h2><a href={prvni.url}>{prvni.nadpis}</a></h2></div>
+    </section>
+    <section class="vypis-novinek">
+      <ul>
+        {dalsi.map((p, i) => (
+          <li class="karta" data-dalsi={i >= NARAZ ? '' : undefined}>
+            <span class="ram"><Fotka src={p.fotka} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 45vw, 416px" /></span>
+            <p class="datum">{p.popisek}</p>
+            <h2><a href={p.url}>{p.nadpis}</a></h2>
+          </li>
+        ))}
+      </ul>
+      {dalsi.length > NARAZ && <button type="button" class="btn tmave" data-naraz={NARAZ} hidden>Další novinky</button>}
+    </section>
+  </>
+)}
+<script>
+  // Starší novinky se odkrývají po částech. Bez skriptu jsou vidět všechny.
+  document.querySelectorAll<HTMLButtonElement>('[data-naraz]').forEach((tlacitko) => {
+    const skryte = [...tlacitko.parentElement!.querySelectorAll<HTMLElement>('[data-dalsi]')];
+    skryte.forEach((li) => { li.hidden = true; });
+    tlacitko.hidden = false;
+    tlacitko.addEventListener('click', () => {
+      const ted = skryte.splice(0, Number(tlacitko.dataset.naraz));
+      ted.forEach((li) => { li.hidden = false; });
+      ted[0]?.querySelector('a')?.focus({ preventScroll: true });
+      tlacitko.hidden = !skryte.length;
+    });
+  });
+</script>

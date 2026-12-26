@@ -1,16 +1,12 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
 import Fotka from '../components/Fotka.astro';
-import { adresa, jeVnejsi } from '../odkazy.ts';
+import Nadpis from '../components/Nadpis.astro';
+import Tlacitko from '../components/Tlacitko.astro';
 type Props = HodnotaSekce<'vyzva'>;
-const { nadpis, text, fotka, popis, tlacitko, odkaz, barva, kotva } = Astro.props;
-const href = adresa(odkaz);
+const { nad, nadpis, fotka, popis, tlacitko, odkaz, kotva } = Astro.props;
 ---
-<section class:list={['tour', `b-${barva}`]} id={kotva || undefined}>
-  <Fotka src={fotka} alt={popis} sizes="(max-width: 800px) 100vw, 50vw" />
-  <div>
-    <h2>{nadpis}</h2>
-    {text && <p>{text}</p>}
-    {href && tlacitko && <a class="btn" href={href} target={jeVnejsi(href) ? '_blank' : undefined} rel={jeVnejsi(href) ? 'noopener' : undefined}>{tlacitko}</a>}
-  </div>
+<section class="vyzva" id={kotva || undefined}>
+  <Fotka src={fotka} alt={popis} sizes="(max-width: 767px) 100vw, 60vw" />
+  <div><Nadpis nad={nad} nadpis={nadpis} class="stredni" /><Tlacitko text={tlacitko} odkaz={odkaz} druh="tmave" /></div>
 </section>

@@ -1,0 +1,4 @@
+---
+interface Props { polozky: { url: string; nadpis: string; popisek: string }[] }
+---
+<ul class="radky">{Astro.props.polozky.map((p) => <li><p>{p.popisek}</p><h3><a href={p.url}>{p.nadpis}</a></h3></li>)}</ul>
