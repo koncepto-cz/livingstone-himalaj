@@ -1,0 +1,161 @@
+seo_popis: 'MAGICKÝ HIMÁLAJ je největší autorská výstava svého druhu ve Střední Evropě. Podává zajímavý přehled o čtyřech zemích: NEPÁL - TIBET - BHÚTÁN – INDIE.'
+sekce:
+- discriminant: uvod
+  value:
+    nadpis: Magický Himálaj
+    horni_text: Unikátní výstava zážitků
+    podtitul: Hledání ztraceného ráje
+    fotka: /src/assets/img/uvod/sekce/0/value/fotka.jpg
+    popis: 'Klíčový vizuál výstavy: sádhu s trojzubcem a stúpa před himálajskými vrcholy'
+    tlacitko: Vstupte
+    odkaz: /projekt/
+- discriminant: nadpis_text
+  value:
+    nadpis: O výstavě
+    text: 'MAGICKÝ HIMÁLAJ je největší autorská výstava svého druhu ve Střední Evropě. Podává zajímavý přehled o čtyřech zemích: NEPÁL - TIBET - BHÚTÁN – INDIE. Výstava MAGICKÝ HIMÁLAJ je obrazem 27 let putování cestovatele Rudolfa Švaříčka do oblasti Himálaje. Věnuje nejen nejvyššímu pohoří světa, ale hlavně zajímavému životu pod ledovými vrcholy.
+
+
+      [**čtěte více**](/projekt/)'
+    barva: bila
+    kotva: vystava
+- discriminant: siroka_fotka
+  value:
+    fotka: /src/assets/img/uvod/sekce/2/value/fotka.jpg
+    popis: Hlavní sál výstavy s panoramatem Himálaje a modlitebními praporky
+- discriminant: zastavky
+  value:
+    nadpis: Degustace výstavy
+    polozky:
+    - fotka: /src/assets/img/uvod/sekce/3/value/polozky/0/fotka.jpg
+      text: Nasajte odér nomádského stanu z jačích chlupů!
+    - fotka: /src/assets/img/uvod/sekce/3/value/polozky/1/fotka.jpg
+      text: Meditujte v buddhistické gompě a svatyni s duchovní knihovnou!
+    - fotka: /src/assets/img/uvod/sekce/3/value/polozky/2/fotka.jpg
+      text: Vejděte do horolezeckého base campu s horolezci na mačkách a cepínech!
+    - fotka: /src/assets/img/uvod/sekce/3/value/polozky/3/fotka.jpg
+      text: Vzhlédněte ke střeše kláštera s laněmi u kola nauky a zlacenými pilíři vítězství!
+    - fotka: /src/assets/img/uvod/sekce/3/value/polozky/4/fotka.jpg
+      text: Polijte pro štěstí sloního boha Ganešu, odstraňovače překážek!
+    - fotka: /src/assets/img/uvod/sekce/3/value/polozky/5/fotka.jpg
+      text: Svezte se exotickou rikšou, přijela až z Delhi!
+    barva: cervena
+    kotva: zastavky
+- discriminant: velka_fotka
+  value:
+    napis: 'Nepál
+
+      Tibet
+
+      Bhútán
+
+      Indie'
+    text: Sekce NEPÁL, TIBET, BHÚTÁN A INDIE mapují země na svazích Himálaje. Poutavě prezentují čarovné kultury, tradice i svérázné rituály.
+    fotka: /src/assets/img/uvod/sekce/4/value/fotka.jpg
+    popis: Modlitební praporky pod horou Kailás
+    kotva: zeme
+- discriminant: vyzva
+  value:
+    nadpis: Virtuální prohlídka výstavy
+    text: ''
+    fotka: /src/assets/img/uvod/sekce/5/value/fotka.jpg
+    popis: Bílá stúpa ve výstavním sále
+    tlacitko: Virtuální prohlídka
+    odkaz: https://www.sangri-la.cz/virtualky/tour.html
+    barva: zelena
+    kotva: prohlidka
+- discriminant: vypis
+  value:
+    nadpis: Novinky
+    co: novinky
+    pocet: 3
+    odkaz_text: Všechny novinky
+    odkaz: /novinky/
+    barva: bila
+    kotva: novinky
+- discriminant: galerie
+  value:
+    nadpis: Fotogalerie
+    fotky:
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/0/fotka.jpg
+      popis: Stan nomádů a brána kláštera
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/1/fotka.jpg
+      popis: Rituální předměty
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/2/fotka.jpg
+      popis: Jak a výbava nomádů
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/3/fotka.jpg
+      popis: Stúpa s praporky
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/4/fotka.jpg
+      popis: Rituální předměty zblízka
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/5/fotka.jpg
+      popis: Panorama Himálaje
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/6/fotka.jpg
+      popis: Bubny a zpívající mísy
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/7/fotka.jpg
+      popis: Vstupní hala s Buddhou
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/8/fotka.jpg
+      popis: Oltář pod kolem nauky
+    - fotka: /src/assets/img/uvod/sekce/7/value/fotky/9/fotka.jpg
+      popis: Praporky a horolezecká výbava
+    barva: bila
+    kotva: galerie
+- discriminant: vypis
+  value:
+    nadpis: ''
+    co: galerie
+    pocet: 3
+    odkaz_text: Všechny fotogalerie
+    odkaz: /fotogalerie-2/
+    barva: bila
+    kotva: ''
+- discriminant: autor
+  value:
+    nadpis: Autor
+    text: 'Výstavu pořádá CK LIVINGSTONE. Hlavní autor Rudolf Švaříček podnikl řadu výprav do vzdálených koutů světa. V roce 1995 založili s Jitkou Popelkovou CK LIVINGSTONE. Do exotických oblastí úspěšně zorganizovali stovky zajímavých zájezdů, akcí a expedic. V roce 2001 se činnost cestovní kanceláře obohatila o stavby unikátních výstav a vydávání vlastních publikací edice LIVINGSTONE.
+
+
+      [**čtěte více**](/autori/)'
+    knihy:
+    - nazev: VÝCHODNÍ AFRIKA – průvodce na safari
+      cena: 'Cena: 300 Kč'
+      obalka: /src/assets/img/uvod/sekce/9/value/knihy/0/obalka.jpg
+    - nazev: Tamtamy času
+      cena: 'Cena: 600 Kč'
+      obalka: /src/assets/img/uvod/sekce/9/value/knihy/1/obalka.jpg
+    - nazev: ŠANGRI-LA
+      cena: 'Cena: 220 Kč'
+      obalka: /src/assets/img/uvod/sekce/9/value/knihy/2/obalka.jpg
+    barva: zluta
+    kotva: autor
+- discriminant: navsteva
+  value:
+    nadpis: Místo konání
+    misto: Muzeum východních Čech v Hradci Králové
+    od: '2025-03-07'
+    do: '2026-11-29'
+    text_po_skonceni: Výstava v Hradci Králové skončila 29. 11. 2026. Další místo se připravuje.
+    kontakty:
+    - nadpis: Otevírací doba
+      text: 'Připravuje se.
+
+
+        Pro skupiny (min. 10 osob) je možné domluvit individuální prohlídku i během týdne. Objednávejte prosím na\
+
+        tel: [**777 892 512**](tel:+420777892512) nebo e-mailu: [**magickyhimalaj@livingstone.cz**](mailto:magickyhimalaj@livingstone.cz).'
+    - nadpis: Vstupné
+      text: 'Připravuje se.
+
+
+        [**Vstupné**](/vstupne/)\
+
+        [**Informace pro školy a skupiny**](/pro-skoly/)'
+    - nadpis: Pořadatel výstavy
+      text: '**CK Livingstone**\
+
+        Marešova 14\
+
+        602 00 Brno
+
+
+        [www.livingstone.cz](http://www.livingstone.cz)'
+    barva: modra
+    kotva: navsteva

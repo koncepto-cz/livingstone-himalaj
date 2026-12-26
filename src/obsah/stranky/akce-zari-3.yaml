@@ -1,0 +1,56 @@
+nadpis: Pozvánka na Tibetský večer
+barva: modra
+sekce:
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/akce-zari-3/sekce/0/value/fotka.jpg
+    popis: ''
+    odkaz: ''
+- discriminant: text
+  value:
+    text: "## Pozvánka na Tibetský večer\n\n### 13. listopadu 2025:\n\n- **od 16:30 komentovaná prohlídka výstavy**\n- **od 17:30 do 20:00 / TIBETSKÝ VEČER v přednáškovém sále**\n\nVýstavou Magický Himálaj provede autor a cestovatel Rudolf Švaříček, kterého doplní tibetoložka Zuzana Ondomišiová. Tibetský večer bude z velké části věnován Jeho Svátosti dalajlámovi, který letos slaví 90 let. Své osobní vzpomínky a zážitky přiblíží Rudolf Švaříček, unikátní záběry z nově vznikajícího filmu o dalajlámovi režiséra Viliama Poltikoviče. Tibetští umělci „White Yak“ představí hudbu a zpěvy starobylých rituálů. Ukázku zajímavých hudebních nástrojů nabídne Michal Veselý. Historička Lilia Khousnoutdinová vám představí tradiční oblečení Bhútánu a tibetoložka Zuzana Ondomišiová zase tibetské oděvy.\n\nMotivem všech vystupujících jsou sympatie k Tibetu a láska k Himálaji.\n\n### PROGRAM\n\n- **16:30 KOMENTOVANÁ PROHLÍDKA výstavy MAGICKÝ HIMÁLAJ**\\\n  Autora RUDOLFA ŠVAŘÍČKA doplní i tibetoložka ZUZANA ONDOMIŠIOVÁ\n- **17:30 TIBETSKÝ VEČER**\\\n  WHITE YAK – TIBETŠTÍ UMĚLCI\\\n  Hudba a zpěvy starobylých rituálů"
+- discriminant: text
+  value:
+    text: 'Tibetoložka **ZUZANA ONDOMIŠIOVÁ**\
+
+      Představí tibetské tradiční oděvy a promítne TIBET
+
+
+      Historička znalá Bhútánu **LILIA KHOUSNOUTDINOVA**\
+
+      Módní přehlídka Bhútánu včetně projekce
+
+
+      **RUDOLF ŠVAŘÍČEK – DALAJLÁMA, TIBET + INDIE** \
+
+      Své osobní vzpomínky a zážitky přiblíží Rudolf Švaříček
+
+
+      **Režisér VILIAM POLTIKOVIČ – JEHO SVATOST DALAJLAMA**\
+
+      Věhlasný filmař v Tibetu i dalších zemích Himálaje opakovaně natáčel. \
+
+      Zajímavé ukázky jeho nejnovějšího filmu o dalajlámovi
+
+
+      **UNIKÁTNÍ HUDEBNÍ NÁSTROJE – MICHAL VESELÝ** \
+
+      Šamanská léčivá hudba
+
+
+      Je se na co těšit!'
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/akce-zari-3/sekce/3/value/fotka.jpg
+    popis: ''
+    odkaz: ''
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/akce-zari-3/sekce/4/value/fotka.jpg
+    popis: ''
+    odkaz: ''
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/akce-zari-3/sekce/5/value/fotka.jpg
+    popis: ''
+    odkaz: ''

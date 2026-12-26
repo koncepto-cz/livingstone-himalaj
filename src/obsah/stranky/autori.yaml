@@ -1,0 +1,44 @@
+nadpis: Autor
+barva: zluta
+sekce:
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/autori/sekce/0/value/fotka.jpg
+    popis: ''
+    odkaz: ''
+- discriminant: text
+  value:
+    text: '## Autor výstavy
+
+
+      Výstavu pořádá CK LIVINGSTONE. Hlavní autor Rudolf Švaříček podnikl řadu výprav do vzdálených koutů světa. V roce 1995 založili s Jitkou Popelkovou CK LIVINGSTONE, do exotických oblastí úspěšně zorganizovali stovky exotických akcí a expedic. V posledních letech se činnost cestovní kanceláře rozkošatěla o stavby unikátních výstav, vydávání vlastních publikací z edice LIVINGSTONE.
+
+
+      Vizionář s širokým záběrem aktivit. Hlava i duše festivalu GO KAMERA, motor náročných expedic a výjimečných projektů. Má za sebou mimořádné výkony v průzkumu extrémních oblastí i řadu úspěšných expedic: Polar 89 (se psím spřežení na polár), Marco Polo (napříč Asií), Hedvábná stezka (rok a půl asijskými státy), Živá Afrika (napříč Afrikou v modulu Tatry). Věnuje se hlavně oblastem izolovaných etnik. Jeho doménou je Indonésie a ostrov Nová Guinea a oblast Himálaje. Absolvoval ojedinělé horské výstupy (český prvovýstup na Carstensz…) Publikuje úspěšné knihy, spolupracuje s televizemi, moderuje, pořádá výstavy s rekordní návštěvností, osnuje happeningy. Extrémní dobrodruh, zároveň šarmantní společník a obratný diplomat. Gejzír myšlenek a nápadů s abnormálním nasazením a výdrží…
+
+
+      ## OSOBNOSTI VE VÝSTAVĚ'
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/autori/sekce/2/value/fotka.jpg
+    popis: ruda_svaricek_himalaj_hanzelka
+    odkaz: ''
+- discriminant: text
+  value:
+    text: Setkání se slavným cestovatelem, panem Miroslavem Zikmundem.
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/autori/sekce/4/value/fotka.jpg
+    popis: vystava_magicky-himalaj_bhutanska_kralovna
+    odkaz: ''
+- discriminant: text
+  value:
+    text: Bhútánská královna ve výstavě.
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/autori/sekce/6/value/fotka.jpg
+    popis: Magický Himálaj - Velehory v Brně
+    odkaz: ''
+- discriminant: text
+  value:
+    text: Setkání s Jeho Svatostí dalajlámou.

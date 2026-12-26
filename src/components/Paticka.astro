@@ -1,11 +1,13 @@
 ---
-import type { Blok } from '../storyblok/schema.ts';
+import type { Nastaveni } from '../obsah.ts';
+import { adresa } from '../odkazy.ts';
 import Fotka from './Fotka.astro';
-interface Props { nastaveni: Blok<'nastaveni'> }
-const { nastaveni } = Astro.props;
+import Text from './Text.astro';
+interface Props { web: Nastaveni }
+const { web } = Astro.props;
 ---
 <footer>
-  <Fotka asset={nastaveni.logo_poradatele} sizes="200px" class="poradatel" />
-  {nastaveni.paticka && <span>{nastaveni.paticka}</span>}
-  <div class="logos">{nastaveni.partneri?.map((l) => <Fotka asset={l} sizes="120px" />)}</div>
+  <a href={adresa(web.poradatel_odkaz)}><Fotka src={web.logo_poradatele} alt="Pořadatel výstavy: CK Livingstone" sizes="200px" class="poradatel" /></a>
+  <Text obsah={web.paticka} />
+  <div class="logos">{web.partneri.map((p) => <Fotka src={p.logo} alt={p.nazev} sizes="120px" />)}</div>
 </footer>

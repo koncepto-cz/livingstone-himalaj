@@ -1,0 +1,30 @@
+nadpis: INFORMACE PRO ŠKOLY A SKUPINY
+barva: zelena
+sekce:
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/skoly-skupiny/sekce/0/value/fotka.jpg
+    popis: Výstava Mgický Himálaj
+    odkaz: ''
+- discriminant: text
+  value:
+    text: 'Tibet – země spirituální síly
+
+
+      ## Informace pro školy a skupiny
+
+
+      Výstava je vhodná pro všechny věkové skupiny, její koncepce je uzpůsobena poutavě i pro děti. Všichni si zde užijí exotiku, zajímavé prostředí, svět plný barev, historii, geografické exkurze, romantiku i koncentrované informace o vzdálených zemích a jejich životě.
+
+
+      Prohlídky prosím **objednávejte předem** telefonicky či [e-mailem](mailto:magickyhimalaj@livingstone.cz).
+
+
+      ### Kontaktní osoba
+
+
+      Eva Daňková\
+
+      tel: 777 892 512\
+
+      e-mail: [magickyhimalaj@livingstone.cz](mailto:magickyhimalaj@livingstone.cz)'

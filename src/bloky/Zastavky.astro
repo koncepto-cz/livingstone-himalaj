@@ -1,25 +1,22 @@
 ---
-import type { StoryblokBlockComponentProps } from '@storyblok/astro';
-import type { Blok } from '../storyblok/schema.ts';
-import { storyblokEditable } from '@storyblok/astro';
+import type { HodnotaSekce } from '../obsah.ts';
 import Fotka from '../components/Fotka.astro';
-import { barva } from '../storyblok/pomocne.ts';
-type Props = StoryblokBlockComponentProps<Blok<'zastavky'>>;
-const { block, editable } = Astro.props;
+type Props = HodnotaSekce<'zastavky'>;
+const { nadpis, polozky, barva, kotva } = Astro.props;
 ---
-<section class:list={['stops', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
+<section class:list={['stops', `b-${barva}`]} id={kotva || undefined}>
   <div class="head">
-    <h2>{block.nadpis}</h2>
+    <h2>{nadpis}</h2>
     <div class="arrows">
-      <button type="button" data-smer="-1" aria-label="Předchozí zastávka">←</button>
-      <button type="button" data-smer="1" aria-label="Další zastávka">→</button>
+      <button type="button" data-smer="-1" aria-label="Předchozí">←</button>
+      <button type="button" data-smer="1" aria-label="Další">→</button>
     </div>
   </div>
-  <div class="track" tabindex="0" role="group" aria-label={block.nadpis}>
-    {block.polozky?.map((z) => (
-      <figure {...storyblokEditable(z)}>
-        <Fotka asset={z.fotka} sizes="(max-width: 970px) 78vw, 760px" />
-        <figcaption><h3>{z.nadpis}</h3><p>{z.text}</p></figcaption>
+  <div class="track" tabindex="0" role="group" aria-label={nadpis}>
+    {polozky.map((z) => (
+      <figure>
+        <Fotka src={z.fotka} sizes="(max-width: 970px) 78vw, 760px" />
+        <figcaption>{z.text}</figcaption>
       </figure>
     ))}
   </div>

@@ -1,8 +1,0 @@
----
-import type { StoryblokBlockComponentProps } from '@storyblok/astro';
-import type { Blok } from '../storyblok/schema.ts';
-import { StoryblokBlock } from '../storyblok/bloky.ts';
-type Props = StoryblokBlockComponentProps<Blok<'stranka'>>;
-const { block, editable } = Astro.props;
----
-<div {...editable}>{block.obsah?.map((b) => <StoryblokBlock block={b} />)}</div>

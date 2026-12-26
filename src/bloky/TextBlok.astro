@@ -1,11 +1,6 @@
 ---
-import type { StoryblokBlockComponentProps } from '@storyblok/astro';
-import type { Blok } from '../storyblok/schema.ts';
-import { barva, odstavce } from '../storyblok/pomocne.ts';
-type Props = StoryblokBlockComponentProps<Blok<'text_blok'>>;
-const { block, editable } = Astro.props;
+import type { HodnotaSekce } from '../obsah.ts';
+import Text from '../components/Text.astro';
+type Props = HodnotaSekce<'text'>;
 ---
-<section class:list={['intro', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
-  <h2>{block.nadpis}</h2>
-  <div>{odstavce(block.text).map((o) => <p>{o}</p>)}</div>
-</section>
+<div class="clanek"><Text obsah={Astro.props.text} /></div>

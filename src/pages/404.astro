@@ -1,9 +1,7 @@
 ---
+import Titulek from '../components/Titulek.astro';
 import Zaklad from '../layouts/Zaklad.astro';
 ---
 <Zaklad titulek="Stránka nenalezena">
-  <section class="intro b-modra nenalezeno">
-    <h2>Tudy cesta nevede</h2>
-    <div><p>Tahle stránka na webu není.</p><p><a class="btn" href="/">Zpět na úvod</a></p></div>
-  </section>
+  <Titulek nadpis="Stránka nenalezena"><p><a class="btn" href="/">Zpět na úvod</a></p></Titulek>
 </Zaklad>

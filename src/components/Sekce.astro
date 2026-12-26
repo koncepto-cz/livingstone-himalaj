@@ -1,0 +1,34 @@
+---
+import type { Sekce } from '../obsah.ts';
+import Autor from '../bloky/Autor.astro';
+import FotkaText from '../bloky/FotkaText.astro';
+import Galerie from '../bloky/Galerie.astro';
+import NadpisText from '../bloky/NadpisText.astro';
+import Navsteva from '../bloky/Navsteva.astro';
+import Obrazek from '../bloky/Obrazek.astro';
+import SirokaFotka from '../bloky/SirokaFotka.astro';
+import TextBlok from '../bloky/TextBlok.astro';
+import Uvod from '../bloky/Uvod.astro';
+import VelkaFotka from '../bloky/VelkaFotka.astro';
+import Vypis from '../bloky/Vypis.astro';
+import Vyzva from '../bloky/Vyzva.astro';
+import Zastavky from '../bloky/Zastavky.astro';
+interface Props { sekce: readonly Sekce[] }
+---
+{Astro.props.sekce.map((s) => {
+  switch (s.discriminant) {
+    case 'uvod': return <Uvod {...s.value} />;
+    case 'nadpis_text': return <NadpisText {...s.value} />;
+    case 'text': return <TextBlok {...s.value} />;
+    case 'obrazek': return <Obrazek {...s.value} />;
+    case 'fotka_text': return <FotkaText {...s.value} />;
+    case 'siroka_fotka': return <SirokaFotka {...s.value} />;
+    case 'zastavky': return <Zastavky {...s.value} />;
+    case 'velka_fotka': return <VelkaFotka {...s.value} />;
+    case 'vyzva': return <Vyzva {...s.value} />;
+    case 'galerie': return <Galerie {...s.value} />;
+    case 'autor': return <Autor {...s.value} />;
+    case 'navsteva': return <Navsteva {...s.value} />;
+    case 'vypis': return <Vypis {...s.value} />;
+  }
+})}

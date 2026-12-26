@@ -1,18 +1,30 @@
 ---
-import type { Blok } from '../storyblok/schema.ts';
-interface Props { nastaveni: Blok<'nastaveni'> }
-const { nastaveni } = Astro.props;
+import type { Nastaveni } from '../obsah.ts';
+import { adresa } from '../odkazy.ts';
+interface Props { web: Nastaveni }
+const { web } = Astro.props;
+const tady = Astro.url.pathname.replace(/\/?$/, '/');
+const stav = (o: string) => (adresa(o) === tady ? 'page' : undefined);
 ---
 <header class="nav">
-  <a href="/">{nastaveni.nazev}</a>
-  <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav id="menu">{nastaveni.menu?.map((o) => <a href={`/#${o.kotva}`}>{o.text}</a>)}</nav>
+  <a href="/">{web.nazev}</a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Hlavní menu">
+    {web.menu.map((o) => o.podmenu.length ? (
+      <details>
+        <summary>{o.text}</summary>
+        <div>{o.podmenu.map((p) => <a href={adresa(p.odkaz)} aria-current={stav(p.odkaz)}>{p.text}</a>)}</div>
+      </details>
+    ) : <a href={adresa(o.odkaz)} aria-current={stav(o.odkaz)}>{o.text}</a>)}
+  </nav>
 </header>
 <script>
   const hlavicka = document.querySelector<HTMLElement>('.nav')!;
-  const tlacitko = hlavicka.querySelector('button')!;
+  const tlacitko = hlavicka.querySelector<HTMLButtonElement>('.menu')!;
   const menu = hlavicka.querySelector('nav')!;
-  const podklad = () => hlavicka.classList.toggle('on', scrollY > 80 || menu.classList.contains('open') || !document.querySelector('.hero'));
+  const podmenu = [...menu.querySelectorAll('details')];
+  const mobil = matchMedia('(max-width:900px)');
+  const podklad = () => hlavicka.classList.toggle('on', scrollY > 80 || menu.classList.contains('open'));
   const prepni = (otevrit: boolean) => {
     menu.classList.toggle('open', otevrit);
     tlacitko.setAttribute('aria-expanded', String(otevrit));
@@ -20,7 +32,15 @@ const { nastaveni } = Astro.props;
     podklad();
   };
   tlacitko.addEventListener('click', () => prepni(!menu.classList.contains('open')));
-  menu.addEventListener('click', () => prepni(false));
+  // Na počítači se rozbalené podmenu zavře kliknutím jinam nebo klávesou Esc.
+  document.addEventListener('click', (e) => {
+    if (!mobil.matches) for (const d of podmenu) if (!d.contains(e.target as Node)) d.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const d of podmenu) if (d.open) { d.open = false; d.querySelector('summary')!.focus(); }
+    if (menu.classList.contains('open')) { prepni(false); tlacitko.focus(); }
+  });
   addEventListener('scroll', podklad, { passive: true });
   podklad();
 </script>

@@ -1,6 +1,6 @@
 # Magický Himálaj
 
-Web výstavy CK Livingstone. Kód je tady v gitu (framework [Astro](https://astro.build)), texty a fotky patří do [Storybloku](https://www.storyblok.com).
+Web výstavy CK Livingstone. Běží na frameworku [Astro](https://astro.build), texty a fotky se upravují v administraci [Keystatic](https://keystatic.com). Kód i obsah jsou v tomhle repozitáři, žádná databáze není potřeba.
 
 ## Spuštění
 
@@ -8,44 +8,47 @@ Potřebuješ Node.js 22.23.4 nebo novější.
 
 ```sh
 npm install
-npm run dev      # web na http://localhost:4321
+npm run dev      # web na http://127.0.0.1:4321, administrace na http://127.0.0.1:4321/keystatic
 npm run build    # hotový web do složky dist/
 npm run check    # kontrola typů
-npm test         # kontrola bloků a ukázkového obsahu
+npm test         # kontrola obsahu: povinná pole, existující fotky, funkční odkazy
 ```
 
-Bez nastaveného Storybloku se web sestaví z ukázkového obsahu ve `storyblok/obsah/`.
+## Úprava obsahu
+
+Spusť `npm run dev` a otevři `/keystatic`. Uložení v administraci změní soubory na tvém počítači, na web se dostanou až po commitu a nahrání do gitu.
+
+- **Aktuality**: nadpis, datum, fotka a text. Nejnovější se samy ukážou na úvodní stránce.
+- **Akce, Fotogalerie**: stejný princip.
+- **Úvodní stránka, Podstránky**: skládají se ze sekcí, které jde přidávat a přesouvat.
+- **Menu a patička**: odkazy v menu a loga partnerů.
+
+Texty jsou převzaté beze změny z původního webu včetně překlepů. Měnit je jde až po dohodě s klientem.
 
 ## Kde co je
 
 | Místo | Co tam je |
 | --- | --- |
-| `src/bloky/` | Jeden soubor = jedna sekce stránky (úvod, galerie, návštěva…) |
-| `src/storyblok/schema.ts` | Jaká pole mají bloky ve Storybloku |
-| `src/storyblok/bloky.ts` | Který blok vykreslí která sekce |
-| `src/storyblok/obsah.ts` | Načítání obsahu ze Storybloku |
+| `src/obsah/` | Texty (novinky, akce, galerie, podstránky, úvodní stránka, menu a patička) |
+| `src/assets/img/` | Fotky v původní velikosti, web si je při sestavení zmenší |
+| `keystatic.config.ts` | Formuláře administrace |
+| `src/bloky/` | Jeden soubor = jedna sekce stránky |
+| `src/components/Sekce.astro` | Která sekce z administrace se vykreslí kterým souborem |
 | `src/components/` | Hlavička, patička, praporky, fotka |
 | `src/styles/web.css` | Barvy, písma a vzhled |
-| `storyblok/obsah/` | Ukázkový obsah pro první nahrání |
 
-Nová sekce: přidej blok do `schema.ts`, komponentu do `src/bloky/`, propoj je v `bloky.ts` a spusť `npm run storyblok:bloky`.
+Nová sekce: přidej její pole do `keystatic.config.ts`, soubor do `src/bloky/` a propoj je v `Sekce.astro`.
 
-## Připojení Storybloku
+## Administrace na ostrém webu
 
-1. Ve Storybloku založ prázdný prostor (space) v regionu EU.
-2. Zkopíruj `.env.example` do `.env` a doplň do něj číslo prostoru, preview token (nastavení prostoru, Access Tokens) a osobní token (nastavení účtu). Soubor `.env` se do gitu neukládá, tokeny nikam jinam nepiš.
-3. Přihlas se a nahraj bloky, potom obsah s fotkami:
+Dokud je `KEYSTATIC_PROJEKT` v `keystatic.projekt.ts` prázdný, ostrý web administraci neobsahuje. Zapnutí pro klienta (přihlašuje se e-mailem, účet na GitHubu nepotřebuje):
 
-```sh
-npx storyblok login
-npm run storyblok:bloky -- --space CISLO_PROSTORU
-npm run storyblok:obsah
-```
+1. Na [keystatic.cloud](https://keystatic.cloud) založ tým a projekt a připoj k němu tenhle repozitář. Členové týmu vidí všechny jeho projekty, proto má mít každý klient vlastní tým.
+2. Do `keystatic.projekt.ts` napiš `tym/projekt`. Není to tajný údaj.
+3. V nastavení projektu povol adresu ostrého webu a pozvi klienta do týmu.
 
-Nahrání obsahu nikdy nepřepíše položku, která už ve Storybloku je. Když spadne uprostřed, můžou v knihovně zůstat nahrané fotky navíc.
-
-Úpravy s živým náhledem: v `.env` nastav `STORYBLOK_NAHLED=ano`, spusť `npm run dev` a ve Storybloku nastav adresu náhledu (Visual Editor) na `http://localhost:4321/`. U položky „Úvodní stránka“ nastav skutečnou cestu (real path) na `/`.
+Se zapnutou administrací se web sestavuje pro Netlify. Pro jiný hosting je potřeba vyměnit adaptér v `astro.config.ts`.
 
 ## Konec výstavy
 
-Blok „Kde a kdy“ má pole Konec. Po tomto dni web sám ukáže text o ukončení, nic se nemusí publikovat.
+Sekce „Místo konání“ na úvodní stránce má datum konce. Po tomto dni web sám ukáže text o ukončení, nic se nemusí publikovat.

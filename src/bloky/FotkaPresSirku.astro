@@ -1,8 +1,0 @@
----
-import type { StoryblokBlockComponentProps } from '@storyblok/astro';
-import type { Blok } from '../storyblok/schema.ts';
-import Fotka from '../components/Fotka.astro';
-type Props = StoryblokBlockComponentProps<Blok<'fotka_pres_sirku'>>;
-const { block, editable } = Astro.props;
----
-<div {...editable}><Fotka asset={block.fotka} class="full" /></div>

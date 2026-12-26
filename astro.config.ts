@@ -1,10 +1,23 @@
+import netlify from '@astrojs/netlify';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
 import { defineConfig } from 'astro/config';
-import { loadEnv } from 'vite';
+import { KEYSTATIC_PROJEKT } from './keystatic.projekt.ts';
 
-const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), 'STORYBLOK_');
-const nahled = env.STORYBLOK_NAHLED === 'ano';
+const vyvoj = process.argv.includes('dev');
+const administrace = vyvoj || KEYSTATIC_PROJEKT !== '';
 
-// Ostrý web je čistě statický. Živý náhled ve Visual Editoru potřebuje vykreslovat na serveru.
 export default defineConfig({
-  output: nahled ? 'server' : 'static',
+  // Stránky webu jsou statické. Server potřebuje jen administrace na /keystatic.
+  integrations: administrace ? [react(), keystatic()] : [],
+  adapter: administrace && !vyvoj ? netlify({ imageCDN: false }) : undefined,
+  // Staré adresy, které se při převodu změnily
+  redirects: {
+    '/gallery-item': '/fotogalerie-2/',
+    '/kalendar-akci': '/nejblizsi-akce/',
+    '/blog': '/novinky/',
+    '/muzejni-noc': '/novinka/muzejni-noc/',
+    '/prodlouzeni': '/novinka/prodlouzeni/',
+    '/nove-dotisk-knihy-tamtamy-casu': '/novinka/nove-dotisk-knihy-tamtamy-casu/',
+  },
 });

@@ -1,0 +1,26 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import { vypis } from '../obsah.ts';
+import { adresa } from '../odkazy.ts';
+type Props = HodnotaSekce<'vypis'>;
+const { nadpis, co, pocet, odkaz_text, odkaz, barva, kotva } = Astro.props;
+const polozky = (await vypis(co)).slice(0, pocet ?? undefined);
+const Uroven = nadpis ? 'h3' : 'h2';
+---
+<section class:list={['vypis', `b-${barva}`]} id={kotva || undefined}>
+  {nadpis && <h2 class="hlavni">{nadpis}</h2>}
+  <ul class:list={[pocet && pocet <= 3 && `po${pocet}`]}>
+    {polozky.map((p) => (
+      <li>
+        <a href={p.url}>
+          <span class="ram"><Fotka src={p.fotka} sizes="(max-width: 800px) 90vw, 33vw" /></span>
+          {p.popisek && <small>{p.popisek}</small>}
+          <Uroven>{p.nadpis}</Uroven>
+          {p.perex && <p>{p.perex}</p>}
+        </a>
+      </li>
+    ))}
+  </ul>
+  {adresa(odkaz) && odkaz_text && <a class="btn" href={adresa(odkaz)}>{odkaz_text}</a>}
+</section>

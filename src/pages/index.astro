@@ -1,0 +1,8 @@
+---
+import Sekce from '../components/Sekce.astro';
+import Zaklad from '../layouts/Zaklad.astro';
+import { obsah } from '../obsah.ts';
+const uvod = await obsah.singletons.uvod.read();
+if (!uvod) throw new Error('Chybí soubor src/obsah/uvod.yaml.');
+---
+<Zaklad popis={uvod.seo_popis}><Sekce sekce={uvod.sekce} /></Zaklad>

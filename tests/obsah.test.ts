@@ -1,37 +1,48 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { validateSchema, validateStory } from '@storyblok/schema';
-import { schema } from '../src/storyblok/schema.ts';
-import { adresa, ceskeDatum, skoncila, zdroje } from '../src/storyblok/pomocne.ts';
+import { createReader } from '@keystatic/core/reader';
+import nastaveni from '../keystatic.config.ts';
+import { skoncila } from '../src/konec.ts';
+import { adresa } from '../src/odkazy.ts';
 
-const obsah = (s: string) => JSON.parse(readFileSync(new URL(`../storyblok/obsah/${s}.json`, import.meta.url), 'utf8'));
+const koren = new URL('..', import.meta.url);
+const obsah = createReader(process.cwd(), nastaveni);
+const soubory = readdirSync(new URL('src/obsah', koren), { recursive: true, encoding: 'utf8' })
+  .filter((f) => /\.(yaml|mdoc)$/.test(f))
+  .map((f) => ({ f, text: readFileSync(new URL(`src/obsah/${f}`, koren), 'utf8') }));
 
-test('definice bloků jsou platné', () => assert.deepEqual(validateSchema(schema).issues, []));
+test('veškerý obsah odpovídá formulářům v administraci', async () => {
+  assert.ok(await obsah.singletons.uvod.read({ resolveLinkedFiles: true }));
+  assert.ok(await obsah.singletons.nastaveni.read({ resolveLinkedFiles: true }));
+  for (const k of ['novinky', 'akce', 'galerie', 'stranky'] as const) {
+    const vse = await obsah.collections[k].all({ resolveLinkedFiles: true });
+    assert.equal(vse.length, soubory.filter((s) => s.f.startsWith(`${k}/`)).length, k);
+  }
+});
 
-for (const s of ['home', 'nastaveni']) {
-  test(`ukázkový obsah "${s}" odpovídá blokům`, () => assert.deepEqual(validateStory({ name: s, slug: s, content: obsah(s) }, schema).issues, []));
-  test(`fotky pro "${s}" existují`, () => {
-    for (const [, f] of JSON.stringify(obsah(s)).matchAll(/"filename":"(\/img\/[^"]+)"/g)) assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), f);
-  });
-}
+test('všechny obrázky z obsahu existují', () => {
+  for (const { f, text } of soubory) for (const [o] of text.matchAll(/\/src\/assets\/img\/\S+/g)) assert.ok(existsSync(new URL(`.${o}`, koren)), `${f}: ${o}`);
+});
 
-test('odkazy z menu vedou na existující kotvy', () => {
-  const kotvy = obsah('home').obsah.map((b: { kotva?: string }) => b.kotva);
-  for (const o of obsah('nastaveni').menu) assert.ok(kotvy.includes(o.kotva), o.kotva);
+test('vnitřní odkazy vedou na existující stránky', () => {
+  const slozky: Record<string, string> = { novinka: 'novinky', akce: 'akce', 'gallery-item': 'galerie' };
+  const jsou = (cesta: string) => {
+    const [a = '', b] = cesta.split('/').filter(Boolean);
+    return !a || soubory.some((s) => s.f === (b ? `${slozky[a]}/${b}.mdoc` : `stranky/${a}.yaml`));
+  };
+  for (const { f, text } of soubory)
+    for (const m of text.matchAll(/(?:\]\(|odkaz: )(\/(?!src)[^)\s#]*)/g)) assert.ok(jsou(m[1]!), `${f}: ${m[1]}`);
 });
 
 test('výstava končí až po posledním dni v pražském čase', () => {
-  assert.equal(skoncila('2026-11-29 00:00', new Date('2026-11-29T22:59:00Z')), false);
-  assert.equal(skoncila('2026-11-29 00:00', new Date('2026-11-29T23:01:00Z')), true);
-  assert.equal(skoncila(undefined), false);
-  assert.equal(ceskeDatum('2025-03-07 00:00'), '7. 3. 2025');
+  assert.equal(skoncila('2026-11-29', new Date('2026-11-29T22:59:00Z')), false);
+  assert.equal(skoncila('2026-11-29', new Date('2026-11-29T23:01:00Z')), true);
+  assert.equal(skoncila(null), false);
 });
 
-test('odkazy a fotky', () => {
-  assert.equal(adresa({ linktype: 'url', url: 'javascript:alert(1)' }), undefined);
-  assert.equal(adresa({ linktype: 'story', cached_url: 'home' }), '/');
-  assert.equal(adresa({ linktype: 'email', email: 'a@b.cz' }), 'mailto:a@b.cz');
-  assert.equal(zdroje({ filename: '/img/x.jpg' }).srcset, undefined);
-  assert.match(zdroje({ filename: 'https://a.storyblok.com/f/1/2x3/a/x.jpg' }).srcset!, /\/m\/480x0 480w/);
+test('nebezpečné odkazy se nevypíšou', () => {
+  assert.equal(adresa('javascript:alert(1)'), undefined);
+  assert.equal(adresa('//cizi.cz'), undefined);
+  assert.equal(adresa('/projekt/'), '/projekt/');
 });

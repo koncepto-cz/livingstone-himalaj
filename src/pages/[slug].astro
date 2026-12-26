@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Sekce from '../components/Sekce.astro';
+import Titulek from '../components/Titulek.astro';
+import Zaklad from '../layouts/Zaklad.astro';
+import { obsah } from '../obsah.ts';
+export const getStaticPaths = (async () =>
+  (await obsah.collections.stranky.all()).map(({ slug, entry }) => ({ params: { slug }, props: { entry } }))) satisfies GetStaticPaths;
+const { entry } = Astro.props;
+---
+<Zaklad titulek={entry.nadpis}>
+  <Titulek nadpis={entry.nadpis} barva={entry.barva} />
+  <div class="obsah"><Sekce sekce={entry.sekce} /></div>
+</Zaklad>

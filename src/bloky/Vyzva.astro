@@ -1,17 +1,16 @@
 ---
-import type { StoryblokBlockComponentProps } from '@storyblok/astro';
-import type { Blok } from '../storyblok/schema.ts';
+import type { HodnotaSekce } from '../obsah.ts';
 import Fotka from '../components/Fotka.astro';
-import { adresa, barva, jeVnejsi } from '../storyblok/pomocne.ts';
-type Props = StoryblokBlockComponentProps<Blok<'vyzva'>>;
-const { block, editable } = Astro.props;
-const href = adresa(block.odkaz);
+import { adresa, jeVnejsi } from '../odkazy.ts';
+type Props = HodnotaSekce<'vyzva'>;
+const { nadpis, text, fotka, popis, tlacitko, odkaz, barva, kotva } = Astro.props;
+const href = adresa(odkaz);
 ---
-<section class:list={['tour', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
-  <Fotka asset={block.fotka} sizes="(max-width: 800px) 100vw, 50vw" />
+<section class:list={['tour', `b-${barva}`]} id={kotva || undefined}>
+  <Fotka src={fotka} alt={popis} sizes="(max-width: 800px) 100vw, 50vw" />
   <div>
-    <h2>{block.nadpis}</h2>
-    <p>{block.text}</p>
-    {href && block.tlacitko && <a class="btn" href={href} target={jeVnejsi(href) ? '_blank' : undefined} rel={jeVnejsi(href) ? 'noopener' : undefined}>{block.tlacitko}</a>}
+    <h2>{nadpis}</h2>
+    {text && <p>{text}</p>}
+    {href && tlacitko && <a class="btn" href={href} target={jeVnejsi(href) ? '_blank' : undefined} rel={jeVnejsi(href) ? 'noopener' : undefined}>{tlacitko}</a>}
   </div>
 </section>

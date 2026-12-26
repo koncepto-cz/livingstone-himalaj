@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Fotka from '../../components/Fotka.astro';
+import Text from '../../components/Text.astro';
+import Titulek from '../../components/Titulek.astro';
+import Zaklad from '../../layouts/Zaklad.astro';
+import { ceskeDatum, obsah } from '../../obsah.ts';
+export const getStaticPaths = (async () =>
+  (await obsah.collections.novinky.all()).map(({ slug, entry }) => ({ params: { slug }, props: { entry } }))) satisfies GetStaticPaths;
+const { entry } = Astro.props;
+---
+<Zaklad titulek={entry.nadpis}>
+  <Titulek nadpis={entry.nadpis} barva="zluta" zpet={{ url: '/novinky/', text: 'Novinky' }}><p>{ceskeDatum(entry.datum)}</p></Titulek>
+  <div class="obsah detail">
+    <Text obsah={entry.text} />
+    <Fotka src={entry.fotka} sizes="(max-width: 800px) 90vw, 45vw" />
+  </div>
+</Zaklad>

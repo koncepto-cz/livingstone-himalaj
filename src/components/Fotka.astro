@@ -1,7 +1,14 @@
 ---
-import { zdroje } from '../storyblok/pomocne.ts';
-interface Props { asset?: { filename?: string | null; alt?: string | null }; sizes?: string; hned?: boolean; class?: string }
-const { asset, sizes = '100vw', hned = false, class: trida } = Astro.props;
-const { src, srcset } = zdroje(asset ?? {});
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Props { src?: string | null; alt?: string; sizes?: string; hned?: boolean; class?: string; kvalita?: number }
+const { src, alt = '', sizes = '100vw', hned = false, class: trida, kvalita = 75 } = Astro.props;
+const soubory = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/**/*.{jpg,jpeg,png,webp,avif,gif,svg,JPG,JPEG,PNG}');
+const nacti = src ? soubory[src] : undefined;
+if (src && !nacti) throw new Error(`Obrázek ${src} neexistuje.`);
+const obraz = nacti && (await nacti()).default;
+const sirky = obraz && [480, 960, 1600, 1920].filter((w) => w < obraz.width).concat(obraz.width).filter((w) => w <= 1920);
 ---
-{src && <img src={src} srcset={srcset} sizes={srcset && sizes} alt={asset?.alt ?? ''} loading={hned ? 'eager' : 'lazy'} fetchpriority={hned ? 'high' : undefined} class={trida} />}
+{obraz && (obraz.format === 'svg'
+  ? <img src={obraz.src} width={obraz.width} height={obraz.height} alt={alt} class={trida} />
+  : <Image src={obraz} widths={sirky} sizes={sizes} alt={alt} quality={kvalita} loading={hned ? 'eager' : 'lazy'} fetchpriority={hned ? 'high' : undefined} class={trida} />)}

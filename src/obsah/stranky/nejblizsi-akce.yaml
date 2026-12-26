@@ -1,0 +1,12 @@
+nadpis: Akce
+barva: zelena
+sekce:
+- discriminant: vypis
+  value:
+    nadpis: ''
+    co: akce
+    pocet: null
+    odkaz_text: ''
+    odkaz: ''
+    barva: bila
+    kotva: ''

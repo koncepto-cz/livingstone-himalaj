@@ -1,0 +1,13 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Fotka from '../components/Fotka.astro';
+import Text from '../components/Text.astro';
+import { adresa } from '../odkazy.ts';
+type Props = HodnotaSekce<'fotka_text'>;
+const { fotka, odkaz, text } = Astro.props;
+const href = adresa(odkaz);
+---
+<article class="vedle">
+  {href ? <a href={href}><Fotka src={fotka} sizes="(max-width: 800px) 90vw, 420px" /></a> : <Fotka src={fotka} sizes="(max-width: 800px) 90vw, 420px" />}
+  <Text obsah={text} />
+</article>

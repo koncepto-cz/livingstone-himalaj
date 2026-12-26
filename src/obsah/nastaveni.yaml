@@ -1,0 +1,47 @@
+nazev: Magický Himálaj
+menu:
+- text: Výstava
+  odkaz: ''
+  podmenu:
+  - text: Projekt
+    odkaz: /projekt/
+  - text: Autor
+    odkaz: /autori/
+  - text: Akce
+    odkaz: /nejblizsi-akce/
+  - text: Historie
+    odkaz: /historie-vystava/
+  - text: Výpravy
+    odkaz: /vypravy/
+  - text: Zajímavosti z destinace
+    odkaz: /zajimavosti/
+  - text: Podporujeme
+    odkaz: /podporujeme/
+  - text: Doprovodný program
+    odkaz: /doprovodny-program/
+- text: Novinky
+  odkaz: /novinky/
+  podmenu: []
+- text: Pro školy
+  odkaz: /pro-skoly/
+  podmenu: []
+- text: Fotogalerie
+  odkaz: /fotogalerie-2/
+  podmenu: []
+- text: Knihy a filmy
+  odkaz: /knihy-a-filmy/
+  podmenu: []
+- text: Vstupné
+  odkaz: /vstupne/
+  podmenu: []
+- text: Kontakt
+  odkaz: /kontakt/
+  podmenu: []
+logo_poradatele: /src/assets/img/nastaveni/logo_poradatele.png
+poradatel_odkaz: https://www.livingstone.cz
+paticka: 'Další výstavy: [Tajemná Indonésie](https://tajemnaindonesie.cz/)'
+partneri:
+- logo: /src/assets/img/nastaveni/partneri/0/logo.jpg
+  nazev: ERGO pojišťovna
+- logo: /src/assets/img/nastaveni/partneri/1/logo.png
+  nazev: Nakladatelství Jota

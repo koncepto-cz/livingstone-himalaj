@@ -1,0 +1,10 @@
+---
+import type { HodnotaSekce } from '../obsah.ts';
+import Text from '../components/Text.astro';
+type Props = HodnotaSekce<'nadpis_text'>;
+const { nadpis, text, barva, kotva } = Astro.props;
+---
+<section class:list={['intro', `b-${barva}`]} id={kotva || undefined}>
+  <h2>{nadpis}</h2>
+  <Text obsah={text} />
+</section>

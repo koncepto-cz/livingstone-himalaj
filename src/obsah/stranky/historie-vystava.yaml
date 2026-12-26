@@ -1,0 +1,76 @@
+nadpis: Historie
+barva: modra
+sekce:
+- discriminant: obrazek
+  value:
+    fotka: /src/assets/img/stranky/historie-vystava/sekce/0/value/fotka.jpg
+    popis: ''
+    odkaz: ''
+- discriminant: text
+  value:
+    text: '## Historie výstavy Magický Himálaj
+
+
+      Projekt výstavy Magický Himálaj otevírá zajímavý příběh velehor, snové krajiny, ryzích lidí, vzácných zvířat, křehkých náboženství, šokujících obřadů, mýtů a tajemství. Provádí unikátními kulturami a odlišnými vegetačními zónami. Věnuje se nejvyšším horám světa i zajímavému životu pod nimi. Odhaluje neuvěřitelnou pestrost exotických zemí. Projdeme tropickým pralesem se zvířaty. Expozici mnoha vděčných zážitkových instalací provází stovky velkoplošných fotografií a tisíce cenných sbírkových předmětů. Vše pojí vůně indického koření a čajů. Návštěvník se zatajeným dechem hltá tajemství džungle, příhody z hor i příběhy zajímavých lidí. Dobrodružné snímky střídají nejvyšší ledovce, jedinečná příroda i senzační místa extrémního světa. Expozice odhaluje vzrušující záhady a rituály.
+
+
+      **Magický Himálaj spojuje mystiku se skutečností. V obrovské šíři záběru je síla výjimečné expozice.** Výstava je určena nejen milovníkům mýtů, cestování, filosofie, ale i všem, které zajímá Tibet, Nepál, Bhútán, Indie. Vše je zabalené do poutavého příběhu, který příjemně unáší expozicí. Jako byste unikátní místa navštívili ve skutečnosti. Užijte si exotiku, svět plný barev, historii, geografické exkurze, romantiku i perličky, informace a zamyšlení o vzdálených zemích.
+
+
+      Premiéra výstavy sklidila v roce 2009 obrovský úspěch v bratislavském Národním muzeu. Návštěvnický ohlas byl mimořádný i v dalších destinacích:
+
+
+      - Bratislava – Národní Muzeum a Stará tržnice 2009 – 2010
+
+      - Brno – Olympia Show Hall 2010 – 2011
+
+      - Zlín – zámek 2011 – 2012
+
+      - Ostrava – Černá louka 2012 – 2013
+
+      - Olomouc – 2013 – 2014
+
+      - Plzeň – Západočeské muzeum 2014 – 2015
+
+      - České Budějovice – Jihočeské muzeum 2015 – 2016
+
+      - Brno – Technické muzeum 2017
+
+
+      ## FOTOGRAFIE Z PŘEDCHOZÍCH VÝSTAV'
+- discriminant: galerie
+  value:
+    nadpis: ''
+    fotky:
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/0/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/1/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/2/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/3/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/4/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/5/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/6/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/7/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/8/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/9/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/10/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/11/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/12/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/13/fotka.jpg
+      popis: ''
+    - fotka: /src/assets/img/stranky/historie-vystava/sekce/2/value/fotky/14/fotka.jpg
+      popis: ''
+    barva: bila
+    kotva: ''

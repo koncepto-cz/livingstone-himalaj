@@ -1,0 +1,11 @@
+---
+import Praporky from './Praporky.astro';
+interface Props { nadpis: string; barva?: string; zpet?: { url: string; text: string } }
+const { nadpis, barva = 'modra', zpet } = Astro.props;
+---
+<header class:list={['titulek', `b-${barva}`]}>
+  <Praporky />
+  {zpet && <a href={zpet.url}>← {zpet.text}</a>}
+  <h1>{nadpis}</h1>
+  <slot />
+</header>

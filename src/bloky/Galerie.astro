@@ -1,19 +1,33 @@
 ---
-import type { StoryblokBlockComponentProps } from '@storyblok/astro';
-import type { Blok } from '../storyblok/schema.ts';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import Fotka from '../components/Fotka.astro';
-import { barva, zdroje } from '../storyblok/pomocne.ts';
-type Props = StoryblokBlockComponentProps<Blok<'galerie'>>;
-const { block, editable } = Astro.props;
-// Mozaika se opakuje po deseti fotkách, přesně vyplní čtyři řady po čtyřech polích.
-const TVARY = ['big', '', '', 'tall', '', 'wide', '', '', 'wide', ''];
+interface Props { nadpis?: string; fotky: readonly { fotka: string | null; popis: string }[]; barva?: string; kotva?: string }
+const { nadpis, barva = 'bila', kotva } = Astro.props;
+const soubory = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG}');
+const fotky = await Promise.all(
+  Astro.props.fotky.flatMap(({ fotka, popis }) => {
+    const nacti = fotka && soubory[fotka];
+    return nacti ? [nacti().then(async ({ default: src }) => ({ fotka, popis, velka: (await getImage({ src, width: Math.min(1600, src.width), quality: 80 })).src }))] : [];
+  }),
+);
+// Mozaika: deset fotek přesně vyplní čtyři řady po čtyřech polích, zbytek doplní poslední řady beze zbytku.
+const DESET = ['big', '', '', 'tall', '', 'wide', '', '', 'wide', ''];
+const ZBYTEK: Record<number, string[]> = { 0: [], 1: ['full4'], 2: ['wide', 'wide'], 3: ['wide', '', ''] };
+const celych = Math.floor(fotky.length / 10) * 10;
+const tvar = (i: number) => {
+  if (i < celych) return DESET[i % 10];
+  const zbyva = fotky.length - celych;
+  const j = i - celych;
+  return j < zbyva % 4 ? ZBYTEK[zbyva % 4]![j] : '';
+};
 ---
-<section class:list={['gallery', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
-  <div class="head"><h2>{block.nadpis}</h2></div>
+<section class:list={['gallery', `b-${barva}`]} id={kotva || undefined}>
+  {nadpis && <div class="head"><h2>{nadpis}</h2></div>}
   <div class="grid">
-    {block.fotky?.map((f, i) => (
-      <button type="button" class={TVARY[i % TVARY.length]} data-velka={zdroje(f).src} data-popis={f.alt} aria-label={`Zvětšit: ${f.alt || 'fotka'}`}>
-        <Fotka asset={f} sizes="(max-width: 800px) 100vw, 50vw" />
+    {fotky.map((f, i) => (
+      <button type="button" class={tvar(i)} data-velka={f.velka} data-popis={f.popis} aria-label={`Zvětšit: ${f.popis || `fotka ${i + 1}`}`}>
+        <Fotka src={f.fotka} alt={f.popis} sizes={tvar(i) ? '(max-width: 800px) 100vw, 50vw' : '(max-width: 800px) 50vw, 25vw'} />
       </button>
     ))}
   </div>
