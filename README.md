@@ -39,15 +39,17 @@ Texty jsou převzaté beze změny z původního webu včetně překlepů. Měnit
 
 Nová sekce: přidej její pole do `keystatic.config.ts`, soubor do `src/bloky/` a propoj je v `Sekce.astro`.
 
-## Administrace na ostrém webu
+## Nasazení
 
-Dokud je `KEYSTATIC_PROJEKT` v `keystatic.projekt.ts` prázdný, ostrý web administraci neobsahuje. Zapnutí pro klienta (přihlašuje se e-mailem, účet na GitHubu nepotřebuje):
+Netlify je napojené na větev `main`. Každé nahrání do ní web znovu sestaví a zveřejní. Nastavení je v `netlify.toml`, zatím včetně zákazu pro vyhledávače, který se před přepnutím ostré domény smaže.
 
-1. Na [keystatic.cloud](https://keystatic.cloud) založ tým a projekt a připoj k němu tenhle repozitář. Členové týmu vidí všechny jeho projekty, proto má mít každý klient vlastní tým.
-2. Do `keystatic.projekt.ts` napiš `tym/projekt`. Není to tajný údaj.
-3. V nastavení projektu povol adresu ostrého webu a pozvi klienta do týmu.
+Tarif Netlify zdarma má 300 kreditů měsíčně, jedno zveřejnění stojí 15 a 1 GB přenosu 20. Zdarma jde napojit jen veřejný repozitář organizace.
 
-Se zapnutou administrací se web sestavuje pro Netlify. Pro jiný hosting je potřeba vyměnit adaptér v `astro.config.ts`.
+## Administrace na webu
+
+Administrace je na adrese `/keystatic` a přihlašuje se do ní přes [Keystatic Cloud](https://keystatic.cloud). Uložení tam rovnou zapíše změnu do gitu. Tým a projekt určuje `keystatic.projekt.ts`, není to tajný údaj. Když ho necháš prázdný, web administraci neobsahuje.
+
+Členové týmu vidí všechny jeho projekty, proto má mít každý klient vlastní tým. Zdarma jsou tři lidé na tým.
 
 ## Konec výstavy
 
