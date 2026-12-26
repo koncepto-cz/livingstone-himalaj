@@ -1,8 +1,8 @@
 ---
 // Text rozdělený podle nadpisů: nadpis vlevo, text vpravo.
 import { bezOpakovani, casti, cisty, html, uzly, type Obsah } from '../text.ts';
-interface Props { obsah: Obsah; nazev?: string; barva?: string; perex?: boolean; vlevo?: string }
-const { obsah, nazev, barva = 'bila', perex = false, vlevo } = Astro.props;
+interface Props { obsah: Obsah; nazev?: string; barva?: string; perex?: boolean; popisek?: boolean; datum?: string }
+const { obsah, nazev, barva = 'bila', perex = false, popisek, datum } = Astro.props;
 const vse = bezOpakovani(await uzly(obsah), nazev);
 const hotove = casti(vse, 2).filter((c) => c.nadpis || c.uzly.length).map((c, i) => {
   // Krátké podčásti (například otevírací doba a adresa) se vejdou vedle sebe.
@@ -18,13 +18,14 @@ const hotove = casti(vse, 2).filter((c) => c.nadpis || c.uzly.length).map((c, i)
   };
 });
 ---
-<section class:list={['casti', `b-${barva}`]}>
+<section class:list={['casti', `b-${barva}`, popisek && 'popisek']}>
   {hotove.map((c, i) => (
     <div class="cast">
-      <div class="nad">{c.nadpis ? <h2 set:html={c.nadpis} /> : i === 0 && vlevo && <p class="den">{vlevo}</p>}{i === 0 && <slot name="vlevo" />}</div>
+      <div class="nad">{c.nadpis && <h2 set:html={c.nadpis} />}{i === 0 && <slot name="vlevo" />}</div>
       <div>
         {c.hlavni && <div class:list={['text', c.perex && 'perex']} set:html={c.hlavni} />}
         {!!c.vedle.length && <div class="vedlesebe">{c.vedle.map((v) => <div class="text" set:html={v} />)}</div>}
+        {datum && i === hotove.length - 1 && <p class="datum">{datum}</p>}
       </div>
     </div>
   ))}

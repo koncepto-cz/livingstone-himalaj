@@ -1,7 +1,11 @@
 ---
 import type { HodnotaSekce } from '../obsah.ts';
 import Casti from '../components/Casti.astro';
-type Props = HodnotaSekce<'text'> & { nazev?: string; prvni?: boolean };
-const { text, barva, nazev, prvni } = Astro.props;
+import { cisty, uzly } from '../text.ts';
+type Props = HodnotaSekce<'text'> & { nazev?: string; prvni?: boolean; poFotce?: boolean };
+const { text, barva, nazev, prvni, poFotce } = Astro.props;
+const obsah = await uzly(text);
+// Jediná krátká věta hned za fotkou je její popisek.
+const popisek = poFotce && obsah.length === 1 && obsah[0]!.type === 'paragraph' && cisty(obsah[0]!).length < 140;
 ---
-<Casti obsah={text} barva={barva} nazev={nazev} perex={prvni || barva !== 'bila'} />
+<Casti obsah={text} barva={barva} nazev={nazev} popisek={popisek} perex={prvni || barva !== 'bila'} />

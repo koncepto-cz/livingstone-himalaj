@@ -1,0 +1,11 @@
+---
+import Fotka from './Fotka.astro';
+import type { Polozka } from '../obsah.ts';
+interface Props { novinka: Polozka; uroven?: 'h2' | 'h3'; skryta?: boolean }
+const { novinka, uroven: Nadpis = 'h2', skryta } = Astro.props;
+---
+<li class="karta" data-dalsi={skryta ? '' : undefined}>
+  <span class="ram"><Fotka src={novinka.fotka} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 45vw, (max-width: 1919px) 416px, 544px" /></span>
+  <p class="datum">{novinka.popisek}</p>
+  <Nadpis><a href={novinka.url}>{novinka.nadpis}</a></Nadpis>
+</li>

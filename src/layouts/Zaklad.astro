@@ -3,6 +3,7 @@ import '@fontsource-variable/instrument-sans';
 import '@fontsource/big-shoulders-display/800.css';
 import '@fontsource/big-shoulders-display/900.css';
 import '../styles/web.css';
+import '../styles/pohyb.css';
 import Hlavicka from '../components/Hlavicka.astro';
 import Paticka from '../components/Paticka.astro';
 import { nastaveni } from '../obsah.ts';
@@ -17,10 +18,19 @@ const web = await nastaveni();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulek ? `${titulek} - ${web.nazev}` : web.nazev}</title>
     {popis && <meta name="description" content={popis} />}
+    {/* Obsah se před odkrytím schová, jen když ho má kdo odkrýt: skript běží a návštěvník nemá vypnuté animace. */}
+    <script is:inline>
+      if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const html = document.documentElement;
+        html.classList.add('pohyb');
+        setTimeout(() => html.dataset.pohyb || html.classList.remove('pohyb'), 4000);
+      }
+    </script>
   </head>
   <body>
     <Hlavicka web={web} />
     <main id="top"><slot /></main>
     <Paticka web={web} />
+    <script>import '../pohyb.ts';</script>
   </body>
 </html>

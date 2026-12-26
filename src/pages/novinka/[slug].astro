@@ -2,8 +2,9 @@
 import type { GetStaticPaths } from 'astro';
 import Fotka from '../../components/Fotka.astro';
 import Casti from '../../components/Casti.astro';
-import Radky from '../../components/Radky.astro';
+import KartaNovinky from '../../components/KartaNovinky.astro';
 import Titulek from '../../components/Titulek.astro';
+import Tlacitko from '../../components/Tlacitko.astro';
 import Zaklad from '../../layouts/Zaklad.astro';
 import { VELKA, najdiFotku } from '../../fotky.ts';
 import { ceskeDatum, obsah, vypis } from '../../obsah.ts';
@@ -16,8 +17,12 @@ const dalsi = (await vypis('novinky')).filter((n) => n.url !== `/novinka/${slug}
 ---
 <Zaklad titulek={entry.nadpis}>
   <Titulek nadpis={entry.nadpis} fotka={velka ? entry.fotka : null} mensi zpet={{ url: '/novinky/', text: 'Novinky' }} />
-  <Casti obsah={entry.text} nazev={entry.nadpis} perex vlevo={ceskeDatum(entry.datum)}>
+  <Casti obsah={entry.text} nazev={entry.nadpis} perex datum={ceskeDatum(entry.datum)}>
     {!velka && <Fotka slot="vlevo" src={entry.fotka} sizes="(max-width: 1199px) 90vw, 500px" />}
   </Casti>
-  <section class="dalsi-novinky"><h2>Novinky</h2><Radky polozky={dalsi} /><a class="vic" href="/novinky/">Všechny novinky</a></section>
+  <section class="vypis-novinek dalsi-novinky">
+    <h2>Další novinky</h2>
+    <ul>{dalsi.map((n) => <KartaNovinky novinka={n} uroven="h3" />)}</ul>
+    <Tlacitko text="Všechny novinky" odkaz="/novinky/" />
+  </section>
 </Zaklad>

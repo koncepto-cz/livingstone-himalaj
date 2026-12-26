@@ -2,6 +2,7 @@
 import type { HodnotaSekce } from '../obsah.ts';
 import Dlazdice from '../components/Dlazdice.astro';
 import Fotka from '../components/Fotka.astro';
+import KartaNovinky from '../components/KartaNovinky.astro';
 import { VELKA, najdiFotku } from '../fotky.ts';
 import { vypis } from '../obsah.ts';
 type Props = HodnotaSekce<'vypis'>;
@@ -38,13 +39,7 @@ const NARAZ = 12;
     </section>
     <section class="vypis-novinek">
       <ul>
-        {dalsi.map((p, i) => (
-          <li class="karta" data-dalsi={i >= NARAZ ? '' : undefined}>
-            <span class="ram"><Fotka src={p.fotka} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 45vw, 416px" /></span>
-            <p class="datum">{p.popisek}</p>
-            <h2><a href={p.url}>{p.nadpis}</a></h2>
-          </li>
-        ))}
+        {dalsi.map((p, i) => <KartaNovinky novinka={p} skryta={i >= NARAZ} />)}
       </ul>
       {dalsi.length > NARAZ && <button type="button" class="btn tmave" data-naraz={NARAZ} hidden>Další novinky</button>}
     </section>
