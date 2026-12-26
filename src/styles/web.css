@@ -329,13 +329,14 @@ section{position:relative;padding:var(--y) var(--m)}
 .nejnovejsi p{margin-top:20px;font-weight:500}.nejnovejsi h2{font-weight:900;font-size:var(--n104);line-height:.98;margin-top:4px;text-wrap:balance}
 .vypis-novinek>ul{margin-top:0}
 .karta .datum{margin-top:14px;font-size:16px;font-weight:500;line-height:1.4}
-.vypis-novinek .karta h2{font-size:var(--p34);margin:4px 0 0}
+.vypis-novinek .karta :is(h2,h3){font-size:var(--p34);margin:4px 0 0}
 .vypis-novinek>.btn{margin-top:56px}
 @media(min-width:768px){.nejnovejsi .ram{height:clamp(400px,43vw,760px)}
  .nejnovejsi.mala{display:flex;gap:var(--sl);align-items:end}.mala .ram{height:auto;flex:0 1 500px;aspect-ratio:1.78}.mala>div{flex:1}.mala h2{font-size:var(--n88)}}
 @media(min-width:1200px){.vypis-novinek>ul{grid-template-columns:repeat(3,1fr);gap:64px 24px}}
 @media(min-width:1920px){.vypis-novinek>ul{grid-template-columns:repeat(4,1fr)}.nejnovejsi:not(.mala) h2{font-size:128px}}
-.dalsi-novinky{padding-top:0}.dalsi-novinky h2{margin-bottom:32px}
+.dalsi-novinky{padding-top:0}.dalsi-novinky>ul{margin-top:28px}.dalsi-novinky>.btn{margin-top:40px}
+@media(min-width:768px){.dalsi-novinky>ul{grid-template-columns:repeat(3,1fr);margin-top:44px}.dalsi-novinky>.btn{margin-top:56px}}
 
 /* Výpis akcí */
 .vypis-akci li{border-top:1px solid;padding:24px 0;display:grid;gap:14px}
