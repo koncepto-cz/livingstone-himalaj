@@ -1,0 +1,22 @@
+---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro';
+import type { Blok } from '../storyblok/schema.ts';
+import { storyblokEditable } from '@storyblok/astro';
+import Fotka from '../components/Fotka.astro';
+import { barva } from '../storyblok/pomocne.ts';
+type Props = StoryblokBlockComponentProps<Blok<'autor'>>;
+const { block, editable } = Astro.props;
+---
+<section class:list={['author', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
+  <div class="top"><h2>{block.jmeno}</h2><p>{block.text}</p></div>
+  {!!block.knihy?.length && (
+    <div class="books">
+      {block.knihy.map((k) => (
+        <article {...storyblokEditable(k)}>
+          <Fotka asset={k.obalka} sizes="130px" />
+          <div><h3>{k.nazev}</h3>{k.cena && <p>{k.cena}</p>}</div>
+        </article>
+      ))}
+    </div>
+  )}
+</section>

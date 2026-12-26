@@ -1,0 +1,17 @@
+---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro';
+import type { Blok } from '../storyblok/schema.ts';
+import Fotka from '../components/Fotka.astro';
+import Praporky from '../components/Praporky.astro';
+type Props = StoryblokBlockComponentProps<Blok<'uvod'>>;
+const { block, editable } = Astro.props;
+---
+<div class="hero" {...editable}>
+  <Praporky />
+  <Fotka asset={block.fotka} hned class="mt" />
+  <h1>{block.nadpis}</h1>
+  <div class="foot">
+    <p>{block.podtitul}</p>
+    {block.tlacitko && <a class="btn" href={`#${block.tlacitko_kotva ?? ''}`}>{block.tlacitko}</a>}
+  </div>
+</div>

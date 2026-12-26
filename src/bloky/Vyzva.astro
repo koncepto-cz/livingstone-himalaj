@@ -1,0 +1,17 @@
+---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro';
+import type { Blok } from '../storyblok/schema.ts';
+import Fotka from '../components/Fotka.astro';
+import { adresa, barva, jeVnejsi } from '../storyblok/pomocne.ts';
+type Props = StoryblokBlockComponentProps<Blok<'vyzva'>>;
+const { block, editable } = Astro.props;
+const href = adresa(block.odkaz);
+---
+<section class:list={['tour', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
+  <Fotka asset={block.fotka} sizes="(max-width: 800px) 100vw, 50vw" />
+  <div>
+    <h2>{block.nadpis}</h2>
+    <p>{block.text}</p>
+    {href && block.tlacitko && <a class="btn" href={href} target={jeVnejsi(href) ? '_blank' : undefined} rel={jeVnejsi(href) ? 'noopener' : undefined}>{block.tlacitko}</a>}
+  </div>
+</section>

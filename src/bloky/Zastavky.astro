@@ -1,0 +1,38 @@
+---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro';
+import type { Blok } from '../storyblok/schema.ts';
+import { storyblokEditable } from '@storyblok/astro';
+import Fotka from '../components/Fotka.astro';
+import { barva } from '../storyblok/pomocne.ts';
+type Props = StoryblokBlockComponentProps<Blok<'zastavky'>>;
+const { block, editable } = Astro.props;
+---
+<section class:list={['stops', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
+  <div class="head">
+    <h2>{block.nadpis}</h2>
+    <div class="arrows">
+      <button type="button" data-smer="-1" aria-label="Předchozí zastávka">←</button>
+      <button type="button" data-smer="1" aria-label="Další zastávka">→</button>
+    </div>
+  </div>
+  <div class="track" tabindex="0" role="group" aria-label={block.nadpis}>
+    {block.polozky?.map((z) => (
+      <figure {...storyblokEditable(z)}>
+        <Fotka asset={z.fotka} sizes="(max-width: 970px) 78vw, 760px" />
+        <figcaption><h3>{z.nadpis}</h3><p>{z.text}</p></figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.stops').forEach((sekce) => {
+    const pas = sekce.querySelector<HTMLElement>('.track')!;
+    const posun = (smer: number) => pas.scrollBy({ left: smer * (pas.firstElementChild?.getBoundingClientRect().width ?? 0), behavior: 'smooth' });
+    sekce.querySelectorAll<HTMLButtonElement>('[data-smer]').forEach((b) => b.addEventListener('click', () => posun(Number(b.dataset.smer))));
+    pas.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      posun(e.key === 'ArrowRight' ? 1 : -1);
+    });
+  });
+</script>

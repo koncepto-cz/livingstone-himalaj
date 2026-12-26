@@ -1,0 +1,7 @@
+---
+import { zdroje } from '../storyblok/pomocne.ts';
+interface Props { asset?: { filename?: string | null; alt?: string | null }; sizes?: string; hned?: boolean; class?: string }
+const { asset, sizes = '100vw', hned = false, class: trida } = Astro.props;
+const { src, srcset } = zdroje(asset ?? {});
+---
+{src && <img src={src} srcset={srcset} sizes={srcset && sizes} alt={asset?.alt ?? ''} loading={hned ? 'eager' : 'lazy'} fetchpriority={hned ? 'high' : undefined} class={trida} />}

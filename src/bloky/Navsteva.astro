@@ -1,0 +1,40 @@
+---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro';
+import type { Blok } from '../storyblok/schema.ts';
+import { storyblokEditable } from '@storyblok/astro';
+import { adresa, barva, ceskeDatum, den, jeVnejsi, skoncila } from '../storyblok/pomocne.ts';
+type Props = StoryblokBlockComponentProps<Blok<'navsteva'>>;
+const { block, editable } = Astro.props;
+const termin = [ceskeDatum(block.od), ceskeDatum(block.do)].filter(Boolean).join(' – ');
+const konec = skoncila(block.do);
+---
+<section class:list={['visit', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
+  <h2>{block.nadpis}</h2>
+  {/* Statická stránka se mezi publikacemi nepřegeneruje, proto konec výstavy hlídá i skript v prohlížeči. */}
+  <div data-konec={block.text_po_skonceni ? den(block.do) : undefined}>
+    <p class="place" data-kdy="pred" hidden={konec && !!block.text_po_skonceni}>{[block.misto, termin].filter(Boolean).join(', ')}</p>
+    {block.text_po_skonceni && <p class="place" data-kdy="po" hidden={!konec}>{block.text_po_skonceni}</p>}
+  </div>
+  <dl>
+    {block.kontakty?.map((k) => {
+      const href = adresa(k.odkaz);
+      return (
+        <div {...storyblokEditable(k)}>
+          <dt>{k.nadpis}</dt>
+          <dd>
+            {k.text && <p>{k.text}</p>}
+            {href && <a href={href} target={jeVnejsi(href) ? '_blank' : undefined} rel={jeVnejsi(href) ? 'noopener' : undefined}>{k.odkaz_text || href}</a>}
+          </dd>
+        </div>
+      );
+    })}
+  </dl>
+</section>
+<script>
+  import { skoncila } from '../storyblok/pomocne.ts';
+  document.querySelectorAll<HTMLElement>('[data-konec]').forEach((el) => {
+    const po = skoncila(el.dataset.konec);
+    el.querySelector<HTMLElement>('[data-kdy="pred"]')!.hidden = po;
+    el.querySelector<HTMLElement>('[data-kdy="po"]')!.hidden = !po;
+  });
+</script>

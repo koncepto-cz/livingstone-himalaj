@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/big-shoulders-display/800.css';
+import '@fontsource/big-shoulders-display/900.css';
+import '../styles/web.css';
+import { StoryblokPreview } from '@storyblok/astro';
+import Hlavicka from '../components/Hlavicka.astro';
+import Paticka from '../components/Paticka.astro';
+import { nactiNastaveni, nahled } from '../storyblok/obsah.ts';
+interface Props { titulek?: string; popis?: string }
+const { titulek, popis } = Astro.props;
+const nastaveni = await nactiNastaveni();
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulek || nastaveni.nazev}</title>
+    {popis && <meta name="description" content={popis} />}
+    {nahled && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    {nahled && <StoryblokPreview liveUpdate />}
+    <Hlavicka nastaveni={nastaveni} />
+    <main id="top"><slot /></main>
+    <Paticka nastaveni={nastaveni} />
+  </body>
+</html>

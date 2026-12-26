@@ -1,0 +1,28 @@
+<svg class="flags" aria-hidden="true" data-preserve-state></svg>
+<script>
+  // Modlitební praporky na dvou lanech, překreslí se při změně šířky okna.
+  const BARVY = ['#0b3fa0', '#ffffff', '#d3202a', '#0f8a55', '#ffc91f'];
+  function kresli(svg: SVGSVGElement) {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const lano = (x0: number, y0: number, x1: number, y1: number, pruves: number, vel: number, posun: number) => {
+      const bod = (t: number) => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + pruves * 4 * t * (1 - t)] as const;
+      const n = Math.round(Math.abs(x1 - x0) / (vel * 1.12));
+      let out = `<path d="M${x0} ${y0}Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + 2 * pruves} ${x1} ${y1}" fill="none" stroke="#f4ead6" stroke-width="2"/>`;
+      for (let i = 0; i < n; i++) {
+        const [a, b] = bod((i + 0.06) / n), [c, d] = bod((i + 0.94) / n);
+        const h = vel * 1.12, w = c - a, k = (i + posun) % 5;
+        const tisk = k === 1 || k === 4 ? '#10141855' : '#ffffff66';
+        const radky = [0.28, 0.4, 0.52, 0.64, 0.76].map((q, j) => `<path d="M${a + w * 0.2} ${b + (d - b) * 0.2 + h * q}L${a + w * (j % 2 ? 0.66 : 0.8)} ${b + (d - b) * 0.8 + h * q}" stroke="${tisk}" stroke-width="${vel * 0.035}"/>`).join('');
+        out += `<g class="f" style="animation-delay:${-((i * 0.37) % 3.6)}s;animation-duration:${3 + (i % 4) * 0.45}s"><path d="M${a} ${b}L${c} ${d}Q${c + vel * 0.05} ${d + h * 0.5} ${c - vel * 0.02} ${d + h}Q${(a + c) / 2} ${(b + d) / 2 + h * 1.06} ${a + vel * 0.03} ${b + h}Q${a - vel * 0.04} ${b + h * 0.5} ${a} ${b}Z" fill="${BARVY[k]}"/>${radky}</g>`;
+      }
+      return out;
+    };
+    const vel = Math.max(34, Math.min(78, W * 0.054));
+    svg.innerHTML = `<g opacity=".92">${lano(W * 1.03, H * 0.12, W * 0.3, -H * 0.1, H * 0.2, vel * 0.62, 2)}</g>` + lano(-W * 0.03, H * 0.2, W * 1.03, H * 0.3, H * 0.21, vel, 0);
+  }
+  document.querySelectorAll<SVGSVGElement>('.flags').forEach((svg) => {
+    let sirka = 0;
+    new ResizeObserver(() => { if (svg.clientWidth !== sirka) { sirka = svg.clientWidth; kresli(svg); } }).observe(svg);
+  });
+</script>

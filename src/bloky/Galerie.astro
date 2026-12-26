@@ -1,0 +1,55 @@
+---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro';
+import type { Blok } from '../storyblok/schema.ts';
+import Fotka from '../components/Fotka.astro';
+import { barva, zdroje } from '../storyblok/pomocne.ts';
+type Props = StoryblokBlockComponentProps<Blok<'galerie'>>;
+const { block, editable } = Astro.props;
+// Mozaika se opakuje po deseti fotkách, přesně vyplní čtyři řady po čtyřech polích.
+const TVARY = ['big', '', '', 'tall', '', 'wide', '', '', 'wide', ''];
+---
+<section class:list={['gallery', barva(block.barva)]} id={block.kotva || undefined} {...editable}>
+  <div class="head"><h2>{block.nadpis}</h2></div>
+  <div class="grid">
+    {block.fotky?.map((f, i) => (
+      <button type="button" class={TVARY[i % TVARY.length]} data-velka={zdroje(f).src} data-popis={f.alt} aria-label={`Zvětšit: ${f.alt || 'fotka'}`}>
+        <Fotka asset={f} sizes="(max-width: 800px) 100vw, 50vw" />
+      </button>
+    ))}
+  </div>
+  <dialog aria-label="Fotografie">
+    <img alt="" />
+    <div class="bar">
+      <button type="button" data-krok="-1" aria-label="Předchozí">←</button>
+      <button type="button" data-zavrit>Zavřít</button>
+      <button type="button" data-krok="1" aria-label="Další">→</button>
+    </div>
+  </dialog>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.gallery').forEach((sekce) => {
+    const okno = sekce.querySelector('dialog')!;
+    const obraz = okno.querySelector('img')!;
+    let ted = 0;
+    const fotky = () => [...sekce.querySelectorAll<HTMLButtonElement>('.grid button')];
+    const ukaz = (i: number) => {
+      const vse = fotky();
+      ted = (i + vse.length) % vse.length;
+      obraz.src = vse[ted]!.dataset.velka!;
+      obraz.alt = vse[ted]!.dataset.popis ?? '';
+    };
+    sekce.querySelector('.grid')!.addEventListener('click', (e) => {
+      const i = fotky().indexOf((e.target as Element).closest('button')!);
+      if (i >= 0) { ukaz(i); okno.showModal(); }
+    });
+    okno.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest('button');
+      if (b?.dataset.krok) ukaz(ted + Number(b.dataset.krok));
+      else if (e.target === okno || b) okno.close();
+    });
+    okno.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') ukaz(ted + 1);
+      if (e.key === 'ArrowLeft') ukaz(ted - 1);
+    });
+  });
+</script>

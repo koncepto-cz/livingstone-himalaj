@@ -1,0 +1,20 @@
+---
+import { getPayload, type StoryblokBlockData } from '@storyblok/astro';
+import Zaklad from '../layouts/Zaklad.astro';
+import { StoryblokBlock } from '../storyblok/bloky.ts';
+import { nactiObsah, vsechnyStranky } from '../storyblok/obsah.ts';
+import type { Blok } from '../storyblok/schema.ts';
+
+export async function getStaticPaths() {
+  return (await vsechnyStranky()).map((s) => ({ params: { slug: s === 'home' ? undefined : s.replace(/\/$/, '') } }));
+}
+
+// Při úpravách ve Visual Editoru přijde rozepsaná verze přímo z editoru.
+const { story } = await getPayload<object, { content: StoryblokBlockData }>({ locals: Astro.locals });
+const obsah = (story?.content ?? (await nactiObsah(Astro.params.slug || 'home'))) as Blok<'stranka'> | Blok<'nastaveni'> | undefined;
+if (!obsah) return new Response(null, { status: 404 });
+const stranka = obsah.component === 'stranka' ? obsah : undefined;
+---
+<Zaklad titulek={stranka?.seo_titulek ?? undefined} popis={stranka?.seo_popis ?? undefined}>
+  {stranka && <StoryblokBlock block={stranka} />}
+</Zaklad>

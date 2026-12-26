@@ -1,0 +1,26 @@
+---
+import type { Blok } from '../storyblok/schema.ts';
+interface Props { nastaveni: Blok<'nastaveni'> }
+const { nastaveni } = Astro.props;
+---
+<header class="nav">
+  <a href="/">{nastaveni.nazev}</a>
+  <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu">{nastaveni.menu?.map((o) => <a href={`/#${o.kotva}`}>{o.text}</a>)}</nav>
+</header>
+<script>
+  const hlavicka = document.querySelector<HTMLElement>('.nav')!;
+  const tlacitko = hlavicka.querySelector('button')!;
+  const menu = hlavicka.querySelector('nav')!;
+  const podklad = () => hlavicka.classList.toggle('on', scrollY > 80 || menu.classList.contains('open') || !document.querySelector('.hero'));
+  const prepni = (otevrit: boolean) => {
+    menu.classList.toggle('open', otevrit);
+    tlacitko.setAttribute('aria-expanded', String(otevrit));
+    tlacitko.textContent = otevrit ? 'Zavřít' : 'Menu';
+    podklad();
+  };
+  tlacitko.addEventListener('click', () => prepni(!menu.classList.contains('open')));
+  menu.addEventListener('click', () => prepni(false));
+  addEventListener('scroll', podklad, { passive: true });
+  podklad();
+</script>

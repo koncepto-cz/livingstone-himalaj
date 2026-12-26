@@ -1,0 +1,13 @@
+---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro';
+import type { Blok } from '../storyblok/schema.ts';
+import Fotka from '../components/Fotka.astro';
+import { radky } from '../storyblok/pomocne.ts';
+type Props = StoryblokBlockComponentProps<Blok<'velka_fotka'>>;
+const { block, editable } = Astro.props;
+---
+<section class="lands" id={block.kotva || undefined} {...editable}>
+  <Fotka asset={block.fotka} />
+  <ul>{radky(block.napis).map((r) => <li>{r}</li>)}</ul>
+  <p>{block.text}</p>
+</section>

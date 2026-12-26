@@ -1,0 +1,326 @@
+{
+  "_uid": "00000000-0000-4000-8000-000000000022",
+  "component": "stranka",
+  "seo_titulek": "Magický Himálaj, výstava o životě pod nejvyššími horami",
+  "seo_popis": "Největší autorská výstava svého druhu ve střední Evropě. Nepál, Tibet, Bhútán a Indie očima cestovatele Rudolfa Švaříčka.",
+  "obsah": [
+    {
+      "_uid": "00000000-0000-4000-8000-000000000001",
+      "component": "uvod",
+      "nadpis": "Magický Himálaj",
+      "podtitul": "Největší autorská výstava svého druhu ve střední Evropě.",
+      "fotka": {
+        "fieldtype": "asset",
+        "id": null,
+        "filename": "/img/hory.jpg",
+        "alt": "Zasněžené vrcholy Himálaje nad mraky"
+      },
+      "tlacitko": "Projít výstavou",
+      "tlacitko_kotva": "zastavky"
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000002",
+      "component": "text_blok",
+      "nadpis": "27 let cest pod nejvyšší hory světa",
+      "text": "Výstava je obrazem putování cestovatele Rudolfa Švaříčka do oblasti Himálaje. Věnuje se nejen nejvyššímu pohoří světa, ale hlavně životu pod ledovými vrcholy.\n\nZ horkých terají a zeleně džungle stoupá přes vegetační pásma až do věčného sněhu a ledu. Provází ji velkoplošné fotografie, sbírkové předměty, vůně tyčinek, koření a čajů.",
+      "barva": "bila",
+      "kotva": "vystava"
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000003",
+      "component": "fotka_pres_sirku",
+      "fotka": {
+        "fieldtype": "asset",
+        "id": null,
+        "filename": "/img/sal.jpg",
+        "alt": "Hlavní sál výstavy s panoramatem Himálaje a modlitebními praporky"
+      }
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000010",
+      "component": "zastavky",
+      "nadpis": "Co uvnitř zažijete",
+      "barva": "cervena",
+      "kotva": "zastavky",
+      "polozky": [
+        {
+          "_uid": "00000000-0000-4000-8000-000000000004",
+          "component": "zastavka",
+          "nadpis": "Stan nomádů",
+          "text": "Nasajte odér nomádského stanu z jačích chlupů.",
+          "fotka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/g18.jpg",
+            "alt": "Stan nomádů"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000005",
+          "component": "zastavka",
+          "nadpis": "Buddhistická gompa",
+          "text": "Meditujte ve svatyni s duchovní knihovnou.",
+          "fotka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/g16.jpg",
+            "alt": "Buddhistická gompa"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000006",
+          "component": "zastavka",
+          "nadpis": "Base camp",
+          "text": "Vejděte mezi horolezce na mačkách a s cepíny.",
+          "fotka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/g20.jpg",
+            "alt": "Base camp"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000007",
+          "component": "zastavka",
+          "nadpis": "Kolo nauky",
+          "text": "Vzhlédněte ke střeše kláštera s laněmi a zlacenými pilíři vítězství.",
+          "fotka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/g15.jpg",
+            "alt": "Kolo nauky"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000008",
+          "component": "zastavka",
+          "nadpis": "Sloní bůh Ganéša",
+          "text": "Polijte ho pro štěstí, odstraňuje překážky.",
+          "fotka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/g22.jpg",
+            "alt": "Sloní bůh Ganéša"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000009",
+          "component": "zastavka",
+          "nadpis": "Rikša z Dillí",
+          "text": "Svezte se exotickou rikšou, přijela až z Indie.",
+          "fotka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/riksa.jpg",
+            "alt": "Rikša z Dillí"
+          }
+        }
+      ]
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000011",
+      "component": "velka_fotka",
+      "napis": "Nepál\nTibet\nBhútán\nIndie",
+      "text": "Čtyři země na svazích Himálaje, jejich kultury, tradice a rituály. Pátá část výstavy sleduje česko-slovenskou Expedici Everest 2007: oblastí Khumbu a nebezpečným ledopádem až na nejvyšší horu světa.",
+      "fotka": {
+        "fieldtype": "asset",
+        "id": null,
+        "filename": "/img/sadhu.jpg",
+        "alt": "Sádhu s trojzubcem před himálajskými vrcholy"
+      },
+      "kotva": "zeme"
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000012",
+      "component": "vyzva",
+      "nadpis": "Projděte si ji z domova",
+      "text": "Celou výstavu si můžete prohlédnout i virtuálně, na počítači nebo v telefonu.",
+      "fotka": {
+        "fieldtype": "asset",
+        "id": null,
+        "filename": "/img/g08.jpg",
+        "alt": "Bílá stúpa ve výstavním sále"
+      },
+      "tlacitko": "Spustit virtuální prohlídku",
+      "odkaz": {
+        "fieldtype": "multilink",
+        "linktype": "url",
+        "id": "",
+        "url": "https://www.sangri-la.cz/virtualky/tour.html",
+        "cached_url": "https://www.sangri-la.cz/virtualky/tour.html"
+      },
+      "barva": "zelena",
+      "kotva": "prohlidka"
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000013",
+      "component": "galerie",
+      "nadpis": "Z výstavy",
+      "fotky": [
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g14.jpg",
+          "alt": "Stan nomádů a brána kláštera"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g09.jpg",
+          "alt": "Rituální předměty"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g05.jpg",
+          "alt": "Jak a výbava nomádů"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g06.jpg",
+          "alt": "Stúpa s praporky"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g10.jpg",
+          "alt": "Rituální předměty zblízka"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g01.jpg",
+          "alt": "Panorama Himálaje"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g12.jpg",
+          "alt": "Bubny a zpívající mísy"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g21.jpg",
+          "alt": "Vstupní hala s Buddhou"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g03.jpg",
+          "alt": "Oltář pod kolem nauky"
+        },
+        {
+          "fieldtype": "asset",
+          "id": null,
+          "filename": "/img/g02.jpg",
+          "alt": "Praporky a horolezecká výbava"
+        }
+      ],
+      "barva": "bila",
+      "kotva": "galerie"
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000017",
+      "component": "autor",
+      "jmeno": "Rudolf Švaříček",
+      "text": "Autor výstavy podnikl řadu výprav do vzdálených koutů světa. V roce 1995 založil s Jitkou Popelkovou CK Livingstone, která od roku 2001 staví také unikátní výstavy a vydává vlastní knihy.",
+      "barva": "zluta",
+      "kotva": "autor",
+      "knihy": [
+        {
+          "_uid": "00000000-0000-4000-8000-000000000014",
+          "component": "kniha",
+          "nazev": "Šangri-la",
+          "cena": "220 Kč",
+          "obalka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/kniha3.jpg",
+            "alt": "Obálka knihy Šangri-la"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000015",
+          "component": "kniha",
+          "nazev": "Tamtamy času",
+          "cena": "600 Kč",
+          "obalka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/kniha2.jpg",
+            "alt": "Obálka knihy Tamtamy času"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000016",
+          "component": "kniha",
+          "nazev": "Východní Afrika",
+          "cena": "300 Kč",
+          "obalka": {
+            "fieldtype": "asset",
+            "id": null,
+            "filename": "/img/kniha1.jpg",
+            "alt": "Obálka knihy Východní Afrika"
+          }
+        }
+      ]
+    },
+    {
+      "_uid": "00000000-0000-4000-8000-000000000021",
+      "component": "navsteva",
+      "nadpis": "Návštěva",
+      "misto": "Muzeum východních Čech v Hradci Králové",
+      "od": "2025-03-07 00:00",
+      "do": "2026-11-29 00:00",
+      "text_po_skonceni": "Výstava v Hradci Králové skončila 29. 11. 2026. Další zastávku sem doplníme.",
+      "barva": "modra",
+      "kotva": "navsteva",
+      "kontakty": [
+        {
+          "_uid": "00000000-0000-4000-8000-000000000018",
+          "component": "kontakt",
+          "nadpis": "Školy a skupiny",
+          "text": "Pro skupiny od 10 osob domluvíme individuální prohlídku, na vyžádání i s lektorem.",
+          "odkaz_text": "777 892 512",
+          "odkaz": {
+            "fieldtype": "multilink",
+            "linktype": "url",
+            "id": "",
+            "url": "tel:+420777892512",
+            "cached_url": "tel:+420777892512"
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000019",
+          "component": "kontakt",
+          "nadpis": "Napište nám",
+          "odkaz_text": "magickyhimalaj@livingstone.cz",
+          "odkaz": {
+            "fieldtype": "multilink",
+            "linktype": "email",
+            "id": "",
+            "url": "",
+            "email": "magickyhimalaj@livingstone.cz",
+            "cached_url": ""
+          }
+        },
+        {
+          "_uid": "00000000-0000-4000-8000-000000000020",
+          "component": "kontakt",
+          "nadpis": "Pořadatel",
+          "text": "CK Livingstone\nMarešova 14, 602 00 Brno",
+          "odkaz_text": "www.livingstone.cz",
+          "odkaz": {
+            "fieldtype": "multilink",
+            "linktype": "url",
+            "id": "",
+            "url": "https://www.livingstone.cz",
+            "cached_url": "https://www.livingstone.cz"
+          }
+        }
+      ]
+    }
+  ]
+}

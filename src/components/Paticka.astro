@@ -1,0 +1,11 @@
+---
+import type { Blok } from '../storyblok/schema.ts';
+import Fotka from './Fotka.astro';
+interface Props { nastaveni: Blok<'nastaveni'> }
+const { nastaveni } = Astro.props;
+---
+<footer>
+  <Fotka asset={nastaveni.logo_poradatele} sizes="200px" class="poradatel" />
+  {nastaveni.paticka && <span>{nastaveni.paticka}</span>}
+  <div class="logos">{nastaveni.partneri?.map((l) => <Fotka asset={l} sizes="120px" />)}</div>
+</footer>
