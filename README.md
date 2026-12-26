@@ -35,6 +35,7 @@ Texty jsou převzaté beze změny z původního webu včetně překlepů. Měnit
 | `src/bloky/` | Jeden soubor = jedna sekce stránky |
 | `src/components/Sekce.astro` | Která sekce z administrace se vykreslí kterým souborem |
 | `src/components/` | Hlavička, patička, záhlaví stránky, nadpis, fotka a další společné části |
+| `src/styles/pohyb.css`, `src/pohyb.ts` | Efekty při najetí myší a odkrývání fotek při scrollu |
 | `src/styles/web.css` | Barvy, písma, zlomy a vzhled |
 
 Nová sekce: přidej její pole do `keystatic.config.ts`, soubor do `src/bloky/` a propoj je v `Sekce.astro`.

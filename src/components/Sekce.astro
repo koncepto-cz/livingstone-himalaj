@@ -41,7 +41,7 @@ const { sekce, nazev } = Astro.props;
     case 'novinky_knihy': return <NovinkyKnihy {...s.value} />;
     case 'pas_fotek': return <PasFotek {...s.value} />;
     case 'navsteva': return <Navsteva {...s.value} />;
-    case 'text': return <TextBlok {...s.value} nazev={nazev} prvni={i === 0} />;
+    case 'text': return <TextBlok {...s.value} nazev={nazev} prvni={i === 0} poFotce={sekce[i - 1]?.discriminant === 'obrazek'} />;
     case 'foto_text': return <FotoText {...s.value} />;
     case 'sloupce': return <Sloupce {...s.value} />;
     case 'obrazek': return <Obrazek {...s.value} />;

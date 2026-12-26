@@ -1,0 +1,92 @@
+/* Pohyb: efekty při najetí myší a odkrývání při scrollu */
+:root{--ven:cubic-bezier(.2,.7,.1,1)}
+
+/* ---------- Najetí myší ---------- */
+
+/* Odkaz v textu: podtržení vyroste ve žlutý podklad (na žluté v černý) */
+:is(.text,.pruh,footer) a:not(:has(img)),.vic,.zpet{--p:var(--yellow);--na:var(--ink);background:linear-gradient(var(--p),var(--p)) 0 100%/100% 0 no-repeat;padding-inline:.15em;margin-inline:-.15em;transition:background-size .28s var(--ven),color .2s}
+:is(.b-zluta,.pruh) :is(.text a,.vic),.pruh a{--p:var(--ink);--na:#fff}
+/* Odkaz pod sekcí má navíc šipku, která vyjede vedle */
+:is(.tmavy,.cerna,.b-cerna,.b-modra,.zastavky,.mesta,.nejnovejsi){--sipka:#fff}
+.vic{position:relative}
+.vic::after{content:"→";position:absolute;left:100%;padding-left:.4em;opacity:0;translate:-10px;color:var(--sipka,var(--ink));transition:translate .3s var(--ven),opacity .2s}
+/* Tlačítko: barva se vyplní zleva */
+.btn{--p:#fff;--na:var(--ink);background-image:linear-gradient(var(--p),var(--p));background-size:0 100%;background-repeat:no-repeat;background-origin:border-box;transition:background-size .4s var(--ven),color .2s .05s,scale .15s}
+.btn.tmave{--p:var(--yellow)}
+:is(.vyzva,.b-zluta) .btn.tmave{--p:var(--blue);--na:#fff}
+.b-bila .btn.zlute{--p:var(--ink);--na:#fff}
+.btn:active{scale:.97}
+/* Menu */
+.nav>a,.nav .menu{transition:color .2s}
+/* Nadpis s odkazem: čára se dokreslí zleva */
+:is(.karta,.dlazdice li,.vypis-akci li,.radky li,.nejnovejsi) :is(h2,h3) a,.novinky-knihy h2 a,.knihy h2 a,.velky{background:linear-gradient(currentColor,currentColor) 0 96%/0 .07em no-repeat;transition:background-size .45s var(--ven)}
+.ram img{transition:scale .9s var(--ven)}
+.grid img{transition:scale .9s var(--ven),opacity .3s}
+.radky li{transition:padding .35s var(--ven)}
+.radky li::after{content:"→";position:absolute;right:0;top:50%;translate:-16px -50%;opacity:0;font-weight:600;font-size:1.3em;transition:translate .35s var(--ven),opacity .2s}
+.obal img{transition:translate .45s var(--ven),rotate .45s var(--ven)}
+.cely{background-image:linear-gradient(var(--ink),var(--ink));background-size:0 100%;background-repeat:no-repeat;transition:background-size .55s var(--ven),color .25s}
+.cely span{transition:translate .45s var(--ven)}
+footer .poradatel{transition:translate .3s var(--ven)}
+dialog .bar button{transition:background .2s}
+
+/* Na dotykovém displeji by efekt po ťuknutí zůstal viset, proto jen pro myš */
+@media(hover:hover){
+ :is(.text,.pruh,footer) a:not(:has(img)):hover,.vic:hover,.zpet:hover{background-size:100% 100%;color:var(--na);text-decoration-color:transparent}
+ .vic:hover::after{opacity:1;translate:0}
+ .btn:hover{background-size:100% 100%;color:var(--na)}
+ .nav>a:hover,.nav .menu:hover{color:var(--yellow)}
+ :is(.karta,.dlazdice li,.vypis-akci li,.radky li,.nejnovejsi):hover :is(h2,h3) a,.novinky-knihy h2 a:hover,.knihy h2 a:hover,.velky:hover{background-size:100% .07em}
+ :is(.karta,.dlazdice li,.vypis-akci li,.nejnovejsi):has(a[href]):hover .ram img{scale:1.06}
+ .radky li:hover{padding-left:16px}.radky li:hover::after{opacity:1;translate:0 -50%}
+ .knihy article:has(h2 a):hover .obal img{translate:0 -10px;rotate:-2deg}
+ .grid button:hover img{scale:1.05}
+ .grid:has(button:hover) button:not(:hover) img{opacity:.55}
+ .cely:hover{background-size:100% 100%;color:var(--yellow)}.cely:hover span{translate:18px}
+ footer a:hover .poradatel{translate:0 -4px}
+ dialog .bar button:hover{background:var(--yellow)}
+}
+@media(min-width:1200px){
+ .nav nav>a:not([aria-current]),.nav details:not(.tady,[open]) summary{background:linear-gradient(var(--yellow),var(--yellow)) 0 calc(100% - 7px)/0 3px no-repeat;transition:background-size .3s var(--ven)}
+ .nav nav>a:not([aria-current]):hover,.nav details:not(.tady,[open]) summary:hover{background-size:100% 3px}
+ .nav details div a{background:linear-gradient(var(--yellow),var(--yellow)) 0 0/0 3px no-repeat;transition:background-size .45s var(--ven),color .2s,translate .3s var(--ven)}
+ .nav details div a:hover{background-size:100% 3px;color:var(--yellow)}
+ .nav [open]>div{animation:rozbal .35s var(--ven)}
+}
+@media(max-width:1199px){.nav nav.open{animation:rozbal .35s var(--ven)}}
+@keyframes rozbal{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+
+/* ---------- Odkrývání při scrollu ---------- */
+
+/* Fotka: nejdřív jednobarevná plocha, pak se z ní vynoří obraz.
+   Plochu dělá filtr na samotné fotce, takže není potřeba žádný obal. */
+.pohyb main section:not(.hero) img:not(dialog img){--plocha:contrast(0) brightness(1.84)}
+.pohyb main section:is(.tmavy,.cerna,.b-cerna,.zastavky,.vypis-galerii,.nejnovejsi,.velka-fotka) img:not(dialog img){--plocha:contrast(0) brightness(.3)}
+.pohyb main section:not(.hero) img:not(.je,dialog img){filter:var(--plocha)}
+.pohyb main img.je{animation:vynor 1s ease-out var(--d,0s) backwards}
+@keyframes vynor{from{filter:var(--plocha)}}
+
+/* Nadpis: řádky vyjedou zdola, jako by byly schované za hranou */
+.pohyb main :is(.slozeny:not(.je) span,:is(.titulek h1,section>h2:not(.slozeny),section>div>h2:not(.slozeny),.den):not(.je)){opacity:0}
+.pohyb main :is(.slozeny.je span,.je:is(.titulek h1,section>h2:not(.slozeny),section>div>h2:not(.slozeny),.den)){animation:vyjed .9s var(--ven) backwards}
+.pohyb main .slozeny.je span:nth-child(2){animation-delay:.09s}
+.pohyb main .slozeny.je span:nth-child(3){animation-delay:.18s}
+@keyframes vyjed{from{translate:0 100%;clip-path:inset(-.1em -1em 100%)}to{translate:0;clip-path:inset(-.3em -1em -.3em)}}
+
+/* Hloubka: velké fotky se při scrollu posouvají pomaleji než stránka */
+@supports(animation-timeline:view()){
+ .pohyb .dlazdice .ram img{height:114%}
+ .pohyb .velka-fotka:not(.nenalezeno){--h:520px;display:flow-root}
+ .pohyb .velka-fotka:not(.nenalezeno)>img{height:calc(var(--h)*1.16);margin-bottom:calc(var(--h)*-.16)}
+ .pohyb .titulek .ram{height:var(--h)}.pohyb .titulek{--h:260px}.pohyb .titulek .ram img{height:calc(100% + 90px)}
+ @media(min-width:768px){.pohyb .velka-fotka:not(.nenalezeno){--h:560px}.pohyb .titulek{--h:360px}}
+ @media(min-width:1200px){.pohyb .velka-fotka:not(.nenalezeno){--h:clamp(780px,45vw,900px)}.pohyb .titulek{--h:clamp(440px,30vw,600px)}}
+ .pohyb main :is(.dlazdice .ram,.velka-fotka:not(.nenalezeno))>img:not(.je){animation:posun linear both;animation-timeline:view()}
+ .pohyb main :is(.dlazdice .ram,.velka-fotka:not(.nenalezeno))>img.je{animation:vynor 1s ease-out var(--d,0s) backwards,posun linear both;animation-timeline:auto,view()}
+ .pohyb .titulek .ram img{animation:posun-zahlavi linear both;animation-timeline:scroll(root);animation-range:0 700px}
+}
+@keyframes posun{from{translate:0 -12%}to{translate:0 0}}
+@keyframes posun-zahlavi{from{translate:0 -90px}to{translate:0 0}}
+
+@media print{.pohyb main :is(img,h1,h2,h2 span,.den){filter:none!important;opacity:1!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
